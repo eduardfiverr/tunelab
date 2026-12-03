@@ -79,3 +79,4 @@ table.passes{width:100%;margin:8px 0}table.passes th{text-align:left;font-family
 .empty{color:var(--tx3);font-size:14px}
 table.recs{width:100%}table.recs td{padding:7px;border-top:1px solid var(--line)}
 #toast{border-radius:12px}
+body[data-view=quests] #view-quests{display:block}

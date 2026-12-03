@@ -1,4 +1,4 @@
-/* TuneLab - cartos pretes par voiture et par stage, limites de stage (vert / jaune / rouge), bilan "ce qui est bien / ce qui est nul". Aucun acces a l'ecran. */
+/* TuneLab - cartos pretes par voiture et par stage, limites de stage (vert / jaune / rouge), bilan "ce qui est bien / ce qui est nul". Aucun accès à l'écran. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./model.js'), require('./coach.js'));
   else root.TLTuner = factory(root.TL, root.TLCoach);
@@ -32,7 +32,7 @@
       const maps = TL.autoTune(cfg, g, style), res = TL.simulate(cfg, maps, 100);
       return { id, label, style, tag, maps, res, parts, hp: res.sum.hp, nm: res.sum.nm, gain: res.sum.hp / stock.sum.hp - 1, level: levelOf(res), flags: res.sum.flags, target };
     };
-    const list = [mk('sur', 'Sûre', 'sur', target, 'Marge large, rien ne chauffe.'), mk('std', 'Standard', 'std', target, 'Le réglage d\'un bon préparateur.'), mk('agr', 'Agressive', 'agr', target, 'Va chercher le maximum, marges reduites.')];
+    const list = [mk('sur', 'Sûre', 'sur', target, 'Marge large, rien ne chauffe.'), mk('std', 'Standard', 'std', target, 'Le réglage d\'un bon préparateur.'), mk('agr', 'Agressive', 'agr', target, 'Va chercher le maximum, marges réduites.')];
     let best = null;
     [['std', 1], ['agr', 1], ['agr', 0.9]].forEach(([st, kk]) => {
       for (let g = target * 1.05; g <= target * 2.6; g *= 1.07) {
@@ -73,33 +73,33 @@
     const s = res.sum, ss = stock.sum, f = s.flags, c = cfg.c, good = [], bad = [];
     const G = (t, x) => good.push({ t, x }), B = (t, x, go) => bad.push({ t, x, go });
     const gain = s.hp / ss.hp - 1, tg = ctx.target;
-    if (tg) { if (gain >= tg * 0.97) G('Objectif atteint', '+' + N0(gain * 100) + ' % de puissance pour +' + N0(tg * 100) + ' % demandes.'); else B('Objectif manque', '+' + N0(gain * 100) + ' % pour +' + N0(tg * 100) + ' % demandes : il manque ' + N0(ss.hp * tg - (s.hp - ss.hp)) + ' ch.', { view: 'maps' }); }
+    if (tg) { if (gain >= tg * 0.97) G('Objectif atteint', '+' + N0(gain * 100) + ' % de puissance pour +' + N0(tg * 100) + ' % demandés.'); else B('Objectif manqué', '+' + N0(gain * 100) + ' % pour +' + N0(tg * 100) + ' % demandés : il manque ' + N0(ss.hp * tg - (s.hp - ss.hp)) + ' ch.', { view: 'maps' }); }
     else if (gain > 0.04) G('Gain de puissance', '+' + N0(gain * 100) + ' % par rapport a l\'origine.');
-    if (gain < -0.02) B('Moins de puissance qu\'a l\'origine', N0(gain * 100) + ' % : le réglage est pire que la série.', { view: 'maps' });
+    if (gain < -0.02) B('Moins de puissance qu\'à l\'origine', N0(gain * 100) + ' % : le réglage est pire que la série.', { view: 'maps' });
     if (!s.level) G('Aucun voyant', 'EGT, pression, embrayage et boîte restent dans leurs limites.');
     const names = { egt: 'EGT trop haute', smoke: 'Fumée', pcp: 'Pression cylindre', knock: 'Cliquetis', turbo: 'Turbo en surrégime', clutch: 'Embrayage', gear: 'Boîte', lean: 'Mélange pauvre' };
     const where = { egt: { view: 'maps', map: c.diesel ? 'smoke' : 'lambda' }, smoke: { view: 'maps', map: 'smoke' }, pcp: { view: 'maps', map: 'timing' }, knock: { view: 'maps', map: 'timing' }, turbo: { view: 'maps', map: 'boost' }, clutch: { view: 'parts' }, gear: { view: 'parts' }, lean: { view: 'maps', map: 'lambda' } };
-    Object.keys(f).forEach(k => { if (f[k]) B(names[k] + (f[k] === 2 ? ' (rouge)' : ''), f[k] === 2 ? 'Limite depassee : risque de casse.' : 'Proche de la limite.', where[k]); });
+    Object.keys(f).forEach(k => { if (f[k]) B(names[k] + (f[k] === 2 ? ' (rouge)' : ''), f[k] === 2 ? 'Limite dépassée : risque de casse.' : 'Proche de la limite.', where[k]); });
     const margin = cfg.egtA - s.egt; if (!f.egt && margin > 70) G('Moteur au frais', 'EGT ' + N0(s.egt) + ' °C, ' + N0(margin) + ' °C sous la limite.');
-    const cm = s.nm / cfg.clutchNm; if (!f.clutch && cm < 0.85) G('Embrayage large', 'Il encaisse ' + N0(cfg.clutchNm) + ' Nm pour ' + N0(s.nm) + ' Nm utilises.');
-    // plage utile : part du régime ou le couple reste a 80 % du max
+    const cm = s.nm / cfg.clutchNm; if (!f.clutch && cm < 0.85) G('Embrayage large', 'Il encaisse ' + N0(cfg.clutchNm) + ' Nm pour ' + N0(s.nm) + ' Nm utilisés.');
+    // plage utile : part du régime ou le couple reste à 80 % du max
     const lo = res.lo + (res.hi - res.lo) * 0.15; let ok = 0, tot = 0; res.rpm.forEach((r, i) => { if (r >= lo) { tot++; if (res.nm[i] >= 0.8 * s.nm) ok++; } });
     const band = tot ? ok / tot : 0;
     if (band > 0.62) G('Plage de couple large', N0(band * 100) + ' % de la plage garde 80 % du couple max : voiture souple.'); else if (band < 0.35) B('Plage de couple étroite', 'Seulement ' + N0(band * 100) + ' % de la plage garde 80 % du couple : la voiture est creuse hors de la zone de pointe.', { view: 'maps', map: 'wish' });
     // fin de plage
-    const iTop = res.rpm.length - 1, tail = res.hp[iTop] / s.hp; if (tail < 0.78) B('La puissance s\'effondre en haut', 'A ' + N0(res.rpm[iTop]) + ' tr/min il ne reste que ' + N0(tail * 100) + ' % de la puissance max.', { view: 'maps', map: 'tqlim' });
-    // perte par rapport a l'origine
+    const iTop = res.rpm.length - 1, tail = res.hp[iTop] / s.hp; if (tail < 0.78) B('La puissance s\'effondre en haut', 'À ' + N0(res.rpm[iTop]) + ' tr/min il ne reste que ' + N0(tail * 100) + ' % de la puissance max.', { view: 'maps', map: 'tqlim' });
+    // perte par rapport à l'origine
     let lossI = -1, lossV = 0; res.rpm.forEach((r, i) => { const o = at(stock, r, 'hp'), d = res.hp[i] / Math.max(1, o) - 1; if (d < lossV) { lossV = d; lossI = i; } });
-    if (lossV < -0.04 && gain > -0.02) B('Trou de puissance', 'A ' + N0(res.rpm[lossI] / 50) * 50 + ' tr/min tu perds ' + N0(-lossV * 100) + ' % par rapport a l\'origine.', { view: 'maps', map: 'wish' });
+    if (lossV < -0.04 && gain > -0.02) B('Trou de puissance', 'À ' + N0(res.rpm[lossI] / 50) * 50 + ' tr/min tu perds ' + N0(-lossV * 100) + ' % par rapport a l\'origine.', { view: 'maps', map: 'wish' });
     if (cfg.turbo) {
       const thr = 0.9 * s.nm, ri = res.nm.findIndex(v => v >= thr), at0 = ri >= 0 ? res.rpm[ri] : res.hi;
-      if (at0 < res.lo + (res.hi - res.lo) * 0.3) G('Turbo vif', 'Couple a 90 % des ' + N0(at0 / 50) * 50 + ' tr/min.'); else if (at0 > res.lo + (res.hi - res.lo) * 0.45) B('Turbo paresseux', 'Il faut ' + N0(at0 / 50) * 50 + ' tr/min pour avoir 90 % du couple.', { view: 'parts' });
+      if (at0 < res.lo + (res.hi - res.lo) * 0.3) G('Turbo vif', 'Couple à 90 % des ' + N0(at0 / 50) * 50 + ' tr/min.'); else if (at0 > res.lo + (res.hi - res.lo) * 0.45) B('Turbo paresseux', 'Il faut ' + N0(at0 / 50) * 50 + ' tr/min pour avoir 90 % du couple.', { view: 'parts' });
       let gap = 0; res.rpm.forEach((r, i) => { if (r > res.lo + (res.hi - res.lo) * 0.3) gap = Math.max(gap, res.bt[i] - res.b[i]); });
-      if (gap > 0.2) B('Le turbo ne tient pas la consigne', 'Il manque jusqu\'a ' + gap.toFixed(2) + ' bar : trop de pression demandee pour ce turbo.', { view: 'parts' }); else if (gap < 0.05 && s.pr > 1.4) G('Turbo bien dimensionne', 'La pression visée est tenue sur toute la plage.');
+      if (gap > 0.2) B('Le turbo ne tient pas la consigne', 'Il manque jusqu\'à ' + gap.toFixed(2) + ' bar : trop de pression demandée pour ce turbo.', { view: 'parts' }); else if (gap < 0.05 && s.pr > 1.4) G('Turbo bien dimensionné', 'La pression visée est tenue sur toute la plage.');
     }
     if (c.diesel) { if (!f.smoke && s.smoke < 12) G('Combustion propre', 'Fumée max ' + N0(s.smoke) + ' %.'); } else if (!f.knock && !f.lean) G('Pas de cliquetis, mélange sain', 'Marge de cliquetis correcte, lambda sous contrôle.');
     const l = res.lim[s.iNm]; if (l === 3) B('Injecteurs ou pompe au maximum', 'Le débit carburant matériel plafonne : plus aucun réglage logiciel ne donne de couple.', { view: 'parts' });
-    if (res.pedal !== 100) B('Essai en charge partielle', 'Fais aussi un essai a 100 % pour juger les limites réelles.');
+    if (res.pedal !== 100) B('Essai en charge partielle', 'Fais aussi un essai à 100 % pour juger les limites réelles.');
     const hist = { good: good.slice(0, 5), bad: bad.slice(0, 6) };
     hist.rating = bad.some(x => /rouge|Embrayage|Boîte|Cliquetis|Pression/.test(x.t)) ? 'bad' : bad.length > good.length ? 'warn' : 'ok';
     return hist;

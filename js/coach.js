@@ -15,7 +15,7 @@
     return true;
   }
   const isForced = eng => eng.asp === 't';
-  /* pack du stage n : pour chaque emplacement, la pièce du niveau le plus haut jusqu'a n */
+  /* pack du stage n : pour chaque emplacement, la pièce du niveau le plus haut jusqu'à n */
   function stagePack(eng, n) {
     const forced = isForced(eng), lists = D.PACKS[forced ? 'forced' : 'na'], by = {};
     for (let k = 0; k < n; k++) lists[k].forEach(id => {
@@ -30,7 +30,7 @@
     const have = {}; cfg.parts.forEach(id => (have[PART[id].slot] = PART[id]));
     return stagePack(cfg.eng, n).filter(id => { const p = PART[id], h = have[p.slot]; return !h || h.tier < p.tier || (h.tier === p.tier && h.id !== id && h.price < p.price); });
   }
-  /* les gros moteurs gagnent proportionnellement moins : l'objectif est reduit au dessus de 150 kW */
+  /* les gros moteurs gagnent proportionnellement moins : l'objectif est réduit au-dessus de 150 kW */
   function gainTarget(eng, n) { const f = eng.P <= 150 ? 1 : clamp(1 - (eng.P - 150) / 600, 0.65, 1); return Math.round(D.TARGETS[isForced(eng) ? 'forced' : 'na'][n - 1] * f * 100) / 100; }
 
   /* ------------------------------------------------------------ note /20 */
@@ -59,15 +59,15 @@
     ctx = ctx || {};
     const s = res.sum, c = cfg.c, out = [], add = (lv, t, x, go) => out.push({ lv, t, x, go });
     const f = s.flags;
-    if (res.pedal !== 100) add('tip', 'Essai en charge partielle', 'Tu as roule a ' + res.pedal + ' % de pédale. Les limiteurs de couple et de fumée ne comptent qu\'a pleine charge : fais un essai a 100 % pour juger le réglage.');
-    if (f.pcp) add(f.pcp === 2 ? 'bad' : 'warn', 'Pression cylindre ' + N0(s.pcp) + ' bar (limite ' + N0(cfg.pcpMax) + ')', 'Le bas moteur subit trop de pression. Retardé un peu l\'avance a l\'injection, baisse la pression de turbo ou le carburant, ou monte des pistons et bielles forgés.', { view: 'maps', map: 'timing' });
-    if (f.egt) add(f.egt === 2 ? 'bad' : 'warn', 'EGT ' + N0(s.egt) + ' °C (limite ' + N0(cfg.egtA) + ')', c.diesel ? 'Les gaz d\'échappement sont trop chauds : trop de carburant pour l\'air disponible, ou avance trop tardive. Ajoute de l\'air (turbo, intercooler) ou baisse le carburant.' : 'Gaz trop chauds : mélange trop pauvre ou avance trop tardive. Enrichis le mélange a pleine charge ou ajoute un intercooler.', { view: 'maps', map: c.diesel ? 'smoke' : 'lambda' });
+    if (res.pedal !== 100) add('tip', 'Essai en charge partielle', 'Tu as roulé à ' + res.pedal + ' % de pédale. Les limiteurs de couple et de fumée ne comptent qu\'à pleine charge : fais un essai à 100 % pour juger le réglage.');
+    if (f.pcp) add(f.pcp === 2 ? 'bad' : 'warn', 'Pression cylindre ' + N0(s.pcp) + ' bar (limite ' + N0(cfg.pcpMax) + ')', 'Le bas moteur subit trop de pression. Retarde un peu l\'avance à l\'injection, baisse la pression de turbo ou le carburant, ou monte des pistons et bielles forgés.', { view: 'maps', map: 'timing' });
+    if (f.egt) add(f.egt === 2 ? 'bad' : 'warn', 'EGT ' + N0(s.egt) + ' °C (limite ' + N0(cfg.egtA) + ')', c.diesel ? 'Les gaz d\'échappement sont trop chauds : trop de carburant pour l\'air disponible, ou avance trop tardive. Ajoute de l\'air (turbo, intercooler) ou baisse le carburant.' : 'Gaz trop chauds : mélange trop pauvre ou avance trop tardive. Enrichis le mélange à pleine charge ou ajoute un intercooler.', { view: 'maps', map: c.diesel ? 'smoke' : 'lambda' });
     if (f.smoke) add(f.smoke === 2 ? 'bad' : 'warn', 'Fumée ' + N0(s.smoke) + ' %', 'Il y a plus de carburant que l\'air ne peut en brûler. Monte la pression de turbo (carte Pression de turbo) ou baisse la quantité autorisée dans le limiteur de fumée.', { view: 'maps', map: 'smoke' });
     if (f.knock) {
       const r = rpmRange(res, 'sev', 0.3);
-      add(f.knock === 2 ? 'bad' : 'warn', 'Cliquetis jusqu\'a ' + s.sev.toFixed(1) + '°', 'L\'avance dépasse la limite de cliquetis' + (r ? ' entre ' + r[0] + ' et ' + r[1] + ' tr/min' : '') + '. Retire de l\'avance dans cette zone, enrichis le mélange, ou monte un intercooler et des pistons a compression plus basse.', { view: 'maps', map: 'timing' });
+      add(f.knock === 2 ? 'bad' : 'warn', 'Cliquetis jusqu\'à ' + s.sev.toFixed(1) + '°', 'L\'avance dépasse la limite de cliquetis' + (r ? ' entre ' + r[0] + ' et ' + r[1] + ' tr/min' : '') + '. Retire de l\'avance dans cette zone, enrichis le mélange, ou monte un intercooler et des pistons à compression plus basse.', { view: 'maps', map: 'timing' });
     }
-    if (f.lean) add(f.lean === 2 ? 'bad' : 'warn', 'Mélange pauvre a pleine charge (lambda ' + s.lean.toFixed(2) + ')', 'Un mélange pauvre sous forte charge chauffe et détruit les pistons. Remets la carte de richesse sous 0,90 a pleine charge.', { view: 'maps', map: 'lambda' });
+    if (f.lean) add(f.lean === 2 ? 'bad' : 'warn', 'Mélange pauvre à pleine charge (lambda ' + s.lean.toFixed(2) + ')', 'Un mélange pauvre sous forte charge chauffe et détruit les pistons. Remets la carte de richesse sous 0,90 à pleine charge.', { view: 'maps', map: 'lambda' });
     if (f.turbo) add(f.turbo === 2 ? 'bad' : 'warn', 'Turbo en surrégime (' + s.pr.toFixed(2) + ' bar, limite ' + cfg.prMax.toFixed(2) + ')', 'Le turbo tourne au delà de sa plage utile. Baisse la pression visée ou monte un turbo plus gros.', { view: 'maps', map: 'boost' });
     if (f.clutch) add(f.clutch === 2 ? 'bad' : 'warn', 'Embrayage au maximum (' + N0(s.nm) + ' Nm pour ' + N0(cfg.clutchNm) + ' Nm)', 'Il va patiner et brûler. Monte un embrayage renforce ou baisse le limiteur de couple.', { view: 'parts' });
     if (f.gear) add('bad', 'Boîte au delà de sa capacité (' + N0(s.nm) + ' Nm pour ' + N0(cfg.gearNm) + ' Nm)', 'Les pignons vont casser. Monte une boîte renforcée ou plafonne le couple.', { view: 'parts' });
@@ -75,18 +75,18 @@
     // qui limite le couple ?
     const l = res.lim[s.iNm], rr = N0(s.nmRpm / 50) * 50;
     if (!out.some(o => o.lv === 'bad')) {
-      if (l === 1) add('tip', 'Le limiteur de couple décide', 'A ' + rr + ' tr/min c\'est le limiteur de couple (' + N0(at(res, s.nmRpm, 'fTq') > 0 ? s.nm : s.nm) + ' Nm) qui plafonne. Monte-le d\'un petit pas pour gagner du couple, puis vérifie fumée et EGT.', { view: 'maps', map: 'tqlim' });
+      if (l === 1) add('tip', 'Le limiteur de couple décide', 'À ' + rr + ' tr/min c\'est le limiteur de couple (' + N0(at(res, s.nmRpm, 'fTq') > 0 ? s.nm : s.nm) + ' Nm) qui plafonne. Monte-le d\'un petit pas pour gagner du couple, puis vérifie fumée et EGT.', { view: 'maps', map: 'tqlim' });
       else if (l === 0) add('tip', 'La demande conducteur décide', 'Le couple demande par la pédale est atteint : monte la carte Demande conducteur (et le limiteur de couple) pour en obtenir plus.', { view: 'maps', map: 'wish' });
-      else if (l === 2) add('tip', c.diesel ? 'Le limiteur de fumée décide' : 'L\'air disponible décide', c.diesel ? 'A ' + rr + ' tr/min l\'ECU est limite par l\'air disponible. Plus de pression de turbo ou un limiteur de fumée plus haut donnent plus de carburant, mais surveille la fumée.' : 'L\'ECU injecte tout ce que l\'air permet. Pour plus de puissance il faut plus d\'air : admission, échappement, culasse, cames ou turbo.', { view: 'maps', map: c.diesel ? 'smoke' : 'boost' });
-      else if (l === 3) add('warn', 'Injecteurs ou pompe au maximum', 'Le débit de carburant matériel est atteint a ' + rr + ' tr/min. Aucun réglage logiciel ne donne plus : il faut des injecteurs et une pompe plus gros.', { view: 'parts' });
+      else if (l === 2) add('tip', c.diesel ? 'Le limiteur de fumée décide' : 'L\'air disponible décide', c.diesel ? 'À ' + rr + ' tr/min l\'ECU est limite par l\'air disponible. Plus de pression de turbo ou un limiteur de fumée plus haut donnent plus de carburant, mais surveille la fumée.' : 'L\'ECU injecte tout ce que l\'air permet. Pour plus de puissance il faut plus d\'air : admission, échappement, culasse, cames ou turbo.', { view: 'maps', map: c.diesel ? 'smoke' : 'boost' });
+      else if (l === 3) add('warn', 'Injecteurs ou pompe au maximum', 'Le débit de carburant matériel est atteint à ' + rr + ' tr/min. Aucun réglage logiciel ne donne plus : il faut des injecteurs et une pompe plus gros.', { view: 'parts' });
     }
     // turbo qui n'atteint pas la consigne
     if (cfg.turbo) {
       let gap = 0, gi = 0; res.rpm.forEach((r, i) => { const g = res.bt[i] - res.b[i]; if (r > res.lo + (res.hi - res.lo) * 0.3 && g > gap) { gap = g; gi = i; } });
-      if (gap > 0.15) add('warn', 'Le turbo n\'atteint pas la consigne', 'A ' + N0(res.rpm[gi] / 50) * 50 + ' tr/min la pression est de ' + res.b[gi].toFixed(2) + ' bar pour ' + res.bt[gi].toFixed(2) + ' demandes. Il manque de débit : un turbo plus gros ou un échappement plus libre aident.', { view: 'parts' });
+      if (gap > 0.15) add('warn', 'Le turbo n\'atteint pas la consigne', 'À ' + N0(res.rpm[gi] / 50) * 50 + ' tr/min la pression est de ' + res.b[gi].toFixed(2) + ' bar pour ' + res.bt[gi].toFixed(2) + ' demandés. Il manque de débit : un turbo plus gros ou un échappement plus libre aident.', { view: 'parts' });
       // temps de réponse
       const thr = 0.9 * s.nm; let ri = res.nm.findIndex(v => v >= thr);
-      if (ri >= 0 && res.rpm[ri] > res.lo + (res.hi - res.lo) * 0.38) add('tip', 'Turbo tardif', 'Le couple n\'est a 90 % qu\'a ' + N0(res.rpm[ri] / 50) * 50 + ' tr/min. Un gros turbo se réveille haut : compense avec un volant allege ou une pression de consigne plus douce en bas.');
+      if (ri >= 0 && res.rpm[ri] > res.lo + (res.hi - res.lo) * 0.38) add('tip', 'Turbo tardif', 'Le couple n\'est à 90 % qu\'à ' + N0(res.rpm[ri] / 50) * 50 + ' tr/min. Un gros turbo se réveille haut : compense avec un volant allégé ou une pression de consigne plus douce en bas.');
     }
     // objectif de stage
     if (ctx.stage) {
@@ -94,7 +94,7 @@
       if (g < tg * 0.97) {
         const miss = missingFromPack(cfg, ctx.stage).map(id => PART[id].name);
         add('warn', 'Objectif Stage ' + ctx.stage + ' : ' + N0(g * 100) + ' % sur ' + N0(tg * 100) + ' %', 'Il manque environ ' + N0(stock.sum.hp * tg - (s.hp - stock.sum.hp)) + ' ch.' + (miss.length ? ' Pièces du pack pas encore montees : ' + miss.slice(0, 4).join(', ') + '.' : ' Ajuste les cartes.'), miss.length ? { view: 'parts' } : { view: 'maps' });
-      } else if (g >= tg * 0.97 && s.level < 2) add('ok', 'Objectif Stage ' + ctx.stage + ' atteint', N0(g * 100) + ' % de puissance en plus pour ' + N0(tg * 100) + ' % demandes.');
+      } else if (g >= tg * 0.97 && s.level < 2) add('ok', 'Objectif Stage ' + ctx.stage + ' atteint', N0(g * 100) + ' % de puissance en plus pour ' + N0(tg * 100) + ' % demandés.');
     }
     if (!out.some(o => o.lv === 'bad' || o.lv === 'warn')) {
       const g = s.hp / stock.sum.hp - 1;

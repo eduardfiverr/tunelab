@@ -104,9 +104,9 @@
   const PARTS = [];
   const P = (slot, id, name, tier, price, fx, desc, only, rec) => PARTS.push({ slot, id, name, tier, price, fx, desc, only: only || '', rec: rec || [] });
 
-  P('intake', 'int-sport', 'Filtre a air sport', 2, 90, { ve: 1.008, iat: -1 }, "Filtre moins restrictif. Gain minime mais gratuit en chaleur.");
-  P('intake', 'int-kit', 'Kit admission directe', 2, 450, { ve: 1.022, iat: -3 }, "Boîte a air + tuyau lisse. Plus d'air, un peu plus de bruit d'admission.");
-  P('intake', 'int-itb', 'Papillons individuels (ITB)', 4, 3200, { ve: 1.05, iat: -4, camShift: 0.02 }, "Un papillon par cylindre : réponse très vive et meilleur remplissage a haut régime.", 'n');
+  P('intake', 'int-sport', 'Filtre à air sport', 2, 90, { ve: 1.008, iat: -1 }, "Filtre moins restrictif. Gain minime mais gratuit en chaleur.");
+  P('intake', 'int-kit', 'Kit admission directe', 2, 450, { ve: 1.022, iat: -3 }, "Boîte à air + tuyau lisse. Plus d'air, un peu plus de bruit d'admission.");
+  P('intake', 'int-itb', 'Papillons individuels (ITB)', 4, 3200, { ve: 1.05, iat: -4, camShift: 0.02 }, "Un papillon par cylindre : réponse très vive et meilleur remplissage à haut régime.", 'n');
 
   P('intercooler', 'ic-1', 'Intercooler plus gros', 2, 700, { iat: -14 }, "Refroidit mieux l'air comprime : plus dense, moins de cliquetis, moins de chaleur.", 't');
   P('intercooler', 'ic-2', 'Intercooler face avant', 3, 1400, { iat: -26 }, "Grosse surface d'échange, perte de charge faible.", 't');
@@ -114,12 +114,12 @@
 
   P('turbo', 'tb-1', 'Turbo hybride', 3, 2400, { gain: 1.18, rS: 150, tau: 0.05, pr: 1.25 }, "Même carter, roue plus grosse : plus de débit sans trop de temps de réponse.", 't');
   P('turbo', 'tb-2', 'Turbo plus gros', 4, 4200, { gain: 1.4, rS: 350, tau: 0.15, pr: 1.55 }, "Beaucoup plus de débit, mais il se réveille plus haut en régime.", 't');
-  P('turbo', 'tb-3', 'Gros turbo', 5, 6800, { gain: 1.8, rS: 650, tau: 0.3, pr: 2.0 }, "Pour les gros objectifs : puissant, très long a se réveiller.", 't');
-  P('turbo', 'kit-1', 'Kit turbo basse pression (0,5 bar)', 4, 5200, { kit: 1.5 }, "Transforme l'atmo en turbo. Pression douce : le moteur d'origine encaisse a peu près.", 'n', ['inj-1', 'ic-1']);
+  P('turbo', 'tb-3', 'Gros turbo', 5, 6800, { gain: 1.8, rS: 650, tau: 0.3, pr: 2.0 }, "Pour les gros objectifs : puissant, très long à se réveiller.", 't');
+  P('turbo', 'kit-1', 'Kit turbo basse pression (0,5 bar)', 4, 5200, { kit: 1.5 }, "Transforme l'atmo en turbo. Pression douce : le moteur d'origine encaisse à peu près.", 'n', ['inj-1', 'ic-1']);
   P('turbo', 'kit-2', 'Kit turbo moyenne pression (0,9 bar)', 5, 7800, { kit: 1.9 }, "Gros gain, mais il faut des pistons forgés et plus de carburant.", 'n', ['int-f1', 'inj-2', 'pump-2', 'ic-2']);
   P('turbo', 'kit-3', 'Kit turbo haute pression (1,3 bar)', 5, 10500, { kit: 2.3 }, "Pour un moteur renforce. Le cliquetis et l'embrayage deviennent les limites.", 'n', ['int-f2', 'inj-3', 'pump-3', 'ic-3', 'cl-2']);
 
-  P('manifold', 'hdr', 'Collecteur tubulaire / headers', 3, 1300, { ve: 1.03, back: 0.93 }, "Évacuation des gaz plus fluide : gain surtout a haut régime, bruit en plus.");
+  P('manifold', 'hdr', 'Collecteur tubulaire / headers', 3, 1300, { ve: 1.03, back: 0.93 }, "Évacuation des gaz plus fluide : gain surtout à haut régime, bruit en plus.");
   P('cat', 'cat-sport', 'Catalyseur sport', 2, 450, { back: 0.96 }, "Moins de contre-pression, dépollution conservée.");
   P('cat', 'cat-none', 'Catalyseur supprime (circuit)', 3, 180, { back: 0.88, noCat: 1 }, "Meilleur débit mais non homologué : usage circuit uniquement.");
   P('exhaust', 'ex-cb', 'Ligne cat-back inox', 2, 850, { back: 0.95 }, "Silencieux moins restrictif, sonorité plus marquée.");
@@ -128,31 +128,31 @@
   P('inj', 'inj-1', 'Injecteurs +20 %', 3, 900, { inj: 1.2 }, "Plus de débit de carburant possible avant que l'ECU plafonne.");
   P('inj', 'inj-2', 'Injecteurs +40 %', 4, 1800, { inj: 1.4 }, "Pour les gros gains de puissance.");
   P('inj', 'inj-3', 'Injecteurs +70 %', 5, 3400, { inj: 1.7 }, "Débit très élevé, pour les builds extrêmes.");
-  P('pump', 'pump-1', 'Pompe haute pression renforcée', 3, 800, { pump: 1.2 }, "Alimente les injecteurs : sans elle, le débit chute a haut régime.");
-  P('pump', 'pump-2', 'Pompe HP + regulateur', 4, 1700, { pump: 1.45 }, "Débit nettement supérieur, rail plus stable.");
+  P('pump', 'pump-1', 'Pompe haute pression renforcée', 3, 800, { pump: 1.2 }, "Alimente les injecteurs : sans elle, le débit chute à haut régime.");
+  P('pump', 'pump-2', 'Pompe HP + régulateur', 4, 1700, { pump: 1.45 }, "Débit nettement supérieur, rail plus stable.");
   P('pump', 'pump-3', 'Pompe double / rail course', 5, 3000, { pump: 1.8 }, "Pour les builds extrêmes.");
 
   P('internals', 'int-f1', 'Pistons et bielles forgés', 4, 3800, { pcp: 25, knock: 1.0 }, "Le bas moteur tient plus de pression cylindre et de cliquetis.");
-  P('internals', 'int-f2', 'Forgés + compression abaissée', 5, 5200, { pcp: 45, knock: 2.0, cr: -1.0 }, "Pistons forgés a compression réduite : indispensable pour de fortes pressions de turbo en essence.");
-  P('cams', 'cam-1', 'Arbres a cames sport', 3, 1800, { camShift: 0.1, ve: 1.025 }, "Ouvrent les soupapes plus longtemps : gain en haut, perte en bas.", 'n');
-  P('cams', 'cam-2', 'Arbres a cames course', 4, 3200, { camShift: 0.18, ve: 1.03 }, "Profil très agressif. Ralenti nerveux, gain important a haut régime.", 'n');
-  P('head', 'head-1', 'Culasse polie / portée', 3, 1500, { ve: 1.03 }, "Conduits mieux écoulés : plus d'air a tous les régimes.");
+  P('internals', 'int-f2', 'Forgés + compression abaissée', 5, 5200, { pcp: 45, knock: 2.0, cr: -1.0 }, "Pistons forgés à compression réduite : indispensable pour de fortes pressions de turbo en essence.");
+  P('cams', 'cam-1', 'Arbres à cames sport', 3, 1800, { camShift: 0.1, ve: 1.025 }, "Ouvrent les soupapes plus longtemps : gain en haut, perte en bas.", 'n');
+  P('cams', 'cam-2', 'Arbres à cames course', 4, 3200, { camShift: 0.18, ve: 1.03 }, "Profil très agressif. Ralenti nerveux, gain important à haut régime.", 'n');
+  P('head', 'head-1', 'Culasse polie / portée', 3, 1500, { ve: 1.03 }, "Conduits mieux écoulés : plus d'air à tous les régimes.");
   P('bore', 'bore-1', 'Alesage / course +8 % (cylindrée)', 4, 3600, { disp: 1.08 }, "Plus de cylindrée : plus d'air et plus de couple partout. Demande des internes forgés.", '', ['int-f1']);
   P('bore', 'bore-2', 'Stroker +15 % (cylindrée)', 5, 5200, { disp: 1.15 }, "Grosse augmentation de cylindrée. Moteur renforce obligatoire.", '', ['int-f2']);
-  P('cooling', 'cool-1', 'Radiateur et circuit d\'huile renforces', 2, 600, { knock: 0.4, egt: -20 }, "Moteur plus frais : moins de cliquetis, EGT un peu plus basse.");
+  P('cooling', 'cool-1', 'Radiateur et circuit d\'huile renforcés', 2, 600, { knock: 0.4, egt: -20 }, "Moteur plus frais : moins de cliquetis, EGT un peu plus basse.");
   P('cooling', 'cool-2', 'Radiateur alu + refroidisseur d\'huile', 4, 1400, { knock: 0.8, egt: -40 }, "Meilleur refroidissement en usage intensif.");
 
   P('clutch', 'cl-1', 'Embrayage renforce', 2, 700, { clutch: 1.4 }, "Supporte plus de couple avant de patiner.");
-  P('clutch', 'cl-2', 'Embrayage fritté', 4, 1400, { clutch: 2.0 }, "Tient bien le couple, plus raide a la pédale.");
+  P('clutch', 'cl-2', 'Embrayage fritté', 4, 1400, { clutch: 2.0 }, "Tient bien le couple, plus raide à la pédale.");
   P('clutch', 'cl-3', 'Embrayage bidisque', 5, 2600, { clutch: 3.0 }, "Pour les gros couples.");
-  P('flywheel', 'fw-1', 'Volant moteur allege', 3, 650, { fly: 0.7 }, "Moteur plus vif. Le banc monte plus vite en régime : le turbo a moins de temps pour réagir.");
-  P('gearbox', 'gb-1', 'Boîte renforcée', 3, 3500, { gear: 1.5 }, "Pignons renforces : supporte plus de couple.");
+  P('flywheel', 'fw-1', 'Volant moteur allégé', 3, 650, { fly: 0.7 }, "Moteur plus vif. Le banc monte plus vite en régime : le turbo a moins de temps pour réagir.");
+  P('gearbox', 'gb-1', 'Boîte renforcée', 3, 3500, { gear: 1.5 }, "Pignons renforcés : supporte plus de couple.");
   P('gearbox', 'gb-2', 'Boîte séquentielle', 5, 7000, { gear: 2.6, ratio: 1.12 }, "Pour très gros couples, rapports plus courts.");
 
   const SLOTS = [
     ['intake', 'Admission'], ['intercooler', 'Intercooler'], ['turbo', 'Turbo / kit turbo'], ['manifold', 'Collecteur'],
     ['cat', 'Catalyseur'], ['exhaust', 'Échappement'], ['inj', 'Injecteurs'], ['pump', 'Pompe carburant'],
-    ['internals', 'Bas moteur'], ['cams', 'Arbres a cames'], ['head', 'Culasse'], ['bore', 'Cylindrée'],
+    ['internals', 'Bas moteur'], ['cams', 'Arbres à cames'], ['head', 'Culasse'], ['bore', 'Cylindrée'],
     ['cooling', 'Refroidissement'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
   ];
 
@@ -163,7 +163,7 @@
     na: [[], ['int-kit', 'ex-cb', 'cat-sport'], ['hdr', 'cam-1', 'head-1', 'cool-1', 'fw-1'],
       ['kit-1', 'inj-1', 'pump-1', 'ic-1', 'cl-2', 'int-f1', 'gb-1'], ['kit-3', 'inj-2', 'pump-2', 'ic-2', 'int-f2', 'cl-2', 'gb-1', 'cool-2']],
   };
-  /* gain de puissance vise a chaque stage (fraction de la puissance d'origine) */
+  /* gain de puissance visé à chaque stage (fraction de la puissance d'origine) */
   const TARGETS = { forced: [0.15, 0.25, 0.4, 0.6, 0.85], na: [0.04, 0.09, 0.17, 0.45, 0.85] };
 
   const STAGES = [
@@ -181,20 +181,20 @@
     smoke: ['Limiteur de fumée', "Quantité maximale de carburant autorisée selon l'air disponible (pression de turbo et régime). Trop de carburant pour trop peu d'air donne de la fumée noire et des gaz d'échappement très chauds."],
     boost: ['Pression de suralimentation', "Pression d'air visée par le turbo, en bar absolu (1,00 = pression atmosphérique). Le turbo ne peut pas toujours la tenir : il a des limites de débit et de régime."],
     timing: ['Avance a l\'injection / allumage', "Moment ou le carburant brûlé, en degrés avant le point mort haut. Trop tard : moins de couple et plus de chaleur. Trop tot : pression de combustion élevée (diesel) ou cliquetis (essence)."],
-    lambda: ['Richesse (lambda)', "1,00 = mélange parfait. Moins de 1 = riche (plus froid, protège le moteur). Plus de 1 = pauvre (plus chaud, dangereux a pleine charge)."],
+    lambda: ['Richesse (lambda)', "1,00 = mélange parfait. Moins de 1 = riche (plus froid, protège le moteur). Plus de 1 = pauvre (plus chaud, dangereux à pleine charge)."],
     rev: ['Limiteur de régime', "Régime au delà duquel l'ECU coupe l'injection pour protéger le moteur."],
-    fuelchain: ['Chaîne de carburant', "L'ECU calculé plusieurs quantités de carburant et applique la PLUS PETITE. La barre claire est la limite qui décide a ce régime."],
-    egt: ['EGT', "Température des gaz d'échappement. Trop haute, elle abime turbo, collecteur et soupapes."],
+    fuelchain: ['Chaîne de carburant', "L'ECU calculé plusieurs quantités de carburant et applique la PLUS PETITE. La barre claire est la limite qui décide à ce régime."],
+    egt: ['EGT', "Température des gaz d'échappement. Trop haute, elle abîme turbo, collecteur et soupapes."],
     smoke_v: ['Fumée', "Part de carburant qui ne brûlé pas faute d'air. Au dessus de 30 % la fumée noire devient visible et le moteur s'encrasse."],
     pcp: ['Pression cylindre', "Pression maximale dans la chambre de combustion. Chaque moteur a un plafond avant d'abîmer pistons et joint de culasse."],
     knock: ['Cliquetis', "Combustion anormale en essence, provoquée par trop d'avance, trop de pression ou de chaleur. L'ECU retire de l'avance pour se protéger, et le moteur perd de la puissance."],
     turbo_v: ['Surrégime turbo', "Le turbo tourne trop vite : il s'use puis casse. Il faut un turbo plus gros ou moins de pression."],
     clutch_v: ['Embrayage', "Quand le couple dépasse la capacité de l'embrayage, il patine. Les gains deviennent inutilisables et il brûlé."],
     limp: ['Mode dégradé', "L'ECU limite fortement la puissance pour protéger le moteur après une erreur grave."],
-    stock: ['Courbe d\'origine', "La courbe pointillée montre la même voiture avec ses pièces et ses cartes d'origine, a la même position de pédale."],
+    stock: ['Courbe d\'origine', "La courbe pointillée montre la même voiture avec ses pièces et ses cartes d'origine, à la même position de pédale."],
     pedal: ['Pédale', "Position de pédale pendant l'essai. 100 % montre le maximum, 50 % et 80 % montrent comment la voiture se comporte en charge partielle."],
     stage: ['Stages', "Un stage est un lot de pièces plus un objectif : Stage 1 = reprogrammation seule, Stage 2 = admission, échappement et refroidissement, Stage 3 = turbo ou culasse, Stage 4 = gros turbo ou kit turbo, Stage 5 = build complet."],
-    grade: ['Note de l\'essai', "La note sur 20 additionne la performance par rapport a l'objectif, la sécurité du moteur et l'agrément de conduite."],
+    grade: ['Note de l\'essai', "La note sur 20 additionne la performance par rapport à l'objectif, la sécurité du moteur et l'agrément de conduite."],
   };
 
   return { ENGINES, CARS, PARTS, SLOTS, PACKS, TARGETS, STAGES, GLOSS };

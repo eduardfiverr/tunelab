@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TuneLab - Simulateur de remap moteur</title>
-<meta name="description" content="Apprends comment fonctionne le remap moteur sur un banc virtuel : cartes ECU, pièces, stages 1 a 5, coach. Simulateur d'entraînement, données simulées.">
+<meta name="description" content="Apprends comment fonctionne le remap moteur sur un banc virtuel : cartes ECU, pièces, stages 1 à 5, coach. Simulateur d'entraînement, données simulées.">
 <meta name="theme-color" content="#050B29">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050b29'/%3E%3Cpath d='M6 22l6-12 5 8 4-6 5 10' fill='none' stroke='%23ff8a1c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=24">
-<link rel="stylesheet" href="css/skin.css?v=24">
-<link rel="stylesheet" href="css/ui2.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=25">
+<link rel="stylesheet" href="css/skin.css?v=25">
+<link rel="stylesheet" href="css/ui2.css?v=25">
 </head>
 <body data-view="dyno">
 
@@ -47,7 +47,7 @@
       <div class="dcol">
         <button type="button" class="jobbar" id="jobbar" aria-label="Ouvrir le garage"></button>
         <div class="scene-wrap">
-          <canvas id="scene" aria-label="Voiture sur un banc a rouleaux"></canvas>
+          <canvas id="scene" aria-label="Voiture sur un banc à rouleaux"></canvas>
           <div class="scene-top">
             <div class="engine-tag"><b id="car-name"></b><span id="eng-name"></span><span class="parts-tag" id="parts-tag"></span></div>
             <div class="lamps" id="lamps" aria-live="polite"></div>
@@ -105,7 +105,7 @@
       <div class="tools" id="tools">
         <div class="tool-group"><span class="tg-k">Petits pas</span><button type="button" data-act="dec" aria-label="Diminuer les cases choisies">−</button><button type="button" data-act="inc" aria-label="Augmenter les cases choisies">+</button></div>
         <div class="tool-group"><span class="tg-k">En pourcent</span><button type="button" data-act="pct-down" aria-label="Diminuer en pourcent">−%</button><label class="pct"><input id="pct" type="text" inputmode="decimal" value="5" aria-label="Pourcentage"><span>%</span></label><button type="button" data-act="pct-up" aria-label="Augmenter en pourcent">+%</button></div>
-        <div class="tool-group"><span class="tg-k">Valeur</span><label class="pct setbox"><input id="setv" type="text" inputmode="decimal" aria-label="Valeur a appliquer aux cases choisies"></label><button type="button" data-act="set">Fixer</button></div>
+        <div class="tool-group"><span class="tg-k">Valeur</span><label class="pct setbox"><input id="setv" type="text" inputmode="decimal" aria-label="Valeur à appliquer aux cases choisies"></label><button type="button" data-act="set">Fixer</button></div>
         <div class="tool-group"><span class="tg-k">Retouche</span><button type="button" data-act="smooth">Lisser</button><button type="button" data-act="undo" id="undo">Annuler</button><button type="button" data-act="reset">Carte d'origine</button></div>
       </div>
       <p class="sel-note" id="sel-note"></p>
@@ -135,7 +135,7 @@
 </main>
 
 <footer class="legal">
-  <p><b>Simulateur d'entraînement.</b> Les moteurs sont inspirés de fiches techniques publiques (valeurs indicatives), mais les cartographies, les pièces et tous les résultats sont simulés par un modèle physique simplifie. Ils ne sont pas des données de calibration de vraies voitures et ne doivent jamais être copies sur un véhicule réel. Modifier un vrai calculateur peut abîmer le moteur et affecter assurance, garantie et homologation. Les marques citées le sont a titre indicatif.</p>
+  <p><b>Simulateur d'entraînement.</b> Les moteurs sont inspirés de fiches techniques publiques (valeurs indicatives), mais les cartographies, les pièces et tous les résultats sont simulés par un modèle physique simplifie. Ils ne sont pas des données de calibration de vraies voitures et ne doivent jamais être copies sur un véhicule réel. Modifier un vrai calculateur peut abîmer le moteur et affecter assurance, garantie et homologation. Les marques citées le sont à titre indicatif.</p>
   <p class="privacy">Aucun compte ni traceur. La progression est enregistrée dans ce navigateur (stockage local).</p>
   <button type="button" class="ghost" id="wipe">Effacer ma progression</button>
 </footer>
@@ -143,12 +143,12 @@
 <div class="toast" id="toast" hidden></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="modal-card" id="modal-card"></div></div>
 
-<script src="js/data.js?v=24"></script>
-<script src="js/model.js?v=24"></script>
-<script src="js/coach.js?v=24"></script>
-<script src="js/tuner.js?v=24"></script>
-<script src="js/cars.js?v=24"></script>
-<script src="js/scene.js?v=24"></script>
-<script src="js/app.js?v=24"></script>
+<script src="js/data.js?v=25"></script>
+<script src="js/model.js?v=25"></script>
+<script src="js/coach.js?v=25"></script>
+<script src="js/tuner.js?v=25"></script>
+<script src="js/cars.js?v=25"></script>
+<script src="js/scene.js?v=25"></script>
+<script src="js/app.js?v=25"></script>
 </body>
 </html>

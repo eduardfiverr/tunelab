@@ -129,13 +129,13 @@
   function mapDefs(eng, turboNow) {
     const c = calib(eng), ax = c.rpmAx, fl = c.fAx, d = [];
     const T = eng.T0;
-    d.push({ id: 'wish', name: 'Demande conducteur', unit: 'Nm', rows: PEDAL, rowLabel: 'Pedale %', cols: ax, min: 0, max: Math.round(T * 3), step: 5, dec: 0 });
+    d.push({ id: 'wish', name: 'Demande conducteur', unit: 'Nm', rows: PEDAL, rowLabel: 'Pédale %', cols: ax, min: 0, max: Math.round(T * 3), step: 5, dec: 0 });
     d.push({ id: 'tqlim', name: 'Limiteur de couple', unit: 'Nm', rows: [0], rowLabel: '', cols: ax, min: 0, max: Math.round(T * 3), step: 5, dec: 0 });
-    if (c.diesel) d.push({ id: 'smoke', name: 'Limiteur de fumee', unit: 'mg/cycle', rows: BOOSTAX, rowLabel: 'Pression bar', cols: ax, min: 0, max: 400, step: 1, dec: 1 });
+    if (c.diesel) d.push({ id: 'smoke', name: 'Limiteur de fumée', unit: 'mg/cycle', rows: BOOSTAX, rowLabel: 'Pression bar', cols: ax, min: 0, max: 400, step: 1, dec: 1 });
     else d.push({ id: 'lambda', name: 'Richesse (lambda)', unit: 'lambda', rows: fl, rowLabel: 'Carburant mg', cols: ax, min: 0.7, max: 1.2, step: 0.01, dec: 2 });
     if (c.turbo || turboNow) d.push({ id: 'boost', name: 'Pression de turbo', unit: 'bar abs', rows: fl, rowLabel: 'Carburant mg', cols: ax, min: 1.0, max: 3.6, step: 0.02, dec: 2 });
     d.push({ id: 'timing', name: c.diesel ? 'Avance injection' : 'Avance allumage', unit: 'deg avant PMH', rows: fl, rowLabel: 'Carburant mg', cols: ax, min: -5, max: 55, step: 0.25, dec: 1 });
-    if (!c.diesel) d.push({ id: 'rev', name: 'Limiteur de regime', unit: 'tr/min', rows: [0], rowLabel: '', cols: ['max'], min: 3000, max: Math.round(eng.red * 1.05), step: 50, dec: 0 });
+    if (!c.diesel) d.push({ id: 'rev', name: 'Limiteur de régime', unit: 'tr/min', rows: [0], rowLabel: '', cols: ['max'], min: 3000, max: Math.round(eng.red * 1.05), step: 50, dec: 0 });
     return d;
   }
 

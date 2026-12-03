@@ -209,7 +209,7 @@
     const c = cfg(), out = []; let fl = res && res.sum ? res.sum.flags : null;
     LAMPS.forEach(([key, lab, g]) => {
       if (c.c.diesel && (key === 'knock' || key === 'lean')) return; if (!c.c.diesel && (key === 'smoke' || key === 'pcp')) return; if (!c.turbo && key === 'turbo') return;
-      const lv = fl ? fl[key] : 0; out.push('<button type="button" class="lamp' + (lv === 2 ? ' r' : lv === 1 ? ' w' : '') + '" data-g="' + g + '" aria-label="' + lab + ' : ce que ca veut dire">' + lab + '</button>');
+      const lv = fl ? fl[key] : 0; out.push('<button type="button" class="lamp' + (lv === 2 ? ' r' : lv === 1 ? ' w' : '') + '" data-g="' + g + '" aria-label="' + lab + ' : ce que ça veut dire">' + lab + '</button>');
     });
     return out.join('');
   }
@@ -248,7 +248,7 @@
     let line;
     if (run.anim) line = 'Essai en cours : ' + N0(run.live.rpm) + ' tr/min';
     else if (res && res.sum) { const d = res.sum.hp / st.sum.hp - 1; line = 'Dernier essai : ' + (d >= 0 ? '+' : '') + N0(d * 100) + ' % de puissance par rapport a l\'origine (' + N0(st.sum.hp) + ' ch, ' + N0(st.sum.nm) + ' Nm).'; }
-    else line = 'Origine : ' + N0(st.sum.hp) + ' ch, ' + N0(st.sum.nm) + ' Nm. Regle les cartes ou monte des pièces, puis lance un essai.';
+    else line = 'Origine : ' + N0(st.sum.hp) + ' ch, ' + N0(st.sum.nm) + ' Nm. Règle les cartes ou monte des pièces, puis lance un essai.';
     $('#ro-line').textContent = line;
   }
   function renderChain(res, scrub) {
@@ -258,7 +258,7 @@
     const rows = [['Demande conducteur', res.fWish[i]], ['Limiteur de couple', res.fTq[i]], [c.c.diesel ? 'Limiteur de fumée' : 'Air disponible', res.fAir[i]], ['Injecteurs / pompe', res.fInj[i]]];
     const mx = Math.max(...rows.map(r => r[1])) * 1.05, win = res.lim[i];
     $('#chain-rows').innerHTML = rows.map((r, k) => '<div class="cr' + (k === win ? ' win' : '') + '"><span>' + r[0] + '</span><div class="bar-b"><i style="width:' + Math.min(100, r[1] / mx * 100) + '%"></i></div><b>' + r[1].toFixed(1) + '</b></div>').join('');
-    $('#chain-at').textContent = 'a ' + N0(res.rpm[i]) + ' tr/min · ' + N0(res.nm[i]) + ' Nm · ' + N0(res.hp[i]) + ' ch';
+    $('#chain-at').textContent = 'à ' + N0(res.rpm[i]) + ' tr/min · ' + N0(res.nm[i]) + ' Nm · ' + N0(res.hp[i]) + ' ch';
     const flc = (v, a, r) => (v > r ? 'r' : v > a ? 'w' : ''), b = res.b[i];
     const items = [];
     if (c.turbo) items.push(['PRESSION TURBO bar', b.toFixed(2), Math.min(100, (b - 1) / 2.4 * 100), flc(b, c.prMax, c.prMax * 1.08)]);
@@ -288,7 +288,7 @@
     el.hidden = false;
     el.innerHTML = '<div class="panel-head"><h2>Rapport d\'essai · ' + esc(TESTS[run.type || 'full'][0]) + ' <button type="button" class="q" data-g="grade" aria-label="Explication : note">?</button></h2><button type="button" class="ghost" id="replay">Rejouer</button></div>' +
       '<div class="grade"><div class="grade-l ' + g.letter + '">' + g.letter + '</div><div class="grade-s"><b>' + g.score.toFixed(1) + ' / 20</b><br>Performance ' + g.perf + '/10 · Sécurité ' + g.safety + '/6 · Agrément ' + g.drive + '/4</div></div>' +
-      '<table class="stats">' + row('Puissance max a ' + N0(s.hpRpm) + ' tr/min', s.hp, pc(s.hp, st.hp), 'ch') + row('Couple max a ' + N0(s.nmRpm) + ' tr/min', s.nm, pc(s.nm, st.nm), 'Nm') +
+      '<table class="stats">' + row('Puissance max à ' + N0(s.hpRpm) + ' tr/min', s.hp, pc(s.hp, st.hp), 'ch') + row('Couple max à ' + N0(s.nmRpm) + ' tr/min', s.nm, pc(s.nm, st.nm), 'Nm') +
       row('EGT max', s.egt, null, '°C') + (c.c.diesel ? row('Fumée max', s.smoke, null, '%') + row('Pression cylindre max', s.pcp, null, 'bar') : row('Cliquetis max', s.sev, null, '°', 1)) + (c.turbo ? row('Pression turbo max', s.pr, null, 'bar', 2) : '') + '</table>' +
       (run.passes && run.passes.length > 1 ? passTable() : '') + '<div class="flags">' + chips + '</div>' + verdictHtml(res.verdict || { good: [], bad: [] }, true) + '<div class="coach-h">Le coach</div><div class="coach">' + res.coach.map((m, k) => '<div class="cmsg c-' + m.lv + '"><b>' + esc(m.t) + '</b><p>' + esc(m.x) + '</p>' + (m.go ? '<button type="button" class="ghost" data-go="' + m.go.view + '" data-map="' + (m.go.map || '') + '">' + (m.go.view === 'maps' ? 'Ouvrir la carte' : 'Voir les pièces') + '</button>' : '') + '</div>').join('') + '</div>';
   }
@@ -475,7 +475,7 @@
     const sel_ = ENG[swapPick] || cur;
     const cost = 3500 + Math.round(sel_.P * 35 / 100) * 100, lock = career() && unlocked() < 3;
     $('#swap').innerHTML = '<div class="panel-head"><h2>Swap moteur complet · ' + esc(cr.brand + ' ' + cr.model) + '</h2><span class="chip">' + esc(cur.name) + '</span></div>' +
-      '<p style="margin:0 0 8px;color:var(--tx2);font-size:13px">Remplacé le moteur d\'origine par un autre. Les pièces moteur (admission, turbo, injection, bas moteur) sont retirees, les cartes repartent d\'origine. Embrayage, boîte, échappement et refroidissement restent sur la voiture.</p>' +
+      '<p style="margin:0 0 8px;color:var(--tx2);font-size:13px">Remplace le moteur d\'origine par un autre. Les pièces moteur (admission, turbo, injection, bas moteur) sont retirées, les cartes repartent d\'origine. Embrayage, boîte, échappement et refroidissement restent sur la voiture.</p>' +
       '<div class="preset-row"><select id="swap-sel" class="sel" style="max-width:100%">' + opts + '</select><button type="button" class="btn orange" id="swap-go"' + (lock || sel_.id === k.engine || (career() && p.money < cost) ? ' disabled' : '') + '>Swapper (' + (career() ? eur(cost) : 'gratuit') + ')</button>' + (lock ? '<span class="chip warn">Débloqué au Stage 3</span>' : '') + '</div>' +
       (cur.id !== cr.engine ? '<button type="button" class="ghost" id="swap-back">Remettre le moteur d\'origine</button>' : '');
     const owned = c => !career() || p.owned.includes(c.id);
@@ -516,7 +516,7 @@
   /* ------------------------------------------------------------ STAGES */
   function renderStages() {
     const eng = stEng(), cr = car(), p = P(), up = unlocked(), c = cfg();
-    let h = '<div class="panel"><div class="panel-head"><h2>Stages · ' + esc(cr.brand + ' ' + cr.model) + '</h2>' + (career() ? '<span class="chip">budget ' + eur(p.money) + '</span>' : '<span class="chip">entraînement : choisis l\'objectif que tu veux viser</span>') + '</div><p style="margin:0;color:var(--tx2);font-size:13px">Un stage est un lot de pièces plus un objectif. Pour le valider : un essai a 100 % de pédale, avec le gain demande et aucun voyant rouge.' + (career() ? ' Reussir un stage rapporte de l\'argent et débloqué le suivant.' : '') + '</p></div>';
+    let h = '<div class="panel"><div class="panel-head"><h2>Stages · ' + esc(cr.brand + ' ' + cr.model) + '</h2>' + (career() ? '<span class="chip">budget ' + eur(p.money) + '</span>' : '<span class="chip">entraînement : choisis l\'objectif que tu veux viser</span>') + '</div><p style="margin:0;color:var(--tx2);font-size:13px">Un stage est un lot de pièces plus un objectif. Pour le valider : un essai à 100 % de pédale, avec le gain demande et aucun voyant rouge.' + (career() ? ' Reussir un stage rapporte de l\'argent et débloqué le suivant.' : '') + '</p></div>';
     D.STAGES.forEach(s => {
       const t = TLC.gainTarget(eng, s.n), done = p.done[p.carId + ':' + s.n], lock = career() && s.n > up, cur = s.n === curStage(), pack = TLC.stagePack(eng, s.n), miss = TLC.missingFromPack(c, s.n);
       const cost = miss.reduce((a, id) => a + PART[id].price, 0);
@@ -530,7 +530,7 @@
   function renderHist() {
     const p = P(), el = $('#hist');
     el.innerHTML = '<div class="panel-head"><h2>Historique des essais</h2><span class="chip">' + p.hist.length + ' essai' + (p.hist.length > 1 ? 's' : '') + '</span></div>' +
-      (p.hist.length ? p.hist.map(h => '<div class="hist-row"><div class="gl grade-l ' + h.grade.letter + '" style="font-size:28px;width:36px">' + h.grade.letter + '</div><div><b>' + esc(h.label) + '</b> <span class="chip">Stage ' + h.stage + '</span>' + (h.type && h.type !== 'full' ? ' <span class="chip acc">' + esc(TESTS[h.type][0]) + (h.pass ? ' · ' + esc(h.pass) : '') + '</span>' : '') + '<small>' + esc(h.engine) + ' · ' + h.parts + ' pièces · pédale ' + h.pedal + ' %</small><small>' + N0(h.hp) + ' ch a ' + N0(h.hpRpm) + ' · ' + N0(h.nm) + ' Nm a ' + N0(h.nmRpm) + ' · note ' + h.grade.score.toFixed(1) + '/20 · ' + new Date(h.id).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</small></div><div class="hist-acts"><button type="button" class="ghost" data-hover="' + h.id + '">Superposer</button><button type="button" class="ghost" data-replay="' + h.id + '">Rejouer</button><button type="button" class="ghost" data-del="' + h.id + '">Supprimer</button></div></div>').join('') : '<p class="empty">Aucun essai pour l\'instant. Lance un passage au banc.</p>');
+      (p.hist.length ? p.hist.map(h => '<div class="hist-row"><div class="gl grade-l ' + h.grade.letter + '" style="font-size:28px;width:36px">' + h.grade.letter + '</div><div><b>' + esc(h.label) + '</b> <span class="chip">Stage ' + h.stage + '</span>' + (h.type && h.type !== 'full' ? ' <span class="chip acc">' + esc(TESTS[h.type][0]) + (h.pass ? ' · ' + esc(h.pass) : '') + '</span>' : '') + '<small>' + esc(h.engine) + ' · ' + h.parts + ' pièces · pédale ' + h.pedal + ' %</small><small>' + N0(h.hp) + ' ch à ' + N0(h.hpRpm) + ' · ' + N0(h.nm) + ' Nm à ' + N0(h.nmRpm) + ' · note ' + h.grade.score.toFixed(1) + '/20 · ' + new Date(h.id).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</small></div><div class="hist-acts"><button type="button" class="ghost" data-hover="' + h.id + '">Superposer</button><button type="button" class="ghost" data-replay="' + h.id + '">Rejouer</button><button type="button" class="ghost" data-del="' + h.id + '">Supprimer</button></div></div>').join('') : '<p class="empty">Aucun essai pour l\'instant. Lance un passage au banc.</p>');
   }
   function histSeries(h) { const s = h.series; return { rpm: s.rpm, hp: s.hp, nm: s.nm, b: s.b, egt: s.egt, smoke: s.smoke, n: s.rpm.length, lo: s.rpm[0], hi: s.rpm[s.rpm.length - 1], pedal: h.pedal }; }
 
