@@ -95,3 +95,4 @@ body[data-view=quests] #view-quests{display:block}
 .mh-steps b{display:block}.mh-steps span{display:block;font-size:13px;color:var(--tx2);margin:2px 0 6px}
 .mh-tip{border-left:3px solid var(--acc);padding:4px 12px}.mh-tip b{font-size:15px}.mh-tip p{margin:4px 0;font-size:13px;color:var(--tx2)}.mh-tip .warn{color:#ffd36a}.mh-tip .ok{color:#6be3a0}
 .maphelp{margin:10px 0}
+.compat{color:#6be3a0;font-style:normal}

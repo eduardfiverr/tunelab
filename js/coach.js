@@ -9,6 +9,7 @@
 
   /* pièces utilisables sur ce moteur dans l'etat actuel */
   function partAllowed(cfg, p) {
+    if (p.cars && !p.cars.some(t => t === cfg.car.brand || cfg.eng.id.indexOf(t) === 0)) return false;
     if (!p.only) return true;
     if (p.only === 'n') return cfg.eng.asp === 'n';
     if (p.only === 't') return cfg.turbo;

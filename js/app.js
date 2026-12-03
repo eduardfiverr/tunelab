@@ -545,6 +545,7 @@
     renderHeader();
   }
   function setPartSilent(slot, id) { const t = toast; toast = () => { }; try { setPart(slot, id); } finally { toast = t; } }
+  const compatTxt = p => p.cars.map(t => (t[0] === t[0].toUpperCase() ? t : 'moteur ' + t.toUpperCase())).join(', ');
   function renderParts() {
     const c = cfg(), k = cs(), fx = c.fx, eng = c.eng, cc = c.c;
     const hpFuel = eng.P * 1.341 * Math.min(c.qInj, c.qPump) / (cc.fPk * eng.pRpm);
@@ -560,7 +561,7 @@
       h += '<div class="slot"><h3>' + label + '</h3><div class="opts">' + '<div class="opt' + (!inst ? ' on' : '') + '"><b>D\'origine</b><p>Pièce d\'usine.</p><div class="row"><span class="price"></span>' + (inst ? '<button type="button" class="btn sell" data-set="' + slot + '" data-id="">' + (career() ? 'Revendre (' + eur(PART[inst].price * 0.7) + ')' : 'Retirer') + '</button>' : '<span class="chip ok">montée</span>') + '</div></div>' +
         list.map(p => {
           const on = inst === p.id, lock = career() && p.tier > unlocked(), rec = (p.rec || []).map(r => PART[r].name).join(', ');
-          return '<div class="opt' + (on ? ' on' : '') + (lock ? ' locked' : '') + '"><b>' + esc(p.name) + '</b><p>' + esc(p.desc) + (rec ? ' <i>Conseille avec : ' + esc(rec) + '.</i>' : '') + '</p><div class="row"><span class="price">' + eur(p.price) + ' <span class="chip">Stage ' + p.tier + '</span></span>' + (on ? '<span class="chip ok">montée</span>' : '<button type="button" class="btn" data-set="' + slot + '" data-id="' + p.id + '"' + (lock ? ' disabled' : '') + '>' + (lock ? 'Verrouille' : 'Monter') + '</button>') + '</div></div>';
+          return '<div class="opt' + (on ? ' on' : '') + (lock ? ' locked' : '') + '"><b>' + esc(p.name) + '</b><p>' + esc(p.desc) + (p.cars ? ' <i class="compat">Pour : ' + esc(compatTxt(p)) + '.</i>' : '') + (rec ? ' <i>Conseillé avec : ' + esc(rec) + '.</i>' : '') + '</p><div class="row"><span class="price">' + eur(p.price) + ' <span class="chip">Stage ' + p.tier + '</span></span>' + (on ? '<span class="chip ok">montée</span>' : '<button type="button" class="btn" data-set="' + slot + '" data-id="' + p.id + '"' + (lock ? ' disabled' : '') + '>' + (lock ? 'Verrouille' : 'Monter') + '</button>') + '</div></div>';
         }).join('') + '</div></div>';
     });
     if (eng.asp === 'n' && !c.turbo) h += '<p class="chip" style="margin:6px 0">Intercooler et pièces turbo : disponibles après le montage d\'un kit turbo.</p>';
@@ -569,7 +570,7 @@
 
   /* ------------------------------------------------------------ GARAGE */
   let carFilter = 'all', swapPick = null, carBrand = 'all', carSort = 'def';
-  const KEEP = ['clutch', 'flywheel', 'gearbox', 'exhaust', 'cat', 'cooling'];
+  const KEEP = ['clutch', 'flywheel', 'gearbox', 'exhaust', 'cat', 'cooling', 'oil', 'ecu'];
   function engineClass(e) { return e.fuel === 'd' ? 'd' : e.asp; }
   function renderGarage() {
     const cr = car(), k = cs(), cur = ENG[k.engine], p = P();
@@ -630,7 +631,7 @@
   /* pieces bonus d'un stage : options en plus du pack pour gagner quelques pourcents de plus */
   function bonusParts(c, n, pack) {
     const have = {}; c.parts.forEach(id => (have[PART[id].slot] = PART[id]));
-    return D.PARTS.filter(p => p.tier <= n && !pack.includes(p.id) && TLC.partAllowed(c, p) && !(have[p.slot] && (have[p.slot].tier > p.tier || have[p.slot].id === p.id)) && !pack.some(id => PART[id].slot === p.slot && PART[id].tier >= p.tier)).sort((x, y) => x.price - y.price).slice(0, 8);
+    return D.PARTS.filter(p => p.tier <= n && !pack.includes(p.id) && TLC.partAllowed(c, p) && !(have[p.slot] && (have[p.slot].tier > p.tier || have[p.slot].id === p.id)) && !pack.some(id => PART[id].slot === p.slot && PART[id].tier >= p.tier)).sort((x, y) => x.price - y.price).slice(0, 12);
   }
   function bonusHtml(c, n, pack, lock) {
     const L = bonusParts(c, n, pack); if (!L.length || lock) return '';

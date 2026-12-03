@@ -175,11 +175,167 @@
   P('flywheel', 'fw-2', 'Volant très léger', 4, 900, { fly: 0.55 }, "Montée en régime très rapide. Moins de confort.");
   P('gearbox', 'gb-0', 'Huile de boîte course + différentiel', 2, 350, { gear: 1.2 }, "Un peu plus de couple encaissé pour presque rien.");
 
+  /* ------------------------------------------------------------ pieces du commerce (marques reelles, effets simules)
+     Q(slot, id, nom, stage, prix, effets, description, filtre moteur, [marques ou familles moteur compatibles]) */
+  const Q = (slot, id, name, tier, price, fx, desc, only, cars) => PARTS.push({ slot, id, name, tier, price, fx, desc: desc + ' (effet simulé)', only: only || '', rec: [], cars: cars || null });
+  const VAG = ['Volkswagen', 'Audi'], GERM = ['Volkswagen', 'Audi', 'BMW', 'Mercedes', 'Porsche'], JDM = ['Toyota', 'Nissan', 'Honda', 'Mazda'], FR = ['Peugeot', 'Renault'];
+
+  /* admission */
+  Q('intake', 'int-kn', 'Filtre K&N haut débit', 2, 120, { ve: 1.01 }, "Filtre lavable, un peu moins restrictif que l'origine.");
+  Q('intake', 'int-bmc', 'Filtre BMC Carbon Racing', 3, 260, { ve: 1.018, iat: -1 }, "Filtre sport avec boîtier carbone, flux d'air élevé.");
+  Q('intake', 'int-evt', 'Eventuri Carbon Intake', 4, 1250, { ve: 1.04, iat: -5 }, "Admission carbone à grand volume, très efficace en air froid.", '', ['BMW', 'Audi', 'Volkswagen', 'Mercedes']);
+  Q('intake', 'int-apr', 'APR Carbon Fiber Intake', 4, 1100, { ve: 1.038, iat: -5 }, "Admission fermée en carbone pour moteurs VAG.", '', VAG);
+  Q('intake', 'int-ie', 'Integrated Engineering Cold Air Intake', 3, 480, { ve: 1.025, iat: -4 }, "Admission à air froid pour les 4 et 5 cylindres turbo VAG.", '', ['ea888', 'ea855', 'ea839']);
+  Q('intake', 'int-spoon', 'Admission Spoon / Mugen Power', 3, 520, { ve: 1.03, iat: -3 }, "Admission d'inspiration japonaise pour moteurs Honda.", '', ['Honda']);
+  Q('intake', 'int-hks', 'HKS Super Power Flow', 3, 430, { ve: 1.025, iat: -2 }, "Filtre cône HKS avec tuyau lisse.", '', ['Toyota', 'Nissan', 'Mazda']);
+  Q('intake', 'int-mt', 'Mountune Cold Air Intake', 3, 450, { ve: 1.03, iat: -4 }, "Admission Mountune pour les EcoBoost et diesels Ford.", '', ['Ford']);
+  Q('intake', 'int-arma', 'ARMA Speed Carbon Intake', 4, 1300, { ve: 1.04, iat: -5 }, "Admission carbone pour moteurs AMG.", '', ['Mercedes']);
+  Q('intake', 'int-pip', 'Pipercross Kit Admission', 2, 220, { ve: 1.015 }, "Filtre panneau et conduit pour compactes françaises.", '', FR);
+  Q('intake', 'int-fab', 'Fabspeed Cold Air Intake', 3, 600, { ve: 1.03, iat: -3 }, "Admission performance pour Porsche.", '', ['Porsche']);
+  Q('intake', 'int-ams', 'AMS Performance Intake', 4, 900, { ve: 1.035, iat: -4 }, "Admission grand débit pour V6 et V8 Nissan.", '', ['vq35', 'vr38']);
+  Q('intake', 'int-gf', 'Green Filter + tuyau lisse (diesel)', 2, 160, { ve: 1.012 }, "Filtre à air diesel moins restrictif.", 'd');
+  Q('intake', 'int-fg', 'Forge Motorsport Induction Kit', 3, 380, { ve: 1.022, iat: -3 }, "Kit d'admission alu et silicone sur mesure.", '', ['Volkswagen', 'Audi', 'Ford', 'Renault', 'Peugeot']);
+
+  /* durites et charge pipe (turbo) */
+  Q('pipes', 'pipe-samco', 'Durites silicone Samco', 2, 220, { tau: -0.005, iat: -1 }, "Durites renforcées : moins de pertes de pression d'air.", 't');
+  Q('pipes', 'pipe-forge', 'Charge pipe Forge Motorsport', 3, 380, { tau: -0.01, ve: 1.005, iat: -1 }, "Tuyau d'air de suralimentation alu : réponse du turbo plus vive.", 't');
+  Q('pipes', 'pipe-vrsf', 'Charge pipe alu VRSF', 4, 650, { tau: -0.015, ve: 1.008, iat: -2 }, "Charge pipe haute pression, ne se déforme pas.", 't', ['BMW', 'b58']);
+  Q('pipes', 'pipe-ie', 'Charge pipe Integrated Engineering', 3, 340, { tau: -0.012, iat: -1 }, "Tube alu à la place de la pièce plastique d'origine.", 't', ['ea888', 'ea855', 'ea839']);
+  Q('pipes', 'pipe-bov', 'Dump valve Turbosmart / Forge', 3, 190, { tau: -0.008 }, "Soupape de décharge réglable : évite le choc de pompage.", 't');
+
+  /* intercooler */
+  Q('intercooler', 'ic-pa', 'Intercooler Pro Alloy', 2, 650, { iat: -16 }, "Échangeur alu plus large que l'origine.", 't');
+  Q('intercooler', 'ic-forge', 'Intercooler Forge Motorsport', 3, 1100, { iat: -24 }, "Grosse surface d'échange, bonne tenue à chaud.", 't');
+  Q('intercooler', 'ic-wag', 'Intercooler Wagner Tuning EVO', 4, 1600, { iat: -32 }, "Référence des échangeurs de remplacement.", 't', ['Volkswagen', 'Audi', 'Mercedes', 'BMW', 'Ford', 'Renault']);
+  Q('intercooler', 'ic-mishi', 'Intercooler Mishimoto', 3, 950, { iat: -24 }, "Échangeur face avant pour turbo.", 't', ['Ford', 'Toyota', 'Nissan', 'Honda']);
+  Q('intercooler', 'ic-hks', 'Intercooler HKS R-Type', 4, 1800, { iat: -34 }, "Intercooler grand format de compétition.", 't', JDM);
+  Q('intercooler', 'ic-csf', 'Intercooler CSF Race', 5, 2900, { iat: -42 }, "Échangeur de course, volume interne très important.", 't');
+  Q('intercooler', 'ic-air', 'Échangeur air/eau Wagner', 5, 3400, { iat: -46 }, "Circuit d'eau dédié : température d'air constante.", 't', GERM);
+
+  /* turbos */
+  Q('turbo', 'tb-ihi', 'Turbo hybride IHI', 3, 1900, { gain: 1.15, rS: 100, tau: 0.03, pr: 1.2 }, "Turbo d'origine avec roue plus grosse.", 't');
+  Q('turbo', 'tb-is38', 'Turbo Pure Turbos IS38 hybride', 4, 3300, { gain: 1.45, rS: 300, tau: 0.12, pr: 1.5 }, "Gros turbo pour 4 cylindres VAG, couple en haut des tours.", 't', ['ea888', 'ea855']);
+  Q('turbo', 'tb-efr', 'Turbo BorgWarner EFR 6758', 4, 4300, { gain: 1.45, rS: 380, tau: 0.14, pr: 1.55 }, "Roulement à billes : réponse vive pour sa taille.", 't');
+  Q('turbo', 'tb-gtx28', 'Turbo Garrett GTX2867R Gen II', 4, 4600, { gain: 1.5, rS: 420, tau: 0.15, pr: 1.6 }, "Turbo de compétition à roue en alu usiné.", 't');
+  Q('turbo', 'tb-gtx30', 'Turbo Garrett GTX3076R Gen II', 5, 6200, { gain: 1.85, rS: 700, tau: 0.32, pr: 2.0 }, "Gros débit pour plus de 500 ch, long à venir.", 't');
+  Q('turbo', 'tb-pte', 'Turbo Precision 6870 CEA', 5, 7400, { gain: 2.0, rS: 800, tau: 0.38, pr: 2.15 }, "Gros turbo de drag, pour builds extrêmes.", 't');
+  Q('turbo', 'tb-pure', 'Turbos Pure Stage 2 (6 cylindres BMW)', 4, 4900, { gain: 1.42, rS: 340, tau: 0.13, pr: 1.5 }, "Turbos hybrides pour moteurs BMW 6 cylindres.", 't', ['s55', 'b58', 's58']);
+  Q('turbo', 'tb-dsl1', 'Turbo diesel hybride (Garrett GTB)', 3, 1700, { gain: 1.18, rS: 120, tau: 0.04, pr: 1.25 }, "Turbine VNT retaillée : plus de débit sans lag.", 'd');
+  Q('turbo', 'tb-dsl2', 'Turbo diesel Garrett GTB2056VK', 4, 3600, { gain: 1.38, rS: 330, tau: 0.14, pr: 1.5 }, "Grosse géométrie variable pour gros diesels.", 'd');
+  Q('turbo', 'tb-wg', 'Wastegate externe + ressort réglé', 3, 750, { gain: 1.08, tau: 0.01, pr: 1.12 }, "Contrôle plus fin de la pression de suralimentation.", 't');
+  Q('turbo', 'kit-rotrex', 'Compresseur Rotrex C30-94', 4, 5600, { kit: 1.4 }, "Compresseur centrifuge : pas de lag, pression douce.", 'n');
+  Q('turbo', 'kit-eaton', 'Compresseur Eaton TVS', 4, 6200, { kit: 1.45 }, "Compresseur à lobes : couple dès les bas régimes.", 'n');
+  Q('turbo', 'kit-gt28', 'Kit turbo Garrett GT2860RS', 5, 9200, { kit: 2.0 }, "Kit turbo complet de compétition.", 'n');
+  Q('turbo', 'kit-fm', 'Kit turbo Flyin\' Miata', 5, 6800, { kit: 1.7 }, "Le kit turbo de référence pour MX-5.", 'n', ['mx5']);
+  Q('turbo', 'kit-honda', 'Kit turbo Rev9 / Hondata', 5, 8500, { kit: 1.9 }, "Kit turbo pour moteurs VTEC.", 'n', ['Honda']);
+  Q('turbo', 'kit-gt86', 'Compresseur HKS GT pour GT86', 5, 7400, { kit: 1.6 }, "Compresseur HKS pour le 4 cylindres à plat.", 'n', ['fa20']);
+  Q('turbo', 'kit-vq', 'Kit bi-turbo VQ35 (AMS / STILLEN)', 5, 11000, { kit: 2.2 }, "Twin turbo pour V6 Nissan.", 'n', ['vq35']);
+  Q('turbo', 'kit-m96', 'Compresseur Fabspeed pour Porsche 3,6', 5, 8900, { kit: 1.6 }, "Compresseur pour flat-six atmo.", 'n', ['m96']);
+
+  /* collecteurs, downpipes, cats */
+  Q('manifold', 'dp-milltek', 'Downpipe Milltek (200 cellules)', 3, 1050, { back: 0.92, ve: 1.012 }, "Downpipe inox avec catalyseur sport.", 't');
+  Q('manifold', 'dp-armytrix', 'Downpipe Armytrix', 4, 1200, { back: 0.9, ve: 1.015 }, "Downpipe titane/inox, grand diamètre.", 't');
+  Q('manifold', 'dp-vrsf', 'Downpipe VRSF décatalysé', 4, 800, { back: 0.86, ve: 1.02, noCat: 1 }, "Sans catalyseur : usage circuit, non homologué.", 't', ['BMW', 'b58', 'Mercedes']);
+  Q('manifold', 'dp-cobb', 'Downpipe Cobb', 3, 900, { back: 0.92, ve: 1.012 }, "Downpipe grand diamètre pour EcoBoost.", 't', ['Ford', 'Porsche']);
+  Q('manifold', 'hdr-tomei', 'Collecteur Tomei Expreme', 4, 2300, { ve: 1.04, back: 0.92 }, "Collecteur inox 4-2-1.", '', JDM);
+  Q('manifold', 'hdr-skunk', 'Collecteur Skunk2 Alpha', 3, 750, { ve: 1.03, back: 0.94 }, "Collecteur tubulaire pour moteurs K et F.", '', ['Honda']);
+  Q('manifold', 'hdr-fm', 'Collecteur tubulaire MX-5', 3, 650, { ve: 1.03, back: 0.94 }, "Collecteur inox pour le 2.0 SkyActiv.", '', ['mx5']);
+  Q('manifold', 'hdr-fab', 'Collecteur Fabspeed Race', 4, 3200, { ve: 1.045, back: 0.9 }, "Collecteur de course pour flat-six.", '', ['Porsche']);
+  Q('manifold', 'hdr-bmw', 'Collecteur d\'échappement Dinan', 4, 2100, { ve: 1.035, back: 0.92 }, "Collecteur grand diamètre pour 6 cylindres BMW atmo.", 'n', ['BMW']);
+  Q('cat', 'cat-hjs', 'Catalyseur sport HJS 200 cellules', 3, 520, { back: 0.94 }, "Catalyseur haut flux homologué.");
+  Q('cat', 'cat-remus', 'Catalyseur sport Remus', 3, 700, { back: 0.93 }, "Catalyseur sport en inox.", '', GERM.concat(FR));
+
+  /* echappements */
+  Q('exhaust', 'ex-akra', 'Akrapovič Slip-On Line', 4, 2900, { back: 0.9 }, "Silencieux titane, son et gain de poids.", '', ['BMW', 'Porsche', 'Audi', 'Mercedes', 'Honda', 'Toyota', 'Nissan', 'Volkswagen']);
+  Q('exhaust', 'ex-milltek', 'Milltek Sport cat-back', 3, 1500, { back: 0.93 }, "Ligne inox après catalyseur.", '', ['Volkswagen', 'Audi', 'BMW', 'Ford', 'Peugeot', 'Renault', 'Honda', 'Mazda', 'Toyota', 'Nissan']);
+  Q('exhaust', 'ex-remus', 'Remus Sport Exhaust', 3, 1700, { back: 0.93 }, "Ligne sport homologuée.", '', ['BMW', 'Audi', 'Porsche', 'Volkswagen', 'Mercedes', 'Peugeot', 'Renault', 'Ford']);
+  Q('exhaust', 'ex-borla', 'Borla S-Type', 3, 1300, { back: 0.93 }, "Ligne inox au son plus grave.", '', ['Ford', 'Nissan', 'Toyota', 'Mercedes']);
+  Q('exhaust', 'ex-cap', 'Capristo Valved Exhaust', 5, 4800, { back: 0.87 }, "Ligne à valves de course.", '', ['Porsche', 'Audi', 'Mercedes']);
+  Q('exhaust', 'ex-ss', 'Supersprint', 3, 1300, { back: 0.93 }, "Ligne inox italienne.", '', ['Renault', 'Peugeot', 'Honda', 'Volkswagen', 'BMW', 'Audi', 'Toyota']);
+  Q('exhaust', 'ex-scorp', 'Scorpion Exhausts', 3, 1200, { back: 0.94 }, "Ligne inox, plusieurs diamètres.", '', ['Volkswagen', 'Ford', 'Renault', 'Peugeot', 'Mazda']);
+  Q('exhaust', 'ex-hks', 'HKS Legamax / Hi-Power', 3, 1250, { back: 0.93 }, "Silencieux japonais classique.", '', JDM);
+  Q('exhaust', 'ex-arm', 'Armytrix Valvetronic', 4, 2600, { back: 0.9 }, "Ligne à valves pilotées.", '', ['BMW', 'Audi', 'Mercedes', 'Porsche', 'Toyota', 'Volkswagen']);
+  Q('exhaust', 'ex-dsl', 'Ligne inox 3 pouces diesel (Remus)', 3, 900, { back: 0.94 }, "Ligne grand diamètre sans silencieux principal restrictif.", 'd');
+  Q('exhaust', 'ex-eis', 'Eisenmann Race', 4, 2200, { back: 0.9 }, "Ligne de course allemande.", '', ['BMW', 'Audi', 'Mercedes']);
+
+  /* injecteurs et pompes */
+  Q('inj', 'inj-ev14', 'Injecteurs Bosch EV14 550 cc', 3, 650, { inj: 1.3 }, "Injecteurs essence haut débit.", 'p');
+  Q('inj', 'inj-deka', 'Injecteurs Siemens Deka 750 cc', 4, 1100, { inj: 1.5 }, "Injecteurs essence pour fortes puissances.", 'p');
+  Q('inj', 'inj-id', 'Injector Dynamics ID1050X', 5, 1700, { inj: 1.8 }, "Injecteurs de compétition très précis.", 'p');
+  Q('inj', 'inj-cri', 'Injecteurs diesel Bosch CRI renforcés', 3, 1300, { inj: 1.25 }, "Injecteurs rail commun à débit supérieur.", 'd');
+  Q('inj', 'inj-dsl2', 'Injecteurs diesel Stage 2 (+45 %)', 4, 2200, { inj: 1.45 }, "Gros débit pour diesels préparés.", 'd');
+  Q('pump', 'pump-wal', 'Pompe Walbro 255 / DeatschWerks DW300', 2, 280, { pump: 1.15 }, "Pompe basse pression plus costaude.", 'p');
+  Q('pump', 'pump-bosch', 'Pompe Bosch 044 compétition', 4, 650, { pump: 1.5 }, "La pompe externe de référence.", 'p');
+  Q('pump', 'pump-lpfp', 'Pompe HP renforcée (Cobb / APR)', 3, 900, { pump: 1.3 }, "Alimente l'injection directe à forte charge.", 'p', ['Ford', 'Volkswagen', 'Audi', 'BMW']);
+  Q('pump', 'pump-cp4', 'Pompe haute pression diesel Stage 2', 4, 1900, { pump: 1.4 }, "Pompe rail renforcée pour gros couples.", 'd');
+  Q('pump', 'pump-aem', 'Pompe AEM 400 LPH (E85)', 5, 520, { pump: 1.7 }, "Pour les gros débits d'éthanol.", 'p');
+
+  /* bas moteur, cames, culasse */
+  Q('internals', 'int-arp', 'Goujons de culasse ARP 2000', 3, 480, { pcp: 12, knock: 0.3 }, "Évite le soulèvement de culasse sous forte pression.");
+  Q('internals', 'int-man', 'Bielles Manley H-Beam', 4, 1500, { pcp: 18, knock: 0.5 }, "Bielles forgées, le premier maillon faible.");
+  Q('internals', 'int-wis', 'Pistons Wiseco forgés', 4, 1900, { pcp: 25, knock: 1.0 }, "Pistons forgés à bonne résistance.");
+  Q('internals', 'int-cp', 'Pistons CP-Carrillo + bielles', 5, 4400, { pcp: 42, knock: 1.8, cr: -0.5 }, "Bas moteur de course complet.");
+  Q('internals', 'int-pau', 'Bielles Pauter + pistons JE', 5, 5600, { pcp: 48, knock: 2.0, cr: -1.0 }, "Kit forgé haut de gamme.");
+  Q('internals', 'int-wss', 'Bas moteur diesel renforcé (Wössner)', 4, 2600, { pcp: 32 }, "Pistons et bielles pour fortes pressions de cylindre.", 'd');
+  Q('internals', 'int-s55', 'Kit forgé spécifique S55', 5, 5200, { pcp: 46, knock: 2.0, cr: -1.0 }, "Forgés dimensionnés pour le 6 cylindres M.", '', ['s55']);
+  Q('internals', 'int-ea', 'Kit forgé spécifique EA888 / EA855', 5, 3900, { pcp: 44, knock: 1.9, cr: -1.0 }, "Pour les 4 et 5 cylindres VAG.", '', ['ea888', 'ea855']);
+  Q('internals', 'int-k20', 'Pistons + bielles Skunk2 / CP (K20)', 5, 3600, { pcp: 40, knock: 1.6, cr: -0.5 }, "Kit forgé pour moteur Honda K20.", '', ['k20']);
+  Q('internals', 'int-fa', 'Pistons Manley FA20', 5, 3400, { pcp: 38, knock: 1.5, cr: -0.5 }, "Bas moteur renforcé pour le flat-four.", '', ['fa20']);
+  Q('cams', 'cam-kel', 'Arbres à cames Kelford', 4, 1900, { camShift: 0.15, ve: 1.03 }, "Profil sport route/piste.", 'n');
+  Q('cams', 'cam-cat', 'Cat Cams Stage 2', 4, 2100, { camShift: 0.16, ve: 1.032 }, "Arbres à cames pour atmo préparé.", 'n');
+  Q('cams', 'cam-sk2', 'Arbres à cames Skunk2 Pro Series', 4, 1600, { camShift: 0.14, ve: 1.035 }, "Arbres à cames pour VTEC.", 'n', ['Honda']);
+  Q('cams', 'cam-sch', 'Arbres à cames Schrick', 4, 2400, { camShift: 0.16, ve: 1.033 }, "Arbres à cames pour moteurs Porsche et Mazda.", 'n', ['Porsche', 'Mazda']);
+  Q('head', 'head-sup', 'Soupapes Supertech + ressorts', 4, 1300, { ve: 1.025 }, "Soupapes et ressorts renforcés.");
+  Q('head', 'head-fer', 'Soupapes Ferrea surdimensionnées', 4, 1500, { ve: 1.03 }, "Soupapes plus grosses : plus de flux.");
+  Q('head', 'head-pro', 'Culasse portée Kinetic / PRO', 5, 3400, { ve: 1.06 }, "Culasse complète retravaillée.");
+
+  /* refroidissement, huile */
+  Q('cooling', 'cool-mishi', 'Radiateur alu Mishimoto', 3, 480, { egt: -18, knock: 0.4 }, "Radiateur alu 2 rangs.");
+  Q('cooling', 'cool-csf', 'Radiateur CSF', 4, 1100, { egt: -30, knock: 0.6 }, "Radiateur de compétition.");
+  Q('cooling', 'cool-setrab', 'Refroidisseur d\'huile Setrab', 4, 650, { egt: -22, knock: 0.5 }, "Garde l'huile à bonne température sur circuit.");
+  Q('cooling', 'cool-samco', 'Durites Samco + thermostat bas', 2, 300, { egt: -8, knock: 0.2 }, "Moteur un peu plus frais.");
+  Q('oil', 'oil-motul', 'Huile Motul 300V', 2, 90, { knock: 0.2, egt: -6 }, "Huile 100 % synthèse compétition.");
+  Q('oil', 'oil-lm', 'Huile Liqui Moly Racing', 2, 70, { knock: 0.15, egt: -5 }, "Huile sport haute résistance au cisaillement.");
+  Q('oil', 'oil-rav', 'Huile Ravenol RSF', 3, 120, { knock: 0.3, egt: -8 }, "Huile estérique haute performance.");
+
+  /* transmission */
+  Q('clutch', 'cl-luk', 'Kit embrayage LuK renforcé', 2, 480, { clutch: 1.25 }, "Embrayage de remplacement renforcé.");
+  Q('clutch', 'cl-sachs', 'Embrayage Sachs Performance', 3, 650, { clutch: 1.5 }, "Embrayage sport, pédale un peu plus ferme.");
+  Q('clutch', 'cl-act', 'Embrayage ACT Heavy Duty', 3, 600, { clutch: 1.45 }, "Embrayage costaud pour moteurs japonais.", '', JDM);
+  Q('clutch', 'cl-ex2', 'Embrayage Exedy Stage 2', 4, 1200, { clutch: 1.9 }, "Disque fritté partiel.", '', JDM.concat(['Ford', 'Volkswagen']));
+  Q('clutch', 'cl-sb', 'Embrayage South Bend Stage 3', 4, 1100, { clutch: 2.0 }, "Embrayage américain très résistant.");
+  Q('clutch', 'cl-ex3', 'Embrayage Exedy Stage 3 / fritté', 5, 1700, { clutch: 2.4 }, "Disque fritté, pour gros couples.");
+  Q('clutch', 'cl-twin', 'Embrayage bidisque Tilton / OS Giken', 5, 3100, { clutch: 3.2 }, "Embrayage bidisque de course.");
+  Q('clutch', 'cl-dsl', 'Embrayage diesel renforcé (Sachs / LuK)', 3, 750, { clutch: 1.6 }, "Embrayage diesel à gros couple.", 'd');
+  Q('flywheel', 'fw-act', 'Volant ACT Streetlite', 3, 520, { fly: 0.75 }, "Volant allégé en acier.");
+  Q('flywheel', 'fw-sachs', 'Volant monomasse Sachs', 3, 650, { fly: 0.8 }, "Remplace le bi-masse par un monomasse.");
+  Q('flywheel', 'fw-fid', 'Volant Fidanza alu', 4, 700, { fly: 0.6 }, "Volant alu très léger.");
+  Q('gearbox', 'gb-quaife', 'Autobloquant Quaife', 3, 1100, { gear: 1.3 }, "Différentiel à glissement limité.");
+  Q('gearbox', 'gb-dct', 'Reprog boîte DSG/DCT + huile', 2, 400, { gear: 1.25 }, "Plus de couple accepté par la boîte robotisée.", '', ['Volkswagen', 'Audi', 'Mercedes', 'BMW', 'Porsche', 'Nissan']);
+  Q('gearbox', 'gb-sam', 'Boîte séquentielle Samsonas', 5, 9500, { gear: 2.8, ratio: 1.1 }, "Boîte séquentielle de compétition.");
+  Q('gearbox', 'gb-hew', 'Boîte Hewland / Xtrac', 5, 11000, { gear: 3.0, ratio: 1.12 }, "Le haut du panier en transmission.");
+
+  /* carburant, allumage, ECU */
+  Q('fuel', 'fuel-e30', 'Mélange E30 (essence + éthanol)', 3, 200, { knock: 1.4, egt: -18 }, "Mélange éthanol : plus d'avance possible.", 'p');
+  Q('spark', 'spk-ngk', 'Bougies NGK Iridium IX', 2, 70, { knock: 0.3 }, "Bougies iridium au bon indice thermique.", 'p');
+  Q('spark', 'spk-den', 'Bougies Denso Iridium TT', 2, 80, { knock: 0.3 }, "Électrode fine, étincelle plus stable.", 'p');
+  Q('spark', 'spk-brisk', 'Bougies Brisk Racing', 3, 90, { knock: 0.5 }, "Bougies de course plus froides.", 'p');
+  Q('spark', 'spk-coil', 'Bobines IGN renforcées', 3, 380, { knock: 0.4 }, "Étincelle plus stable à forte pression.", 'p');
+  Q('ecu', 'ecu-cobb', 'Cobb Accessport V3', 3, 750, { knock: 0.5 }, "Outil de flashage et de suivi du cliquetis.", '', ['Ford', 'Porsche', 'Nissan', 'BMW', 'Mercedes']);
+  Q('ecu', 'ecu-jb4', 'Burger Motorsports JB4', 3, 520, { knock: 0.5 }, "Boîtier additionnel pour moteurs BMW, Supra et Mercedes.", '', ['BMW', 'b58', 'Mercedes']);
+  Q('ecu', 'ecu-bm3', 'Bootmod3', 3, 600, { knock: 0.6 }, "Plateforme de flashage BMW et Supra.", '', ['BMW', 'b58']);
+  Q('ecu', 'ecu-uni', 'Unitronic Stage 2', 3, 850, { knock: 0.6 }, "Reprogrammation VAG par flashage.", '', VAG);
+  Q('ecu', 'ecu-hond', 'Hondata FlashPro', 3, 650, { knock: 0.4 }, "Reprogrammation ECU Honda.", '', ['Honda']);
+  Q('ecu', 'ecu-tek', 'EcuTek', 3, 620, { knock: 0.5 }, "Reprogrammation ECU pour moteurs japonais.", '', ['Toyota', 'Nissan', 'Mazda']);
+  Q('ecu', 'ecu-halt', 'Haltech Elite / MegaSquirt', 5, 2600, { knock: 1.0 }, "ECU programmable de compétition.", 'p');
+  Q('ecu', 'ecu-race', 'Racechip GTS', 2, 480, { pump: 1.05 }, "Boîtier additionnel simple à poser.", 't');
+  Q('ecu', 'ecu-dsl', 'Boîtier additionnel diesel (Dte / Racechip)', 2, 450, { pump: 1.05, egt: 4 }, "Boîtier additionnel pour rail commun.", 'd');
+
   const SLOTS = [
     ['intake', 'Admission'], ['intercooler', 'Intercooler'], ['turbo', 'Turbo / kit turbo'], ['manifold', 'Collecteur'],
     ['cat', 'Catalyseur'], ['exhaust', 'Échappement'], ['inj', 'Injecteurs'], ['pump', 'Pompe carburant'],
     ['internals', 'Bas moteur'], ['cams', 'Arbres à cames'], ['head', 'Culasse'], ['bore', 'Cylindrée'],
-    ['cooling', 'Refroidissement'], ['throttle', 'Papillon'], ['fuel', 'Carburant'], ['spark', 'Allumage'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
+    ['cooling', 'Refroidissement'], ['pipes', 'Durites / charge pipe'], ['throttle', 'Papillon'], ['fuel', 'Carburant'], ['spark', 'Allumage'], ['oil', 'Huile moteur'], ['ecu', 'ECU / flashage'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
   ];
 
   /* pièces conseillees par stage (cumulatif), selon le type de moteur */
