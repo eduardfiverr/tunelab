@@ -56,6 +56,22 @@
     fk8: { wh: 'blackmulti', t: 'hatch', L: 4.56, H: 1.43, wb: 2.7, r: 7.6, head: 'slit', lite: 'bar', wing: 2, diffuser: true, doors: 4, tail: 0.7, wind: 1.6, rt: 0.2, hood: 0.28 },
     t992: { wh: 'blackmulti', t: 'fast', L: 4.54, H: 1.3, wb: 2.45, r: 7.9, head: 'round', wing: 1, doors: 2, trunk: 0.02, rt: 0.12, hood: 0.235, wind: 1.7, rs: 0.43 },
     supra: { wh: 'blackmulti', t: 'fast', L: 4.38, H: 1.29, wb: 2.47, r: 7.8, head: 'slit', wing: 1, scoop: true, doors: 2, rt: 0.24, trunk: 0.06, hood: 0.3, wind: 2.0 },
+    r32: { wh: 'multi', t: 'hatch', L: 4.18, H: 1.44, wb: 2.53, r: 7.3, head: 'round2', doors: 2, wing: 1, tail: 0.7, wind: 1.5, rt: 0.19, hood: 0.26 },
+    golf4gti: { wh: 'five', t: 'hatch', L: 4.15, H: 1.43, wb: 2.52, r: 7.1, head: 'round2', doors: 2, tail: 0.7, wind: 1.5, rt: 0.19, hood: 0.26 },
+    evo9: { wh: 'blackten', t: 'sedan', L: 4.49, H: 1.45, wb: 2.63, r: 7.5, head: 'slit', wing: 2, scoop: true, doors: 4, tail: 0.7, wind: 1.55, rt: 0.34, trunk: 0.19, hood: 0.28 },
+    sti: { wh: 'ten', t: 'hatch', L: 4.41, H: 1.47, wb: 2.62, r: 7.5, head: 'slit', wing: 2, scoop: true, doors: 4, tail: 0.7, wind: 1.55, rt: 0.2, hood: 0.27 },
+    r34: { wh: 'ten', t: 'fast', L: 4.6, H: 1.36, wb: 2.66, r: 7.7, head: 'round2', wing: 1, doors: 2, rt: 0.28, trunk: 0.07, hood: 0.28 },
+    a80: { wh: 'ten', t: 'fast', L: 4.51, H: 1.27, wb: 2.55, r: 7.7, head: 'slit', wing: 2, doors: 2, rt: 0.27, trunk: 0.07, hood: 0.3 },
+    s14: { wh: 'ten', t: 'fast', L: 4.5, H: 1.31, wb: 2.52, r: 7.2, head: 'slit', wing: 1, doors: 2, rt: 0.26, trunk: 0.1, hood: 0.28 },
+    dc2: { wh: 'five', t: 'fast', L: 4.38, H: 1.32, wb: 2.62, r: 7.2, head: 'slit', wing: 2, doors: 2, rt: 0.24, trunk: 0.08, hood: 0.27 },
+    mustang: { wh: 'blackmulti', t: 'fast', L: 4.78, H: 1.38, wb: 2.72, r: 7.9, head: 'led', grille: 'single', doors: 2, rt: 0.3, trunk: 0.1, hood: 0.3, nose: 0.45 },
+    c6: { wh: 'multi', t: 'fast', L: 4.43, H: 1.25, wb: 2.68, r: 7.8, head: 'round2', doors: 2, rt: 0.2, trunk: 0.06, hood: 0.34, nose: 0.42 },
+    yaris: { wh: 'blackmulti', t: 'hatch', L: 3.99, H: 1.46, wb: 2.56, r: 7.5, head: 'led', lite: 'bar', wing: 1, diffuser: true, doors: 2, tail: 0.7, wind: 1.55, rt: 0.18, hood: 0.25 },
+    '4c': { wh: 'blackmulti', t: 'fast', L: 3.99, H: 1.18, wb: 2.38, r: 7.5, head: 'slit', doors: 2, rt: 0.3, trunk: 0.04, hood: 0.25, tail: 0.62, wind: 1.9, rs: 0.46 },
+    '335i': { wh: 'multi', t: 'fast', L: 4.58, H: 1.38, wb: 2.76, r: 7.5, head: 'round2', grille: 'kidney', doors: 2, rt: 0.3, trunk: 0.15, hood: 0.3, nose: 0.47 },
+    c63w204: { wh: 'blackmulti', t: 'sedan', L: 4.73, H: 1.45, wb: 2.76, r: 7.7, head: 'led', grille: 'single', doors: 4, tail: 0.7, wind: 1.55, rt: 0.33, trunk: 0.2, hood: 0.3, nose: 0.47 },
+    gt3: { wh: 'blackmulti', t: 'fast', L: 4.57, H: 1.28, wb: 2.46, r: 7.9, head: 'round', wing: 2, doors: 2, trunk: 0.02, rt: 0.12, hood: 0.235, wind: 1.7, rs: 0.43 },
+    e350: { wh: 'multi', t: 'sedan', L: 4.88, H: 1.47, wb: 2.88, r: 7.6, head: 'led', grille: 'single', doors: 4, tail: 0.71, wind: 1.6, rt: 0.35, trunk: 0.2, hood: 0.3, nose: 0.47 },
   };
   const cache = {};
 

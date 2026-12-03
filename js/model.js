@@ -140,7 +140,7 @@
   }
 
   /* ------------------------------------------------------------ configuration (voiture + moteur + pieces) */
-  const MUL = ['ve', 'back', 'gain', 'pr', 'inj', 'pump', 'clutch', 'gear', 'ratio', 'fly', 'disp'];
+  const MUL = ['ve', 'back', 'gain', 'pr', 'inj', 'pump', 'clutch', 'gear', 'ratio', 'fly', 'disp', 'grip', 'mass'];
   function pcpRef(eng, car) {
     if (eng._pcp) return eng._pcp;
     eng._pcp = 150;
@@ -150,7 +150,7 @@
   }
   function makeCfg(car, engineId, parts) {
     const eng = ENG[engineId], c = calib(eng), o = ENG[car.engine];
-    const fx = { ve: 1, iat: 0, back: 1, gain: 1, rS: 0, tau: 0, pr: 1, inj: 1, pump: 1, pcp: 0, knock: eng.kb || 0, cr: 0, camShift: 0, disp: 1, clutch: 1, fly: 1, gear: 1, ratio: 1, egt: 0, kit: 0, noCat: 0 };
+    const fx = { ve: 1, iat: 0, back: 1, gain: 1, rS: 0, tau: 0, pr: 1, inj: 1, pump: 1, pcp: 0, knock: eng.kb || 0, cr: 0, camShift: 0, disp: 1, clutch: 1, fly: 1, gear: 1, ratio: 1, egt: 0, kit: 0, noCat: 0, grip: 1, mass: 1 };
     (parts || []).forEach(id => { const p = PART[id]; if (!p) return; Object.keys(p.fx).forEach(k => { if (k === 'kit') fx.kit = Math.max(fx.kit, p.fx.kit); else if (MUL.includes(k)) fx[k] *= p.fx[k]; else fx[k] += p.fx[k]; }); });
     const cfg = { car, eng, c, fx, parts: parts || [], displ: eng.displ * fx.disp, cylL: eng.displ * fx.disp / eng.cyl, comp: eng.comp + fx.cr };
     cfg.turbo = c.turbo || fx.kit > 0;
@@ -162,6 +162,7 @@
     cfg.fAbsCap = c.fuelRef * (c.diesel ? 1.8 : 1.6) * 3;
     cfg.pcpMax = c.diesel ? pcpRef(eng, car) + 30 + fx.pcp : 0;
     cfg.egtA = c.diesel ? 820 : cfg.turbo ? 1000 : 960; cfg.egtR = c.diesel ? 900 : cfg.turbo ? 1070 : 1040;
+    if (!c.diesel && eng.red >= 8000) { const b = cfg.turbo ? 100 : 40; cfg.egtA += b; cfg.egtR += b; }
     return cfg;
   }
 
@@ -244,6 +245,45 @@
     summarize(cfg, res);
     return res;
   }
+
+  /* ------------------------------------------------------------ essai route : 0-100, 100-200, 400 m (modele simple, depart arrete)
+     force a la roue = couple moteur au regime x rapport (rapports types, regime de rupture identique) ; plafonnee par l'adherence. */
+  const GEAR_V = [58, 95, 132, 170, 215, 265]; // km/h au regime max, par rapport
+  function roadTest(cfg, res, spec, opts) {
+    opts = opts || {};
+    const mass0 = (spec && spec[0]) || 1400, drive = (spec && spec[1]) || 'F';
+    const m = mass0 * cfg.fx.mass + 80, red = cfg.c.red, rpm = res.rpm, nm = res.nm, n = rpm.length;
+    const torque = r => {
+      if (r <= rpm[0]) return nm[0];
+      if (r >= rpm[n - 1]) return nm[n - 1] * Math.max(0, 1 - (r - rpm[n - 1]) / (0.06 * red));
+      let lo = 0, hi = n - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (rpm[mid] <= r) lo = mid; else hi = mid; }
+      return nm[lo] + (nm[hi] - nm[lo]) * (r - rpm[lo]) / (rpm[hi] - rpm[lo]);
+    };
+    const wd = { F: 0.68, R: 0.7, A: 0.95 }[drive] || 0.68, mu = 1.28 * cfg.fx.grip * (opts.grip || 1);
+    const fmax = mu * m * 9.81 * wd, cdA = 0.7, eta = 0.88, launch = Math.max(rpm[0] * 1.1, red * (cfg.turbo ? 0.5 : 0.56));
+    let v = 0, x = 0, t = 0, g = 0, shift = 0, slip = 0, t100 = null, t200 = null, t400 = null, trap = null;
+    const dt = 0.005;
+    while (t < 70) {
+      const vg = GEAR_V[g] / 3.6, nat = v / vg * red, r = Math.max(launch, nat);
+      let F = 0;
+      if (shift > 0) shift -= dt;
+      else {
+        const K = 2 * Math.PI * red / (60 * vg);
+        F = torque(Math.min(r, red)) * eta * K;
+        if (F > fmax) { F = fmax; if (t100 === null) slip += dt; }
+        if (nat >= red * 0.985 && g < GEAR_V.length - 1) { g++; shift = 0.22; }
+      }
+      const drag = 0.5 * 1.2 * cdA * v * v + 0.013 * m * 9.81;
+      const a = (F - drag) / (m * 1.1);
+      const v0 = v; v = Math.max(0, v + a * dt); x += (v + v0) / 2 * dt; t += dt;
+      if (t100 === null && v >= 27.78) t100 = t;
+      if (t200 === null && v >= 55.56) t200 = t;
+      if (t400 === null && x >= 402.3) { t400 = t; trap = v * 3.6; }
+      if (t200 !== null && t400 !== null) break;
+      if (a <= 0.02 && v > 20 && shift <= 0 && g === GEAR_V.length - 1) break;
+    }
+    return { t100, t200, t400, trap, slip: t100 ? slip / t100 : 0, mass: m, drive };
+  }
   const at = (res, rpm, key) => { const a = res.rpm; if (rpm <= a[0]) return res[key][0]; if (rpm >= a[a.length - 1]) return res[key][a.length - 1]; let i = 0; while (a[i + 1] < rpm) i++; const f = (rpm - a[i]) / (a[i + 1] - a[i]); return res[key][i] + (res[key][i + 1] - res[key][i]) * f; };
 
   function summarize(cfg, r) {
@@ -319,5 +359,5 @@
     return m;
   }
 
-  return { D, ENG, PART, CAR, PEDAL, BOOSTAX, clamp, sstep, rnd, interp2, axisPos, nearest, calib, stockMaps, mapDefs, makeCfg, stepCfg, simulate, at, autoTune, kitMaps, fuelFromTorque, mbt, klaOf, airMg, intakeT };
+  return { D, ENG, PART, CAR, PEDAL, BOOSTAX, clamp, sstep, rnd, interp2, axisPos, nearest, calib, stockMaps, mapDefs, makeCfg, stepCfg, simulate, roadTest, at, autoTune, kitMaps, fuelFromTorque, mbt, klaOf, airMg, intakeT };
 });

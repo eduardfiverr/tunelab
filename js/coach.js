@@ -34,7 +34,9 @@
     return stagePack(cfg.eng, n).filter(id => { const p = PART[id], h = have[p.slot]; return !h || h.tier < p.tier || (h.tier === p.tier && h.id !== id && h.price < p.price); });
   }
   /* les gros moteurs gagnent proportionnellement moins : l'objectif est réduit au-dessus de 150 kW */
-  function gainTarget(eng, n) { const f = eng.P <= 150 ? 1 : clamp(1 - (eng.P - 150) / 600, 0.65, 1); return Math.round(D.TARGETS[isForced(eng) ? 'forced' : 'na'][n - 1] * f * 100) / 100; }
+  function gainTarget(eng, n) { const f = eng.P <= 150 ? 1 : clamp(1 - (eng.P - 150) / 600, 0.65, 1); return Math.round(D.TARGETS[isForced(eng) ? 'forced' : 'na'][n - 1] * f * (TARGET_K[eng.id] || 1) * 100) / 100; }
+  /* moteurs déjà très poussés d'usine (turbos à la limite) : objectif réduit */
+  const TARGET_K = { rb26: 0.8 };
 
   /* ------------------------------------------------------------ note /20 */
   function grade(cfg, res, stock, ctx) {

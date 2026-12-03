@@ -52,6 +52,22 @@
     E('s58-510', '3.0 6 cyl. biturbo 510', 'S58 biturbo', 'p', 't', 6, 2.993, 650, 2800, 375, 6250, 7200, 9.3, 5500, 2),
     E('s63-600', '4.4 V8 biturbo 600', 'S63 V8 biturbo', 'p', 't', 8, 4.395, 750, 2200, 441, 6000, 7200, 10.0, 5600, 2),
     E('m177-612', '4.0 V8 biturbo 612', 'M177 V8 biturbo', 'p', 't', 8, 3.982, 850, 2800, 450, 5750, 7000, 8.6, 4500, 2),
+    E('ls3-430', '6.2 V8 LS3', 'LS3 V8 atmo', 'p', 'n', 8, 6.162, 575, 4600, 321, 5900, 6600, 10.7),
+    E('coyote-50', '5.0 V8 Coyote', 'Coyote V8 atmo', 'p', 'n', 8, 4.951, 570, 4600, 343, 7000, 7400, 12.0),
+    E('m156', '6.2 V8 AMG atmo', 'M156 V8 atmo', 'p', 'n', 8, 6.208, 600, 5200, 336, 6800, 7200, 11.3),
+    E('9a1-40', '4.0 flat-6 GT3', '9A1 flat-6 atmo', 'p', 'n', 6, 3.996, 470, 6100, 368, 8400, 9000, 13.3),
+    E('vr6-r32', '3.2 VR6', 'VR6 atmo', 'p', 'n', 6, 3.189, 320, 2800, 184, 6250, 6900, 11.3),
+    E('b18c', '1.8 i-VTEC type R', 'B18C atmo', 'p', 'n', 4, 1.797, 180, 7300, 141, 8000, 8600, 10.6),
+    E('2jz-gte', '3.0 6 cyl. biturbo 2JZ', '2JZ-GTE biturbo', 'p', 't', 6, 2.997, 431, 3600, 239, 5600, 7000, 8.5, 4800, 2),
+    E('rb26', '2.6 6 cyl. biturbo RB26', 'RB26DETT biturbo', 'p', 't', 6, 2.568, 392, 4400, 206, 6800, 8000, 8.5, 5500, 4),
+    E('4g63', '2.0 turbo 4G63', '4G63 turbo', 'p', 't', 4, 1.997, 392, 3200, 206, 6500, 7500, 8.8, 4500, 2),
+    E('ej257', '2.5 boxer turbo EJ257', 'EJ257 turbo', 'p', 't', 4, 2.457, 407, 4000, 221, 6000, 6700, 8.2, 4800, 2),
+    E('agu-18t', '1.8 20V turbo', 'AGU turbo', 'p', 't', 4, 1.781, 235, 1950, 132, 5500, 6500, 9.5, 4000, 1),
+    E('g16e-261', '1.6 3 cyl. turbo 261', 'G16E-GTS turbo', 'p', 't', 3, 1.618, 360, 3000, 192, 6500, 7200, 10.5, 4800, 2.5),
+    E('tbi-175', '1.75 TBi 240', '1750 TBi turbo', 'p', 't', 4, 1.742, 350, 2100, 177, 6000, 6500, 9.5, 4200, 2),
+    E('sr20det', '2.0 turbo SR20DET', 'SR20DET turbo', 'p', 't', 4, 1.998, 275, 4000, 152, 6400, 7500, 8.5, 4800, 1),
+    E('n54', '3.0 6 cyl. biturbo N54', 'N54 biturbo', 'p', 't', 6, 2.979, 400, 1400, 225, 5800, 7000, 10.2, 5000, 2.5),
+    E('om642', '3.0 V6 diesel 231', 'OM642 diesel', 'd', 't', 6, 2.987, 540, 1600, 170, 3800, 5000, 18.0, 2800),
   ];
 
   /* body : hatch sedan coupe roadster pickup van */
@@ -96,7 +112,31 @@
     C('m3g80', 'BMW', 'M3 Competition G80', 2021, 'sedan', '#2f7a4d', 's58-510'),
     C('m5f90', 'BMW', 'M5 Competition F90', 2019, 'sedan', '#1e2a52', 's63-600'),
     C('e63s', 'Mercedes', 'E63 S AMG W213', 2018, 'sedan', '#5b6068', 'm177-612'),
+    C('r32', 'Volkswagen', 'Golf R32 Mk4', 2003, 'hatch', '#1f3a6e', 'vr6-r32'),
+    C('golf4gti', 'Volkswagen', 'Golf IV GTI 1.8T', 2001, 'hatch', '#2b2f36', 'agu-18t'),
+    C('evo9', 'Mitsubishi', 'Lancer Evolution IX', 2006, 'sedan', '#d9d9d9', '4g63'),
+    C('sti', 'Subaru', 'Impreza WRX STI', 2008, 'hatch', '#1f4fb3', 'ej257'),
+    C('r34', 'Nissan', 'Skyline GT-R R34', 1999, 'coupe', '#6f7b8a', 'rb26'),
+    C('a80', 'Toyota', 'Supra A80 Turbo', 1997, 'coupe', '#e8a317', '2jz-gte'),
+    C('s14', 'Nissan', '200SX S14', 1996, 'coupe', '#2a5aa8', 'sr20det'),
+    C('dc2', 'Honda', 'Integra Type R DC2', 1998, 'coupe', '#f2f2f2', 'b18c'),
+    C('mustang', 'Ford', 'Mustang GT', 2018, 'coupe', '#c4161c', 'coyote-50'),
+    C('c6', 'Chevrolet', 'Corvette C6', 2010, 'coupe', '#e2b60c', 'ls3-430'),
+    C('yaris', 'Toyota', 'GR Yaris', 2021, 'hatch', '#e8e8ea', 'g16e-261'),
+    C('4c', 'Alfa Romeo', '4C', 2016, 'coupe', '#b3171f', 'tbi-175'),
+    C('335i', 'BMW', '335i E92', 2009, 'coupe', '#5a6270', 'n54'),
+    C('c63w204', 'Mercedes', 'C63 AMG W204', 2010, 'sedan', '#2f3338', 'm156'),
+    C('gt3', 'Porsche', '911 GT3 992', 2022, 'coupe', '#e6e6e8', '9a1-40'),
+    C('e350', 'Mercedes', 'E350 CDI W212', 2012, 'sedan', '#2b2d31', 'om642'),
   ];
+
+  /* masse a vide (kg) et transmission (F avant, R arriere, A integrale) : de memoire, a titre indicatif, pour l'essai route */
+  const SPEC = { golf7: [1320, 'F'], '320d': [1500, 'R'], a4tdi: [1550, 'F'], '308': [1250, 'F'], megane: [1300, 'F'], ranger: [2100, 'A'], hilux: [2000, 'A'], sprinter: [2300, 'R'],
+    mx5: [1050, 'R'], ep3: [1200, 'F'], e46m3: [1570, 'R'], '997': [1450, 'R'], clio: [1100, 'F'], s2000: [1260, 'R'], gt86: [1240, 'R'], '350z': [1500, 'R'],
+    gti: [1370, 'F'], rs280: [1300, 'F'], supra: [1540, 'R'], a3tdi: [1320, 'F'], s3: [1480, 'A'], rs3: [1550, 'A'], rs3b: [1560, 'A'], ttrs: [1450, 'A'], rs4: [1790, 'A'], rs6: [2000, 'A'], r8: [1670, 'A'],
+    m3f80: [1560, 'R'], a45: [1480, 'A'], c63: [1750, 'R'], gtr: [1740, 'A'], focusrs: [1530, 'A'], fk8: [1430, 'F'], t992: [1640, 'A'], m340i: [1700, 'R'], m2: [1630, 'R'], m3g80: [1730, 'R'], m5f90: [1940, 'A'], e63s: [2000, 'A'],
+    r32: [1500, 'A'], golf4gti: [1280, 'F'], evo9: [1400, 'A'], sti: [1500, 'A'], r34: [1560, 'A'], a80: [1540, 'R'], s14: [1250, 'R'], dc2: [1100, 'F'], mustang: [1700, 'R'], c6: [1500, 'R'], yaris: [1280, 'A'], '4c': [895, 'R'],
+    '335i': [1600, 'R'], c63w204: [1730, 'R'], gt3: [1435, 'R'], e350: [1750, 'R'] };
 
   /* ------------------------------------------------------------ pièces
      slot, tier (stage a partir duquel elle est proposee), prix, effets, filtre moteur.
@@ -299,6 +339,8 @@
   Q('oil', 'oil-rav', 'Huile Ravenol RSF', 3, 120, { knock: 0.3, egt: -8 }, "Huile estérique haute performance.");
 
   /* transmission */
+  Q('clutch', 'cl-s2', 'Embrayage Stage 2 (disque organique renforcé)', 2, 820, { clutch: 1.6 }, "Conçu pour un Stage 2 : encaisse environ 60 % de couple en plus, confort quasi d'origine.");
+  Q('clutch', 'cl-s3', 'Embrayage Stage 3 (Kevlar / fritté)', 3, 1250, { clutch: 2.1 }, "Pour un Stage 3 : double de couple encaissé, pédale plus ferme.");
   Q('clutch', 'cl-luk', 'Kit embrayage LuK renforcé', 2, 480, { clutch: 1.25 }, "Embrayage de remplacement renforcé.");
   Q('clutch', 'cl-sachs', 'Embrayage Sachs Performance', 3, 650, { clutch: 1.5 }, "Embrayage sport, pédale un peu plus ferme.");
   Q('clutch', 'cl-act', 'Embrayage ACT Heavy Duty', 3, 600, { clutch: 1.45 }, "Embrayage costaud pour moteurs japonais.", '', JDM);
@@ -331,18 +373,116 @@
   Q('ecu', 'ecu-race', 'Racechip GTS', 2, 480, { pump: 1.05 }, "Boîtier additionnel simple à poser.", 't');
   Q('ecu', 'ecu-dsl', 'Boîtier additionnel diesel (Dte / Racechip)', 2, 450, { pump: 1.05, egt: 4 }, "Boîtier additionnel pour rail commun.", 'd');
 
+  /* ------------------------------------------------------------ pneus, suspension, allegement, depart arrete (essai route)
+     grip : adherence relative aux pneus d'origine (1,00) ; mass : masse relative (1,00) */
+  const V8 = ['ls3', 'coyote', 'm156', 's63', 'm177'], JDM2 = ['Toyota', 'Nissan', 'Honda', 'Mazda', 'Subaru', 'Mitsubishi'];
+  Q('tires', 'ty-cc', 'Michelin CrossClimate 2 (4 saisons)', 2, 620, { grip: 0.97 }, "Pneu 4 saisons : polyvalent, un peu moins de grip à sec.");
+  Q('tires', 'ty-ps4', 'Michelin Pilot Sport 4', 2, 760, { grip: 1.04 }, "Pneu route sportif, bon compromis grip et durée de vie.");
+  Q('tires', 'ty-ps4s', 'Michelin Pilot Sport 4 S', 3, 980, { grip: 1.1 }, "Pneu route très sportif, la référence des sportives de série.");
+  Q('tires', 'ty-pz', 'Pirelli P Zero', 3, 940, { grip: 1.08 }, "Pneu sportif italien, très bon à sec.");
+  Q('tires', 'ty-ef1', 'Goodyear Eagle F1 SuperSport', 3, 920, { grip: 1.1 }, "Pneu sportif route, grip élevé même à froid.");
+  Q('tires', 'ty-bs', 'Bridgestone Potenza Sport', 3, 900, { grip: 1.09 }, "Pneu sportif route, très bon freinage.");
+  Q('tires', 'ty-rs4', 'Hankook Ventus RS4', 3, 640, { grip: 1.16 }, "Semi-slick abordable pour la route et les trackdays.");
+  Q('tires', 'ty-re71', 'Bridgestone Potenza RE-71RS', 4, 1050, { grip: 1.22 }, "Semi-slick homologué, adhérence de circuit sur le sec.");
+  Q('tires', 'ty-nt05', 'Nitto NT05R', 4, 1000, { grip: 1.22 }, "Semi-slick route et piste.");
+  Q('tires', 'ty-a052', 'Yokohama Advan A052', 4, 1150, { grip: 1.24 }, "Semi-slick de référence sur le sec.");
+  Q('tires', 'ty-cup2', 'Michelin Pilot Sport Cup 2', 4, 1450, { grip: 1.26 }, "Pneu des sportives extrêmes : grip énorme sur le sec, s'use vite.");
+  Q('tires', 'ty-r888', 'Toyo Proxes R888R', 4, 1250, { grip: 1.28 }, "Quasi slick homologué route, très collant une fois chaud.");
+  Q('tires', 'ty-nt555', 'Nitto NT555 RII (drag radial)', 4, 1100, { grip: 1.4 }, "Radial dragster : mordant au départ, tolérant sur route sèche.");
+  Q('tires', 'ty-etst', 'Mickey Thompson ET Street R', 4, 1250, { grip: 1.45 }, "Pneu de drag homologué route : collant au départ arrêté.");
+  Q('tires', 'ty-hoos', 'Hoosier Quick Time Pro (DOT)', 5, 1300, { grip: 1.52 }, "Slick de drag DOT pour piste, sur une route mouillée c'est interdit.");
+  Q('tires', 'ty-etd', 'Mickey Thompson ET Drag (slick)', 5, 1500, { grip: 1.65 }, "Slick de dragster, adhérence maximale au départ.");
+
+  Q('susp', 'sp-eib', 'Ressorts Eibach Pro-Kit', 2, 420, { grip: 1.01 }, "Caisse abaissée, un peu moins de roulis.");
+  Q('susp', 'sp-bil', 'Amortisseurs Bilstein B8', 2, 800, { grip: 1.015 }, "Amortissement ferme pour contrôler les transferts de masse.");
+  Q('susp', 'sp-kw', 'Combinés filetés KW V3', 3, 2300, { grip: 1.03 }, "Hauteur et amortissement réglables.");
+  Q('susp', 'sp-ohl', 'Öhlins Road & Track', 4, 3200, { grip: 1.045 }, "Combinés haut de gamme : adhérence et motricité nettement meilleures.");
+  Q('susp', 'sp-drag', 'Suspension drag (Strange / AFCO)', 4, 2600, { grip: 1.06 }, "Amortisseurs à détente lente : l'arrière se plaque au départ.", '', ['Ford', 'Chevrolet', 'Nissan', 'Toyota', 'BMW', 'Mercedes', 'Porsche']);
+  Q('susp', 'sp-sway', 'Barres anti-roulis réglables (Whiteline)', 3, 650, { grip: 1.02 }, "Réglage du comportement en sortie de virage.");
+
+  Q('weight', 'wt-bat', 'Batterie lithium', 2, 520, { mass: 0.993 }, "Quelques kilos en moins sur l'avant.");
+  Q('weight', 'wt-seat', 'Sièges baquets Recaro', 3, 1400, { mass: 0.985 }, "Sièges allégés et mieux tenus.");
+  Q('weight', 'wt-wheel', 'Jantes forgées (BBS / Rays TE37)', 3, 2400, { mass: 0.988, grip: 1.005 }, "Masses non suspendues réduites.");
+  Q('weight', 'wt-hood', 'Capot carbone Seibon', 4, 1300, { mass: 0.992 }, "Capot en fibre de carbone.");
+  Q('weight', 'wt-ex', 'Silencieux et pare-chocs allégés', 3, 900, { mass: 0.994 }, "Petits gains de masse bien placés.");
+  Q('weight', 'wt-deli', 'Allègement piste (banquette, insonorisant)', 4, 700, { mass: 0.965 }, "Retrait du superflu : plus sec mais moins confortable.");
+  Q('weight', 'wt-cage', 'Allègement complet + arceau', 5, 3600, { mass: 0.94 }, "Voiture de course dépouillée.");
+
+  Q('launch', 'lc-1', 'Launch control (Cobb / Unitronic)', 3, 450, { grip: 1.03 }, "Régime de départ régulé : moins de patinage.", '', ['Volkswagen', 'Audi', 'Ford', 'BMW', 'Mercedes', 'Porsche', 'Nissan']);
+  Q('launch', 'lc-2', 'Line-lock + régime de départ réglable', 3, 380, { grip: 1.025 }, "Permet de chauffer les pneus et de gérer le patinage.", 'p');
+  Q('launch', 'lc-3', 'Transbrake (boîte de drag)', 5, 2200, { grip: 1.05 }, "Départ à régime constant, usage drag.", 'p', ['Ford', 'Chevrolet', 'Nissan', 'Toyota']);
+  Q('launch', 'lc-4', 'Cartographie départ arrêté (antipatinage)', 2, 300, { grip: 1.02 }, "Limite le couple pendant les premiers mètres.");
+
+  /* ------------------------------------------------------------ pieces specifiques aux nouvelles voitures (V8 US, JDM, Euro) */
+  Q('turbo', 'kit-mag', 'Compresseur Magnuson TVS2300', 4, 6900, { kit: 1.5 }, "Compresseur à lobes sur V8 LS ou Coyote : couple immédiat.", 'n', ['ls3', 'coyote']);
+  Q('turbo', 'kit-pro', 'Compresseur ProCharger P-1SC-1', 5, 8400, { kit: 1.7 }, "Compresseur centrifuge pour V8.", 'n', ['ls3', 'coyote']);
+  Q('turbo', 'kit-whip', 'Compresseur Whipple Gen 5', 5, 9800, { kit: 1.85 }, "Compresseur à vis, pression élevée et efficace.", 'n', ['ls3', 'coyote', 'm156']);
+  Q('turbo', 'kit-wst', 'Compresseur Weistec pour AMG', 5, 10200, { kit: 1.7 }, "Compresseur pour le V8 6,2 atmosphérique.", 'n', ['m156']);
+  Q('turbo', 'kit-vr6', 'Kit turbo VR6 (Forge / 034)', 5, 7800, { kit: 1.7 }, "Kit turbo pour VR6 atmo.", 'n', ['vr6']);
+  Q('turbo', 'tb-2jz', 'Turbo Precision 6466 (2JZ)', 5, 6800, { gain: 1.9, rS: 700, tau: 0.34, pr: 2.1 }, "Gros turbo unique pour 2JZ, plus de 700 ch possibles.", 't', ['2jz']);
+  Q('turbo', 'tb-hks', 'Turbos HKS GT-SS (RB26 / 2JZ)', 4, 4900, { gain: 1.4, rS: 330, tau: 0.13, pr: 1.5 }, "Turbines hybrides de référence en JDM.", 't', ['rb26', '2jz']);
+  Q('turbo', 'tb-4g', 'Turbo Forced Performance Green (Evo)', 4, 3200, { gain: 1.38, rS: 320, tau: 0.13, pr: 1.5 }, "Turbo à roulements pour 4G63.", 't', ['4g63']);
+  Q('turbo', 'tb-ej', 'Turbo IHI VF52 / Garrett GTX (EJ)', 4, 3000, { gain: 1.4, rS: 330, tau: 0.13, pr: 1.5 }, "Turbo de remplacement pour boxer.", 't', ['ej257']);
+  Q('turbo', 'tb-k04', 'Turbo APR K04 hybride (1.8T)', 3, 1800, { gain: 1.3, rS: 150, tau: 0.06, pr: 1.35 }, "Le classique des 1.8T : bonne réponse.", 't', ['agu']);
+  Q('turbo', 'tb-n54', 'Turbos Pure N54 Stage 2', 4, 4200, { gain: 1.4, rS: 330, tau: 0.13, pr: 1.5 }, "Turbos hybrides pour double turbo N54.", 't', ['n54']);
+  Q('turbo', 'tb-sr', 'Turbo Garrett GT2871R (SR20)', 4, 2800, { gain: 1.4, rS: 300, tau: 0.13, pr: 1.5 }, "Turbo simple pour moteurs Nissan.", 't', ['sr20']);
+  Q('turbo', 'tb-g16', 'Turbo Mountune / Cobb (GR Yaris)', 3, 2600, { gain: 1.25, rS: 200, tau: 0.08, pr: 1.3 }, "Turbo hybride pour le 3 cylindres.", 't', ['g16e']);
+  Q('turbo', 'tb-4c', 'Turbo Novitec / Alfa (4C)', 3, 2400, { gain: 1.2, rS: 150, tau: 0.05, pr: 1.25 }, "Turbo de remplacement plus gros pour la 4C.", 't', ['tbi']);
+
+  Q('manifold', 'hdr-ls', 'Collecteurs longs Kooks (LS)', 3, 1500, { ve: 1.035, back: 0.93 }, "Collecteurs 1 7/8 pour V8 LS.", 'n', ['ls3', 'c6']);
+  Q('manifold', 'hdr-coy', 'Collecteurs longs Kooks (Coyote)', 3, 1600, { ve: 1.035, back: 0.93 }, "Collecteurs longs pour V8 Ford.", 'n', ['coyote']);
+  Q('manifold', 'hdr-m156', 'Collecteurs Kooks (AMG)', 4, 2300, { ve: 1.04, back: 0.92 }, "Collecteurs longs pour V8 AMG.", 'n', ['m156']);
+  Q('manifold', 'hdr-2jz', 'Collecteur turbo tubulaire (2JZ / RB26)', 4, 1800, { back: 0.9, ve: 1.015 }, "Collecteur d'échappement tubulaire, mieux alimenté en gaz.", 't', ['2jz', 'rb26']);
+  Q('manifold', 'dp-ej', 'Downpipe Cobb / Tomei (Subaru)', 3, 900, { back: 0.91, ve: 1.012 }, "Downpipe grand diamètre pour boxer turbo.", 't', ['ej257']);
+  Q('manifold', 'dp-yaris', 'Downpipe Milltek (GR Yaris)', 3, 1100, { back: 0.92, ve: 1.012 }, "Downpipe avec catalyseur sport.", 't', ['g16e']);
+  Q('exhaust', 'ex-borlaV8', 'Borla ATAK (V8)', 3, 1500, { back: 0.92 }, "Ligne agressive pour V8 US.", '', ['ls3', 'coyote']);
+  Q('exhaust', 'ex-nismo', 'Nismo / Tomei Ti Mid', 3, 1400, { back: 0.92 }, "Ligne titane pour sportives japonaises.", '', ['Nissan', 'Toyota']);
+  Q('exhaust', 'ex-evo', 'Ligne HKS / Tomei Evo', 3, 1200, { back: 0.93 }, "Ligne inox 3 pouces pour Evo et STI.", '', ['Mitsubishi', 'Subaru']);
+  Q('exhaust', 'ex-4c', 'Akrapovič / Novitec 4C', 4, 2600, { back: 0.9 }, "Ligne titane pour la 4C.", '', ['Alfa Romeo']);
+  Q('intake', 'int-hol', 'Holley Sniper / admission V8', 3, 800, { ve: 1.03, iat: -2 }, "Admission et corps de papillon pour V8 US.", 'n', ['ls3', 'coyote']);
+  Q('intake', 'int-edel', 'Edelbrock E-Force', 4, 1500, { ve: 1.035, iat: -3 }, "Admission d'origine US optimisée.", 'n', ['ls3', 'coyote']);
+  Q('intake', 'int-perr', 'Perrin / Grimmspeed intake (Subaru)', 3, 480, { ve: 1.028, iat: -3 }, "Admission pour moteurs Subaru.", '', ['Subaru']);
+  Q('intake', 'int-evo', 'Admission HKS / Injen (Evo)', 3, 430, { ve: 1.026, iat: -3 }, "Admission pour Lancer Evolution.", '', ['Mitsubishi']);
+  Q('intercooler', 'ic-tmic', 'Intercooler face avant Perrin (Subaru)', 3, 1100, { iat: -26 }, "Remplace l'échangeur sur capot.", 't', ['Subaru']);
+  Q('intercooler', 'ic-evo', 'Intercooler HKS / Tomei (Evo)', 4, 1500, { iat: -30 }, "Échangeur de rechange pour Evo.", 't', ['Mitsubishi']);
+  Q('intercooler', 'ic-gri', 'Intercooler Grimmspeed / Wagner (GR Yaris)', 4, 1600, { iat: -30 }, "Échangeur plus gros pour le 3 cylindres.", 't', ['g16e']);
+  Q('cams', 'cam-ls', 'Arbres à cames Comp Cams (LS)', 4, 1300, { camShift: 0.16, ve: 1.04 }, "Profil sport pour V8 LS, ralenti nerveux.", 'n', ['ls3']);
+  Q('cams', 'cam-coy', 'Arbres à cames Cobra Jet (Coyote)', 4, 1600, { camShift: 0.16, ve: 1.04 }, "Arbres à cames pour Coyote préparé.", 'n', ['coyote']);
+  Q('cams', 'cam-b18', 'Arbres à cames Toda / Skunk2 (B18C)', 4, 1900, { camShift: 0.15, ve: 1.04 }, "Profil de course pour VTEC.", 'n', ['b18c']);
+  Q('cams', 'cam-vr6', 'Arbres à cames Schrick (VR6)', 4, 1400, { camShift: 0.12, ve: 1.03 }, "Arbres à cames pour VR6 atmo.", 'n', ['vr6']);
+  Q('cams', 'cam-gt3', 'Arbres à cames Schrick (flat-6 GT3)', 5, 3200, { camShift: 0.16, ve: 1.035 }, "Profil course pour le 4,0 L.", 'n', ['9a1']);
+  Q('internals', 'int-ls', 'Pistons forgés Wiseco (LS)', 4, 1900, { pcp: 25, knock: 1.0 }, "Forgés pour V8 LS, utiles surtout avec compresseur.", '', ['ls3']);
+  Q('internals', 'int-coy', 'Pistons / bielles forgés Mahle (Coyote)', 5, 3200, { pcp: 42, knock: 1.7, cr: -0.5 }, "Bas moteur renforcé pour V8 Ford.", '', ['coyote']);
+  Q('internals', 'int-2jz', 'Pistons / bielles forgés Manley (2JZ)', 5, 3600, { pcp: 48, knock: 1.9, cr: -0.8 }, "Bas moteur forgé pour 2JZ très préparé.", '', ['2jz']);
+  Q('internals', 'int-rb', 'Pistons / bielles Tomei (RB26)', 5, 3900, { pcp: 46, knock: 1.8, cr: -0.8 }, "Kit forgé pour RB26.", '', ['rb26']);
+  Q('internals', 'int-ej', 'Bas moteur IAG closed-deck (EJ257)', 5, 4600, { pcp: 44, knock: 1.8, cr: -0.8 }, "Bloc renforcé pour boxer turbo.", '', ['ej257']);
+  Q('internals', 'int-4g', 'Bielles et pistons Manley (4G63)', 5, 3000, { pcp: 42, knock: 1.7, cr: -0.8 }, "Kit forgé pour 4G63.", '', ['4g63']);
+  Q('internals', 'int-sr', 'Bielles et pistons Tomei (SR20DET)', 5, 3100, { pcp: 40, knock: 1.6, cr: -0.8 }, "Kit forgé pour SR20DET.", '', ['sr20']);
+  Q('internals', 'int-n54', 'Bielles forgées (N54)', 4, 2100, { pcp: 28, knock: 1.1 }, "Bielles renforcées pour N54.", '', ['n54']);
+  Q('clutch', 'cl-mcl', 'Embrayage McLeod RXT (V8)', 4, 1700, { clutch: 2.2 }, "Embrayage bidisque pour V8 US.", '', ['Ford', 'Chevrolet']);
+  Q('clutch', 'cl-nismo', 'Embrayage Nismo Super Coppermix', 4, 1400, { clutch: 2.0 }, "Embrayage cuivre pour Skyline et 200SX.", '', ['Nissan']);
+  Q('clutch', 'cl-orc', 'Embrayage ORC / Exedy (Supra / RB)', 5, 2200, { clutch: 2.8 }, "Embrayage de compétition pour gros couple japonais.", '', ['Toyota', 'Nissan']);
+  Q('gearbox', 'gb-tremec', 'Boîte Tremec TKX', 4, 3800, { gear: 2.0 }, "Boîte 5 rapports renforcée pour V8.", '', ['Ford', 'Chevrolet']);
+  Q('gearbox', 'gb-gtr', 'Boîte GR6 renforcée (Nissan)', 5, 5200, { gear: 2.4 }, "Boîte à double embrayage renforcée.", '', ['Nissan']);
+  Q('gearbox', 'gb-getrag', 'Getrag 6 rapports renforcée (Supra / BMW)', 5, 4200, { gear: 2.2 }, "Boîte manuelle renforcée.", '', ['Toyota', 'BMW']);
+  Q('ecu', 'ecu-link', 'Link G4X / Haltech (JDM)', 5, 2400, { knock: 1.0 }, "ECU programmable pour moteurs japonais.", 'p', ['Toyota', 'Nissan', 'Mitsubishi', 'Subaru']);
+  Q('ecu', 'ecu-cobbs', 'Cobb Accessport (Subaru / Mitsubishi / GR Yaris)', 3, 700, { knock: 0.5 }, "Reprogrammation par flashage.", '', ['Subaru', 'Mitsubishi', 'g16e']);
+  Q('ecu', 'ecu-hts', 'Hypertech / SCT (V8 US)', 3, 600, { knock: 0.4 }, "Flashage pour V8 Ford et Chevrolet.", '', ['Ford', 'Chevrolet']);
+  Q('ecu', 'ecu-n54', 'JB4 / MHD (N54)', 3, 520, { knock: 0.5 }, "Boîtier additionnel pour N54.", '', ['n54']);
+  Q('fuel', 'fuel-e85v8', 'Kit flex-fuel E85 (V8 US)', 4, 1800, { knock: 2.2, egt: -35, inj: 1.25 }, "Éthanol pour V8 : gros gain, plus de débit.", 'p', ['ls3', 'coyote']);
+
   const SLOTS = [
     ['intake', 'Admission'], ['intercooler', 'Intercooler'], ['turbo', 'Turbo / kit turbo'], ['manifold', 'Collecteur'],
     ['cat', 'Catalyseur'], ['exhaust', 'Échappement'], ['inj', 'Injecteurs'], ['pump', 'Pompe carburant'],
     ['internals', 'Bas moteur'], ['cams', 'Arbres à cames'], ['head', 'Culasse'], ['bore', 'Cylindrée'],
-    ['cooling', 'Refroidissement'], ['pipes', 'Durites / charge pipe'], ['throttle', 'Papillon'], ['fuel', 'Carburant'], ['spark', 'Allumage'], ['oil', 'Huile moteur'], ['ecu', 'ECU / flashage'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
+    ['cooling', 'Refroidissement'], ['pipes', 'Durites / charge pipe'], ['throttle', 'Papillon'], ['fuel', 'Carburant'], ['spark', 'Allumage'], ['oil', 'Huile moteur'], ['ecu', 'ECU / flashage'], ['tires', 'Pneus'], ['susp', 'Suspension'], ['weight', 'Allègement'], ['launch', 'Départ arrêté'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
   ];
 
   /* pièces conseillees par stage (cumulatif), selon le type de moteur */
   const PACKS = {
-    forced: [[], ['int-kit', 'ic-1', 'ex-cb', 'cat-sport'], ['tb-1', 'inj-1', 'pump-1', 'ic-2', 'hdr', 'fw-1', 'head-1'],
-      ['tb-2', 'inj-2', 'pump-2', 'cl-2', 'int-f1', 'ex-str', 'cool-2', 'gb-1'], ['tb-3', 'inj-3', 'pump-3', 'cl-3', 'int-f2', 'gb-1', 'ic-3']],
-    na: [[], ['int-kit', 'ex-cb', 'cat-sport'], ['hdr', 'cam-1', 'head-1', 'cool-1', 'fw-1'],
+    forced: [[], ['int-kit', 'ic-1', 'ex-cb', 'cat-sport'], ['cl-s2', 'fw-1', 'tb-1', 'inj-1', 'pump-1', 'ic-2', 'hdr', 'head-1'],
+      ['cl-s3', 'tb-2', 'inj-2', 'pump-2', 'cl-2', 'int-f1', 'ex-str', 'cool-2', 'gb-1'], ['tb-3', 'inj-3', 'pump-3', 'cl-3', 'int-f2', 'gb-1', 'ic-3']],
+    na: [[], ['int-kit', 'ex-cb', 'cat-sport'], ['hdr', 'cam-1', 'head-1', 'cool-1', 'fw-1', 'cl-s2'],
       ['kit-1', 'inj-1', 'pump-1', 'ic-1', 'cl-2', 'int-f1', 'gb-1'], ['kit-3', 'inj-2', 'pump-2', 'ic-2', 'int-f2', 'cl-2', 'gb-1', 'cool-2']],
   };
   /* gain de puissance visé à chaque stage (fraction de la puissance d'origine) */
@@ -379,5 +519,5 @@
     grade: ['Note de l\'essai', "La note sur 20 additionne la performance par rapport à l'objectif, la sécurité du moteur et l'agrément de conduite."],
   };
 
-  return { ENGINES, CARS, PARTS, SLOTS, PACKS, TARGETS, STAGES, GLOSS };
+  return { ENGINES, CARS, PARTS, SLOTS, PACKS, TARGETS, STAGES, GLOSS, SPEC };
 });
