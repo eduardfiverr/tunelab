@@ -1,0 +1,84 @@
+/* TuneLab - habillage "banc neon" (charge apres style.css) : fond quasi noir + grille bleue, titres italiques condenses, capuchons bleus inclines, accent orange */
+:root{--bg:#050b29;--bg2:#06070b;--panel:#0e0f14;--panel2:#171a22;--line:#1e2340;--line2:#2e3557;--tx:#f3f0ea;--tx2:#b8bbc7;--tx3:#928d85;--acc:#f25c19;--acc2:#ff7a3a;--blue:#1846d6;--r:2px;
+  --f-body:"Saira","Segoe UI",system-ui,sans-serif;--f-disp:"Saira Extra Condensed","Saira Condensed","Arial Narrow",sans-serif;--f-lab:"Saira Condensed","Arial Narrow","Roboto Condensed",sans-serif;--bar:60px}
+body{font-family:var(--f-body);background-color:#050b29;background-image:linear-gradient(rgba(40,80,220,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(40,80,220,.11) 1px,transparent 1px);background-size:34px 34px;background-position:-1px -1px}
+/* en-tete */
+.top{background:rgba(3,5,12,.96);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--f-disp);font-weight:800;font-size:30px;letter-spacing:.01em;color:#ff2d95;text-shadow:2px 2px 0 #fff3,0 0 14px rgba(255,45,149,.45);transform:skewX(-8deg);display:inline-block}.wordmark span{color:#fff}
+.brand-sub{font-family:var(--f-lab);letter-spacing:.3em;font-size:10px;color:var(--tx3)}
+.sel{background:#0a0b12;border:1px solid var(--line2);border-radius:var(--r);font-family:var(--f-lab);font-weight:600}
+.money{border-radius:var(--r);font-family:var(--f-lab);font-size:16px}
+.help-btn{width:34px;height:34px;border:1px solid var(--line2);background:#0a0b12}
+.sim-flag{font-family:var(--f-lab);letter-spacing:.14em}
+/* barre du bas : toujours en bas, onglets pleine largeur, bouton orange a droite */
+.bar{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;height:var(--bar);background:#000;border-top:1px solid var(--line);border-bottom:0!important;z-index:30}
+body{padding-bottom:calc(var(--bar) + 24px)!important}
+.tabs button{font-family:var(--f-lab);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a6a8b4;border-bottom:3px solid transparent;min-width:0}
+.tabs button.on{color:#fff;border-bottom-color:var(--acc);background:linear-gradient(0deg,rgba(242,92,25,.14),transparent)}
+.run{border-radius:var(--r);margin:0 0 0 6px;padding:0 26px;background:var(--acc);font-family:var(--f-lab);font-size:17px;letter-spacing:.1em;font-style:normal;font-weight:800;color:#160903;height:100%;margin:0}
+.run:hover{background:var(--acc2)}.run-ico{border-left-color:#160903}.run.stop{background:#ffb347}
+.layout{max-width:1280px;padding:0 0 10px}
+.view{padding:0 12px}
+body[data-view=dyno] .layout{padding-top:0}
+/* panneaux */
+.panel,.readout,.opt,.car,.jobbar,.sum-grid div,.explain{border-radius:var(--r);background:var(--panel);border-color:var(--line)}
+.panel-head h2,.panel h2{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--blue);display:inline-block;padding:3px 22px 3px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin:-14px 0 0 -14px}
+.panel-head{margin-bottom:12px}
+.graph .panel-head,.chain .panel-head{align-items:center}
+.panel h2 .q{margin-left:6px;color:#fff;border-color:#fff8}
+.k,.tg-k,.coach-h{font-family:var(--f-lab);letter-spacing:.16em}
+.ghost,.seg,.seg button,.tool-group button,.btn,.chip,.pct,.map-tabs button,.q{border-radius:var(--r)}
+.ghost{font-family:var(--f-lab);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.seg button.on{background:#f3f0ea;color:#0a0a0b}
+.btn{background:var(--blue);font-family:var(--f-lab);letter-spacing:.06em;text-transform:uppercase}.btn.orange{background:var(--acc);color:#160903}
+/* scene pleine largeur */
+.dyno-grid{gap:0}
+.dcol{gap:12px}
+@media(min-width:1000px){.dyno-grid{gap:16px}}
+.scene-wrap{margin:0 -12px;border:0;border-radius:0;border-bottom:1px solid var(--line);background:#050609}
+@media(min-width:1000px){.scene-wrap{margin:0 0 0 0;border:1px solid var(--line)}}
+.scene-top{background:#04050a;border-top:2px solid #d9a93a;font-family:var(--f-lab)}
+.engine-tag b{font-family:var(--f-lab);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lamp{font-family:var(--f-lab);font-size:11px;border-radius:var(--r);letter-spacing:.1em;border-color:#3a3f56;color:#6a7090;background:#0a0b12}
+/* titre du stage */
+.jobbar{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end;padding:10px 4px 6px;background:none;border:0;cursor:pointer}
+.jobbar b{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:clamp(46px,9vw,68px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;color:#fff;grid-row:1}
+.jobbar span{font-family:var(--f-lab);color:var(--tx2);font-size:14px;letter-spacing:.04em;grid-column:1}
+.jobbar .chip{grid-column:2;grid-row:1;align-self:start;margin:6px 0 0;background:none;font-size:12px;letter-spacing:.14em;padding:1px 8px}
+/* chiffres */
+.ro-k{font-family:var(--f-lab);font-weight:700;font-size:12px;letter-spacing:.14em;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);transform:none;padding:2px 18px 2px 9px}
+.ro-num{font-family:var(--f-disp);font-style:normal;font-weight:700;font-size:clamp(64px,11vw,96px);letter-spacing:-.005em}
+.ro-unit{font-family:var(--f-lab);font-size:16px;font-weight:600;color:var(--tx2)}
+.ro-line{font-family:var(--f-lab);font-size:16px;color:var(--tx2);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.gauges{height:190px}
+/* graphique et chaine */
+.cr,.mini-item{font-family:var(--f-lab);font-size:14px}.cr .bar-b,.meter,.strip{border-radius:0;background:#1a1d27}.cr .bar-b i,.meter i{border-radius:0}
+.cr .bar-b i{background:#6b6d78}.cr.win .bar-b i{background:var(--acc)}.cr.win{color:var(--acc)}
+.meter i{background:#3f7dff}
+.legend{font-family:var(--f-lab);font-size:13px}
+/* cartes ecu : selecteur en cartes, tableau chaud */
+.map-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.map-tabs button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:8px 12px;background:var(--panel2);border:1px solid var(--line2);font-family:var(--f-lab);font-size:17px;font-weight:700;color:#fff;position:relative}
+.map-tabs button small{font-size:10px;letter-spacing:.2em;color:#9a9ca8;font-weight:600}
+.map-tabs button::after{content:"\203A";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:22px;color:#c9ccd6}
+.map-tabs button.on{background:var(--blue);border-color:#6f93ff;box-shadow:0 0 0 1px #6f93ff,0 0 18px rgba(24,70,214,.7)}
+.map-tabs button.on small{color:#ffd24a}
+.explain{font-family:var(--f-body);background:none;border:0;border-left:3px solid var(--acc);border-radius:0;font-size:15px;color:#e5e2da}
+.ed-title b{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:30px;text-transform:uppercase}
+.grid-scroll{border-radius:0;border-color:var(--line2)}
+.grid-scroll th{background:#0a0b12;font-family:var(--f-lab);font-weight:600;color:#c9ccd6}
+.grid-scroll td{font-family:var(--f-lab);font-size:15px;font-weight:600}
+.tool-group button{background:#171a22;border-color:var(--line2);font-family:var(--f-lab)}
+.pct{background:#0a0b12;border-color:var(--line2)}
+.preset{border-top:2px solid var(--acc)}
+.cmsg{border-radius:0;background:#12141b;font-family:var(--f-body)}
+/* garage / pieces / stages */
+.car canvas{background:radial-gradient(120% 90% at 50% 100%,#14204f 0,#07080d 70%)}
+.car b,.opt b,.stage h3{font-family:var(--f-lab);font-size:17px;letter-spacing:.03em}
+.car.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.stage .n,.grade-l,.hist-row .gl{font-family:var(--f-disp);font-weight:800}
+.stage .n{font-size:44px}
+.toast,.modal-card{border-radius:var(--r)}
+.legal{font-size:13px;padding:14px 12px 24px}
+.dcol .scene-wrap{order:-1}.jobbar span{display:block}.jobbar{margin-top:2px}
+@media(max-width:560px){.brand-sub,.sim-flag span:last-child{display:none}.sim-flag{flex:none}}
