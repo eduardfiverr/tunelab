@@ -4,34 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TuneLab - Simulateur de remap moteur</title>
-<meta name="description" content="Apprends comment fonctionne le remap moteur sur un banc virtuel : cartes ECU, pieces, stages 1 a 5, coach. Simulateur d'entrainement, donnees simulees.">
+<meta name="description" content="Apprends comment fonctionne le remap moteur sur un banc virtuel : cartes ECU, pièces, stages 1 a 5, coach. Simulateur d'entraînement, données simulées.">
 <meta name="theme-color" content="#050B29">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050b29'/%3E%3Cpath d='M6 22l6-12 5 8 4-6 5 10' fill='none' stroke='%23ff8a1c' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Condensed:wght@500;600;700&family=Saira+Extra+Condensed:wght@700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/skin.css?v=21">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Teko:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/skin.css?v=24">
+<link rel="stylesheet" href="css/ui2.css?v=24">
 </head>
 <body data-view="dyno">
 
 <header class="top">
   <div class="brand"><span class="wordmark">Tune<span>Lab</span></span><span class="brand-sub">SIMULATEUR DE REMAP</span></div>
   <select id="mode" class="sel" aria-label="Mode de jeu" title="Mode de jeu">
-    <option value="train">Entrainement</option>
-    <option value="career">Carriere</option>
+    <option value="train">Entraînement</option>
+    <option value="career">Carrière</option>
   </select>
-  <div class="money" id="money" hidden title="Budget carriere"></div>
+  <button type="button" class="rank" id="rank" aria-label="Voir mon profil et mes défis"></button>
+  <div class="money" id="money" hidden title="Budget carrière"></div>
   <button type="button" class="help-btn" id="help" aria-label="Aide et explications" title="Mots utiles">?</button>
-  <div class="sim-flag" title="Les moteurs sont inspires de fiches techniques publiques, mais les cartes ECU et les chiffres sont simules."><span class="sim-dot"></span><span>SIMULATION <span class="sim-long">· DONNEES SIMULEES</span></span></div>
+  <div class="sim-flag" title="Les moteurs sont inspirés de fiches techniques publiques, mais les cartes ECU et les chiffres sont simulés."><span class="sim-dot"></span><span>SIMULATION <span class="sim-long">· DONNÉES SIMULÉES</span></span></div>
 </header>
 
 <nav class="bar" aria-label="Navigation principale">
   <div class="tabs" role="tablist" id="tabs">
     <button type="button" data-view="dyno">Banc</button>
     <button type="button" data-view="maps">Cartes</button>
-    <button type="button" data-view="parts">Pieces</button>
+    <button type="button" data-view="parts">Pièces</button>
     <button type="button" data-view="garage">Garage</button>
     <button type="button" data-view="stages">Stages</button>
+    <button type="button" data-view="quests">Défis</button>
     <button type="button" data-view="hist">Essais</button>
   </div>
   <button type="button" class="run" id="run"><span class="run-ico"></span><span id="run-label">Lancer l'essai</span></button>
@@ -58,9 +61,13 @@
           <canvas id="gauges" class="gauges" aria-label="Compte-tours et pression de turbo"></canvas>
           <p class="ro-line" id="ro-line"></p>
         </div>
+        <section class="panel verdict" id="verdict" aria-label="Bilan de la configuration"></section>
         <div class="panel setup">
-          <div class="pedal-row"><span class="k">PEDALE <button type="button" class="q" data-g="pedal" aria-label="Explication : pedale">?</button></span>
-            <div class="seg" id="pedal" role="group" aria-label="Position de la pedale pendant l'essai">
+          <div class="pedal-row"><span class="k">ESSAI <button type="button" class="q" data-g="essai" aria-label="Explication : types d'essai">?</button></span>
+            <div class="seg" id="testtype" role="group" aria-label="Type d'essai"><button type="button" data-test="full">Plein gaz</button><button type="button" data-test="partial">Charge partielle</button><button type="button" data-test="heat">Chaleur</button></div></div>
+          <p class="test-desc" id="test-desc"></p>
+          <div class="pedal-row"><span class="k">PÉDALE <button type="button" class="q" data-g="pedal" aria-label="Explication : pédale">?</button></span>
+            <div class="seg" id="pedal" role="group" aria-label="Position de la pédale pendant l'essai">
               <button type="button" data-pedal="50">50 %</button><button type="button" data-pedal="80">80 %</button><button type="button" data-pedal="100">100 %</button>
             </div></div>
         </div>
@@ -69,15 +76,15 @@
       <div class="dcol">
         <div class="panel graph">
           <div class="panel-head"><h2>Courbes de puissance et de couple</h2>
-            <div class="legend"><span class="lg"><i class="sw sw-hp"></i>Puissance ch</span><span class="lg"><i class="sw sw-nm"></i>Couple Nm</span><span class="lg"><i class="sw sw-stock"></i>Origine <button type="button" class="q" data-g="stock" aria-label="Explication : origine">?</button></span><span class="lg" id="lg-last" hidden><i class="sw sw-last"></i>Essai precedent</span><span class="lg" id="lg-hist" hidden><i class="sw sw-hist"></i>Essai de l'historique</span></div></div>
-          <div class="graph-box"><canvas id="graph" aria-label="Puissance et couple selon le regime, origine et reglage actuel"></canvas><div class="tip" id="tip" hidden></div></div>
+            <div class="legend"><span class="lg"><i class="sw sw-hp"></i>Puissance ch</span><span class="lg"><i class="sw sw-nm"></i>Couple Nm</span><span class="lg"><i class="sw sw-stock"></i>Origine <button type="button" class="q" data-g="stock" aria-label="Explication : origine">?</button></span><span class="lg" id="lg-last" hidden><i class="sw sw-last"></i>Essai précédent</span><span class="lg" id="lg-hist" hidden><i class="sw sw-hist"></i>Essai de l'historique</span></div></div>
+          <div class="graph-box"><canvas id="graph" aria-label="Puissance et couple selon le régime, origine et réglage actuel"></canvas><div class="tip" id="tip" hidden></div></div>
           <p class="scrub-note">Passe le doigt ou la souris sur la courbe pour revoir n'importe quel instant de l'essai.</p>
         </div>
         <div class="panel chain" id="chain">
-          <div class="panel-head"><h2>Chaine de carburant <button type="button" class="q" data-g="fuelchain" aria-label="Explication : chaine de carburant">?</button></h2><div class="chain-at" id="chain-at"></div></div>
+          <div class="panel-head"><h2>Chaîne de carburant <button type="button" class="q" data-g="fuelchain" aria-label="Explication : chaîne de carburant">?</button></h2><div class="chain-at" id="chain-at"></div></div>
           <div class="chain-rows" id="chain-rows"></div>
           <div class="mini" id="mini"></div>
-          <div class="strip-row"><span class="k" id="strip-label">QUI DECIDE DU CARBURANT</span><div class="strip" id="strip"></div></div>
+          <div class="strip-row"><span class="k" id="strip-label">QUI DÉCIDE DU CARBURANT</span><div class="strip" id="strip"></div></div>
           <div class="legend strip-leg" id="strip-leg"></div>
         </div>
       </div>
@@ -91,8 +98,9 @@
       <div class="panel-head"><h2>Cartographies ECU</h2><button type="button" class="ghost" id="reset-all">Tout remettre d'origine</button></div>
       <div class="map-tabs" id="map-tabs" role="tablist"></div>
       <div class="explain" id="explain"></div>
+      <div class="lim-sum" id="lim-sum"></div>
       <div class="ed-head"><div class="ed-title"><b id="ed-name"></b><span id="ed-unit"></span></div>
-        <div class="seg" id="view-mode" role="group" aria-label="Affichage de la carte"><button type="button" data-mode="table" class="on">Tableau</button><button type="button" data-mode="3d">3D</button></div></div>
+        <div class="ed-modes"><div class="seg" id="color-mode" role="group" aria-label="Couleurs du tableau"><button type="button" data-cm="limit" class="on">Limite du stage</button><button type="button" data-cm="heat">Chaleur</button></div><div class="seg" id="view-mode" role="group" aria-label="Affichage de la carte"><button type="button" data-mode="table" class="on">Tableau</button><button type="button" data-mode="3d">3D</button></div></div></div>
       <div class="grid-wrap" id="grid-wrap"><div class="grid-scroll" id="grid"></div><canvas id="surface" hidden aria-label="Vue 3D de la carte"></canvas></div>
       <div class="tools" id="tools">
         <div class="tool-group"><span class="tg-k">Petits pas</span><button type="button" data-act="dec" aria-label="Diminuer les cases choisies">−</button><button type="button" data-act="inc" aria-label="Augmenter les cases choisies">+</button></div>
@@ -104,8 +112,8 @@
     </div>
   </section>
 
-  <!-- ============ PIECES ============ -->
-  <section class="view" id="view-parts" aria-label="Pieces">
+  <!-- ============ PIÈCES ============ -->
+  <section class="view" id="view-parts" aria-label="Pièces">
     <div class="panel" id="parts-sum"></div>
     <div id="parts-list"></div>
   </section>
@@ -113,7 +121,7 @@
   <!-- ============ GARAGE ============ -->
   <section class="view" id="view-garage" aria-label="Garage">
     <div class="panel" id="swap"></div>
-    <div class="panel-head gar-h"><h2>Voitures</h2><div class="seg" id="car-filter" role="group" aria-label="Filtre par moteur"><button type="button" data-f="all" class="on">Toutes</button><button type="button" data-f="d">Diesel</button><button type="button" data-f="n">Atmo</button><button type="button" data-f="t">Turbo essence</button></div></div>
+    <div class="panel-head gar-h"><h2>Voitures</h2><div class="gar-sel"><select id="brand-sel" class="sel" aria-label="Filtrer par marque"></select><select id="sort-sel" class="sel" aria-label="Trier"><option value="def">Ordre de base</option><option value="hp">Plus puissantes</option><option value="name">Nom</option></select></div><div class="seg" id="car-filter" role="group" aria-label="Filtre par moteur"><button type="button" data-f="all" class="on">Toutes</button><button type="button" data-f="d">Diesel</button><button type="button" data-f="n">Atmo</button><button type="button" data-f="t">Turbo essence</button></div></div>
     <div class="cars" id="cars"></div>
   </section>
 
@@ -121,23 +129,26 @@
   <section class="view" id="view-stages" aria-label="Stages"><div id="stages"></div></section>
 
   <!-- ============ HISTORIQUE ============ -->
+  <section class="view" id="view-quests" aria-label="Défis et profil"><div id="quests"></div></section>
+
   <section class="view" id="view-hist" aria-label="Historique des essais"><div class="panel" id="hist"></div></section>
 </main>
 
 <footer class="legal">
-  <p><b>Simulateur d'entrainement.</b> Les moteurs sont inspires de fiches techniques publiques (valeurs indicatives), mais les cartographies, les pieces et tous les resultats sont simules par un modele physique simplifie. Ils ne sont pas des donnees de calibration de vraies voitures et ne doivent jamais etre copies sur un vehicule reel. Modifier un vrai calculateur peut abimer le moteur et affecter assurance, garantie et homologation. Les marques citees le sont a titre indicatif.</p>
-  <p class="privacy">Aucun compte ni traceur. La progression est enregistree dans ce navigateur (stockage local).</p>
+  <p><b>Simulateur d'entraînement.</b> Les moteurs sont inspirés de fiches techniques publiques (valeurs indicatives), mais les cartographies, les pièces et tous les résultats sont simulés par un modèle physique simplifie. Ils ne sont pas des données de calibration de vraies voitures et ne doivent jamais être copies sur un véhicule réel. Modifier un vrai calculateur peut abîmer le moteur et affecter assurance, garantie et homologation. Les marques citées le sont a titre indicatif.</p>
+  <p class="privacy">Aucun compte ni traceur. La progression est enregistrée dans ce navigateur (stockage local).</p>
   <button type="button" class="ghost" id="wipe">Effacer ma progression</button>
 </footer>
 
 <div class="toast" id="toast" hidden></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="modal-card" id="modal-card"></div></div>
 
-<script src="js/data.js?v=21"></script>
-<script src="js/model.js?v=21"></script>
-<script src="js/coach.js?v=21"></script>
-<script src="js/cars.js?v=21"></script>
-<script src="js/scene.js?v=21"></script>
-<script src="js/app.js?v=21"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/model.js?v=24"></script>
+<script src="js/coach.js?v=24"></script>
+<script src="js/tuner.js?v=24"></script>
+<script src="js/cars.js?v=24"></script>
+<script src="js/scene.js?v=24"></script>
+<script src="js/app.js?v=24"></script>
 </body>
 </html>

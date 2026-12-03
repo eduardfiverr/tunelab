@@ -1,6 +1,6 @@
 /* TuneLab - habillage "banc neon" (charge apres style.css) : fond quasi noir + grille bleue, titres italiques condenses, capuchons bleus inclines, accent orange */
 :root{--bg:#050b29;--bg2:#06070b;--panel:#0e0f14;--panel2:#171a22;--line:#1e2340;--line2:#2e3557;--tx:#f3f0ea;--tx2:#b8bbc7;--tx3:#928d85;--acc:#f25c19;--acc2:#ff7a3a;--blue:#1846d6;--r:2px;
-  --f-body:"Saira","Segoe UI",system-ui,sans-serif;--f-disp:"Saira Extra Condensed","Saira Condensed","Arial Narrow",sans-serif;--f-lab:"Saira Condensed","Arial Narrow","Roboto Condensed",sans-serif;--bar:60px}
+  --f-body:"Barlow","Segoe UI",system-ui,sans-serif;--f-disp:"Teko","Rajdhani","Arial Narrow",sans-serif;--f-lab:"Rajdhani","Barlow","Arial Narrow",sans-serif;--bar:60px}
 body{font-family:var(--f-body);background-color:#050b29;background-image:linear-gradient(rgba(40,80,220,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(40,80,220,.11) 1px,transparent 1px);background-size:34px 34px;background-position:-1px -1px}
 /* en-tete */
 .top{background:rgba(3,5,12,.96);border-bottom:1px solid var(--line)}
@@ -15,14 +15,14 @@ body{font-family:var(--f-body);background-color:#050b29;background-image:linear-
 body{padding-bottom:calc(var(--bar) + 24px)!important}
 .tabs button{font-family:var(--f-lab);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a6a8b4;border-bottom:3px solid transparent;min-width:0}
 .tabs button.on{color:#fff;border-bottom-color:var(--acc);background:linear-gradient(0deg,rgba(242,92,25,.14),transparent)}
-.run{border-radius:var(--r);margin:0 0 0 6px;padding:0 26px;background:var(--acc);font-family:var(--f-lab);font-size:17px;letter-spacing:.1em;font-style:normal;font-weight:800;color:#160903;height:100%;margin:0}
+.run{border-radius:var(--r);margin:0 0 0 6px;padding:0 26px;background:var(--acc);font-family:var(--f-lab);font-size:17px;letter-spacing:.1em;font-weight:800;color:#160903;height:100%;margin:0}
 .run:hover{background:var(--acc2)}.run-ico{border-left-color:#160903}.run.stop{background:#ffb347}
 .layout{max-width:1280px;padding:0 0 10px}
 .view{padding:0 12px}
 body[data-view=dyno] .layout{padding-top:0}
 /* panneaux */
 .panel,.readout,.opt,.car,.jobbar,.sum-grid div,.explain{border-radius:var(--r);background:var(--panel);border-color:var(--line)}
-.panel-head h2,.panel h2{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--blue);display:inline-block;padding:3px 22px 3px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin:-14px 0 0 -14px}
+.panel-head h2,.panel h2{font-family:var(--f-disp);font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--blue);display:inline-block;padding:3px 22px 3px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);margin:-14px 0 0 -14px}
 .panel-head{margin-bottom:12px}
 .graph .panel-head,.chain .panel-head{align-items:center}
 .panel h2 .q{margin-left:6px;color:#fff;border-color:#fff8}
@@ -42,12 +42,12 @@ body[data-view=dyno] .layout{padding-top:0}
 .lamp{font-family:var(--f-lab);font-size:11px;border-radius:var(--r);letter-spacing:.1em;border-color:#3a3f56;color:#6a7090;background:#0a0b12}
 /* titre du stage */
 .jobbar{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:end;padding:10px 4px 6px;background:none;border:0;cursor:pointer}
-.jobbar b{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:clamp(46px,9vw,68px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;color:#fff;grid-row:1}
+.jobbar b{font-family:var(--f-disp);font-weight:800;font-size:clamp(46px,9vw,68px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;color:#fff;grid-row:1}
 .jobbar span{font-family:var(--f-lab);color:var(--tx2);font-size:14px;letter-spacing:.04em;grid-column:1}
 .jobbar .chip{grid-column:2;grid-row:1;align-self:start;margin:6px 0 0;background:none;font-size:12px;letter-spacing:.14em;padding:1px 8px}
 /* chiffres */
 .ro-k{font-family:var(--f-lab);font-weight:700;font-size:12px;letter-spacing:.14em;background:var(--blue);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);transform:none;padding:2px 18px 2px 9px}
-.ro-num{font-family:var(--f-disp);font-style:normal;font-weight:700;font-size:clamp(64px,11vw,96px);letter-spacing:-.005em}
+.ro-num{font-family:var(--f-disp);font-weight:700;font-size:clamp(64px,11vw,96px);letter-spacing:-.005em}
 .ro-unit{font-family:var(--f-lab);font-size:16px;font-weight:600;color:var(--tx2)}
 .ro-line{font-family:var(--f-lab);font-size:16px;color:var(--tx2);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
 .gauges{height:190px}
@@ -64,7 +64,7 @@ body[data-view=dyno] .layout{padding-top:0}
 .map-tabs button.on{background:var(--blue);border-color:#6f93ff;box-shadow:0 0 0 1px #6f93ff,0 0 18px rgba(24,70,214,.7)}
 .map-tabs button.on small{color:#ffd24a}
 .explain{font-family:var(--f-body);background:none;border:0;border-left:3px solid var(--acc);border-radius:0;font-size:15px;color:#e5e2da}
-.ed-title b{font-family:var(--f-disp);font-style:italic;font-weight:800;font-size:30px;text-transform:uppercase}
+.ed-title b{font-family:var(--f-disp);font-weight:800;font-size:30px;text-transform:uppercase}
 .grid-scroll{border-radius:0;border-color:var(--line2)}
 .grid-scroll th{background:#0a0b12;font-family:var(--f-lab);font-weight:600;color:#c9ccd6}
 .grid-scroll td{font-family:var(--f-lab);font-size:15px;font-weight:600}

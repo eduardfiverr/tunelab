@@ -72,6 +72,13 @@
       c.ve0 = 1;
     }
     eng._c = c;
+    if (turbo && !diesel) { // petrol turbo : ve0 cale pour retrouver couple et puissance de la fiche
+      const m0 = stockMaps(eng), cfg0 = makeCfg(CAR.golf7, eng.id, []);
+      for (let i = 0; i < 10; i++) {
+        const sm = simulate(cfg0, m0, 100).sum, k = clamp(0.5 * (eng.T0 / sm.nm + eng.P * 1.341 / sm.hp), 0.85, 1.3);
+        if (Math.abs(k - 1) < 0.008) break; c.ve0 = Math.min(1.3, c.ve0 * k);
+      }
+    }
     if (!turbo) { // ve0 : calage numerique pour que le couple d'origine soit celui de la fiche
       const m = stockMaps(eng), cfg = makeCfg(CAR.golf7, eng.id, []);
       const rp = Math.min(eng.pRpm, c.sweepHi);
@@ -106,7 +113,7 @@
     if (!diesel) {
       m.timing = c.fAx.map((f, i) => ax.map((r, j) => {
         const lf = turbo ? f / c.fuelRef : Math.min(f / c.fuelRef, 1.05), b = turbo ? m.boost[i][j] : 1;
-        const kla = klaOf(eng, c, { comp: eng.comp, knock: 0 }, r, lf, b, intakeT(turbo, b, 0), m.lambda[i][j]);
+        const kla = klaOf(eng, c, { comp: eng.comp, knock: eng.kb || 0 }, r, lf, b, intakeT(turbo, b, 0), m.lambda[i][j]);
         return rnd(Math.min(mbt(r, lf, false) - 1.5, kla - 1.2), 1);
       }));
       m.rev = [[c.sweepHi]];
@@ -143,7 +150,7 @@
   }
   function makeCfg(car, engineId, parts) {
     const eng = ENG[engineId], c = calib(eng), o = ENG[car.engine];
-    const fx = { ve: 1, iat: 0, back: 1, gain: 1, rS: 0, tau: 0, pr: 1, inj: 1, pump: 1, pcp: 0, knock: 0, cr: 0, camShift: 0, disp: 1, clutch: 1, fly: 1, gear: 1, ratio: 1, egt: 0, kit: 0, noCat: 0 };
+    const fx = { ve: 1, iat: 0, back: 1, gain: 1, rS: 0, tau: 0, pr: 1, inj: 1, pump: 1, pcp: 0, knock: eng.kb || 0, cr: 0, camShift: 0, disp: 1, clutch: 1, fly: 1, gear: 1, ratio: 1, egt: 0, kit: 0, noCat: 0 };
     (parts || []).forEach(id => { const p = PART[id]; if (!p) return; Object.keys(p.fx).forEach(k => { if (k === 'kit') fx.kit = Math.max(fx.kit, p.fx.kit); else if (MUL.includes(k)) fx[k] *= p.fx[k]; else fx[k] += p.fx[k]; }); });
     const cfg = { car, eng, c, fx, parts: parts || [], displ: eng.displ * fx.disp, cylL: eng.displ * fx.disp / eng.cyl, comp: eng.comp + fx.cr };
     cfg.turbo = c.turbo || fx.kit > 0;

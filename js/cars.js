@@ -12,6 +12,7 @@
     sedan: { hood: 0.27, trunk: 0.19, rt: 0.335, wind: 1.35, tail: 0.64, belt: 0.69, hoodH: 0.6, nose: 0.5, rs: 0.49 },
     fast: { hood: 0.29, trunk: 0.05, rt: 0.27, wind: 1.9, tail: 0.64, belt: 0.7, hoodH: 0.575, nose: 0.46, rs: 0.46 },
     pickup: { hood: 0.215, trunk: 0.34, rt: 0.375, wind: 1.1, tail: 0.5, belt: 0.69, hoodH: 0.6, nose: 0.55, rs: 0.5 },
+    wagon: { hood: 0.265, trunk: 0.0, rt: 0.085, wind: 1.45, tail: 0.8, belt: 0.7, hoodH: 0.595, nose: 0.49, rs: 0.5 },
     van: { hood: 0.155, trunk: 0.01, rt: 0.025, wind: 1.0, tail: 0.97, belt: 0.69, hoodH: 0.6, nose: 0.62, rs: 0.5 },
     open: { hood: 0.34, trunk: 0.2, rt: 0.25, wind: 1.7, tail: 0.66, belt: 0.64, hoodH: 0.58, nose: 0.5, rs: 0.5 },
   };
@@ -34,6 +35,26 @@
     '350z': { wh: 'multi', t: 'fast', L: 4.31, H: 1.32, wb: 2.65, r: 7.6, head: 'slit', doors: 2, rt: 0.25, trunk: 0.07, hood: 0.3 },
     gti: { wh: 'mesh', t: 'hatch', L: 4.27, H: 1.45, wb: 2.63, r: 7.5, head: 'led', lite: 'bar', wing: 1, stripe: true, doors: 4, tail: 0.7, wind: 1.5, rt: 0.19, hood: 0.265 },
     rs280: { wh: 'blackmulti', t: 'hatch', L: 4.36, H: 1.44, wb: 2.67, r: 7.6, head: 'led', lite: 'bar', wing: 1, diffuser: true, doors: 4, tail: 0.69, wind: 1.7, rt: 0.215, hood: 0.275, nose: 0.46 },
+    a3tdi: { wh: 'multi', t: 'hatch', L: 4.31, H: 1.43, wb: 2.63, r: 7.2, head: 'led', grille: 'single', lite: 'bar', doors: 4, tail: 0.7, wind: 1.5, rt: 0.19, hood: 0.265 },
+    s3: { wh: 'blackmulti', t: 'hatch', L: 4.31, H: 1.42, wb: 2.63, r: 7.4, head: 'led', grille: 'single', lite: 'bar', wing: 1, doors: 4, tail: 0.7, wind: 1.55, rt: 0.19, hood: 0.27 },
+    rs3: { wh: 'blackmulti', t: 'hatch', L: 4.35, H: 1.41, wb: 2.63, r: 7.6, head: 'led', grille: 'single', lite: 'bar', wing: 1, diffuser: true, doors: 4, tail: 0.69, wind: 1.6, rt: 0.2, hood: 0.27, nose: 0.46 },
+    rs3b: { wh: 'blackmulti', t: 'sedan', L: 4.54, H: 1.41, wb: 2.63, r: 7.6, head: 'led', grille: 'single', lite: 'bar', wing: 1, diffuser: true, doors: 4, tail: 0.7, wind: 1.6, rt: 0.34, trunk: 0.19, hood: 0.28, nose: 0.46 },
+    ttrs: { wh: 'blackmulti', t: 'fast', L: 4.19, H: 1.34, wb: 2.51, r: 7.7, head: 'led', grille: 'single', lite: 'bar', wing: 1, doors: 2, rt: 0.25, trunk: 0.06, hood: 0.28, tail: 0.68, wind: 1.7 },
+    rs4: { wh: 'blackmulti', t: 'wagon', L: 4.78, H: 1.43, wb: 2.83, r: 7.6, head: 'led', grille: 'single', lite: 'bar', diffuser: true, doors: 4, hood: 0.27, nose: 0.47 },
+    rs6: { wh: 'blackmulti', t: 'wagon', L: 4.99, H: 1.46, wb: 2.93, r: 8.0, head: 'led', grille: 'single', lite: 'bar', diffuser: true, doors: 4, hood: 0.27, nose: 0.46 },
+    r8: { wh: 'blackmulti', t: 'fast', L: 4.43, H: 1.24, wb: 2.65, r: 7.8, head: 'led', doors: 2, rt: 0.33, trunk: 0.05, hood: 0.2, tail: 0.6, wind: 2.0, nose: 0.4, rs: 0.46 },
+    m3f80: { wh: 'blackmulti', t: 'sedan', L: 4.67, H: 1.43, wb: 2.81, r: 7.6, head: 'led', grille: 'kidney', lite: 'bar', wing: 1, doors: 4, tail: 0.71, wind: 1.65, rt: 0.36, trunk: 0.2, hood: 0.3, nose: 0.46 },
+    m340i: { wh: 'multi', t: 'sedan', L: 4.71, H: 1.44, wb: 2.85, r: 7.5, head: 'led', grille: 'kidney', lite: 'bar', doors: 4, tail: 0.71, wind: 1.65, rt: 0.36, trunk: 0.2, hood: 0.3, nose: 0.47 },
+    m2: { wh: 'blackmulti', t: 'fast', L: 4.46, H: 1.41, wb: 2.69, r: 7.6, head: 'led', grille: 'kidney', lite: 'bar', doors: 2, rt: 0.31, trunk: 0.13, hood: 0.28, tail: 0.7, wind: 1.7 },
+    m3g80: { wh: 'blackmulti', t: 'sedan', L: 4.79, H: 1.43, wb: 2.86, r: 7.8, head: 'led', grille: 'kidney', lite: 'bar', wing: 1, diffuser: true, doors: 4, tail: 0.71, wind: 1.65, rt: 0.36, trunk: 0.2, hood: 0.3, nose: 0.46 },
+    m5f90: { wh: 'blackmulti', t: 'sedan', L: 4.97, H: 1.47, wb: 2.98, r: 7.8, head: 'led', grille: 'kidney', lite: 'bar', diffuser: true, doors: 4, tail: 0.72, wind: 1.65, rt: 0.36, trunk: 0.2, hood: 0.3, nose: 0.47 },
+    e63s: { wh: 'blackmulti', t: 'sedan', L: 4.99, H: 1.45, wb: 2.94, r: 7.9, head: 'led', grille: 'single', lite: 'bar', diffuser: true, doors: 4, tail: 0.72, wind: 1.6, rt: 0.35, trunk: 0.2, hood: 0.3, nose: 0.47 },
+    a45: { wh: 'blackmulti', t: 'hatch', L: 4.45, H: 1.43, wb: 2.73, r: 7.7, head: 'led', grille: 'single', lite: 'bar', wing: 2, diffuser: true, doors: 4, tail: 0.69, wind: 1.65, rt: 0.2, hood: 0.27 },
+    c63: { wh: 'blackmulti', t: 'sedan', L: 4.76, H: 1.43, wb: 2.84, r: 7.8, head: 'led', grille: 'single', lite: 'bar', diffuser: true, doors: 4, tail: 0.71, wind: 1.6, rt: 0.35, trunk: 0.2, hood: 0.3, nose: 0.47 },
+    gtr: { wh: 'blackmulti', t: 'fast', L: 4.71, H: 1.37, wb: 2.78, r: 7.8, head: 'led', grille: 'single', wing: 1, diffuser: true, doors: 2, rt: 0.3, trunk: 0.06, hood: 0.27, tail: 0.69, wind: 1.6 },
+    focusrs: { wh: 'blackmulti', t: 'hatch', L: 4.39, H: 1.47, wb: 2.7, r: 7.6, head: 'led', grille: 'single', lite: 'bar', wing: 1, diffuser: true, doors: 4, tail: 0.7, wind: 1.55, rt: 0.2, hood: 0.27 },
+    fk8: { wh: 'blackmulti', t: 'hatch', L: 4.56, H: 1.43, wb: 2.7, r: 7.6, head: 'slit', lite: 'bar', wing: 2, diffuser: true, doors: 4, tail: 0.7, wind: 1.6, rt: 0.2, hood: 0.28 },
+    t992: { wh: 'blackmulti', t: 'fast', L: 4.54, H: 1.3, wb: 2.45, r: 7.9, head: 'round', wing: 1, doors: 2, trunk: 0.02, rt: 0.12, hood: 0.235, wind: 1.7, rs: 0.43 },
     supra: { wh: 'blackmulti', t: 'fast', L: 4.38, H: 1.29, wb: 2.47, r: 7.8, head: 'slit', wing: 1, scoop: true, doors: 2, rt: 0.24, trunk: 0.06, hood: 0.3, wind: 2.0 },
   };
   const cache = {};
@@ -58,7 +79,7 @@
       pts = [[0, -gc], [0, -(p.tailH - 3)], [1.8, -p.tailH], [x2, -deckH], [x3, -roofH], [xWt, -roofH], [x5, -hoodH], [L - 3.5, -p.noseH], [L, -p.noseH + 3], [L, -gc]];
       const belt = p.beltH;
       const t1 = (roofH - belt) / (roofH - hoodH), xC = xWt + t1 * (x5 - xWt);
-      const t2 = (roofH - belt) / Math.max(1, roofH - deckH), xD = x3 - t2 * (x3 - x2);
+      const t2 = (roofH - belt) / Math.max(1, roofH - deckH), xD = Math.max(L * 0.045, x3 - t2 * (x3 - x2));
       glass = [[[xD + 1.4, -belt], [x3 + 1.6, -roofH + 2.2], [xWt - 0.6, -roofH + 2.2], [xC - 1.2, -belt]]];
       p.belt = belt; p.bx0 = xD; p.bx1 = xC; p.xC = xC; p.xD = xD; p.x3 = x3; p.xWt = xWt;
       if (raw.t === 'van') {
@@ -161,6 +182,13 @@
     supra: { pre(g, p, c) { U.pillar(g, p, '#0b0d14', 1.3); g.fillStyle = 'rgba(255,255,255,.28)'; [0.3, 0.62].forEach(f => { g.beginPath(); g.ellipse(p.x3 + (p.xWt - p.x3) * f, -p.roofH + 0.7, 3.2, 0.5, 0, 0, 6.3); g.fill(); }); U.vent(g, p.fw - p.r - 11, -p.belt + 3.2, 7, 3.4, 4, 1); g.fillStyle = '#06070b'; g.beginPath(); g.moveTo(p.rw + p.r + 2, -p.belt + 3); g.lineTo(p.rw + p.r + 9, -p.belt + 6); g.lineTo(p.rw + p.r + 2, -p.belt + 7.4); g.closePath(); g.fill(); g.fillStyle = shade(c, 0.5); g.fillRect(0, -p.tailH - 1.7, 6, 1.4); U.crease(g, p, p.belt - 8); }, post(g, p) { U.tips(g, p, 2, 2.8); g.fillStyle = '#ff3b3b'; g.fillRect(0, -p.tailH + 0.8, 4.6, 0.9); } },
   };
 
+  DET._sport = { pre(g, p, c) { U.pillar(g, p, '#0b0d14', 1.25); U.crease(g, p, p.belt - 8); if (p.t === 'wagon') { g.fillStyle = '#c8cfe0'; g.fillRect(p.x3 + 1, -p.roofH - 1.1, p.xWt - p.x3 - 2, 0.8); } }, post(g, p) { U.tips(g, p, 2, 2.8); } };
+  DET.rs6 = { pre(g, p, c) { U.flare(g, p, c, p.rw); U.flare(g, p, c, p.fw); DET._sport.pre(g, p, c); }, post(g, p) { U.tips(g, p, 2, 3); } };
+  DET.r8 = { pre(g, p, c) { U.pillar(g, p, '#0b0d14', 1.2); U.vent(g, p.rw + p.r + 1.6, -p.belt + 3, 8, 5.5, 5, 1); U.crease(g, p, p.belt - 7); }, post(g, p) { U.tips(g, p, 2, 2.6); g.fillStyle = '#ff3b3b'; g.fillRect(0, -p.tailH + 1.2, 4.2, 0.8); } };
+  DET.gtr = { pre(g, p, c) { DET._sport.pre(g, p, c); U.vent(g, p.fw - p.r - 9, -p.belt + 3.2, 5, 2.4, 4); }, post(g, p) { U.tips(g, p, 2, 2.6); [0, 1].forEach(i => { g.fillStyle = '#ff2a2a'; g.beginPath(); g.arc(1.4, -p.tailH + 2.2 + i * 3.6, 1.35, 0, 6.3); g.fill(); }); } };
+  DET.t992 = { pre(g, p, c) { U.pillar(g, p, '#0b0d14', 1.3); U.vent(g, p.rw + p.r + 2.4, -p.belt + 1.2, 4.5, 4, 5, 1); U.flare(g, p, c, p.rw); U.crease(g, p, p.belt - 8); }, post(g, p) { U.tips(g, p, 2, 2.6); g.fillStyle = '#ff3b3b'; g.fillRect(0, -p.tailH + 1.6, 6, 0.9); } };
+  ['m3f80', 'm340i', 'm2', 'm3g80', 'm5f90'].forEach(id => { DET[id] = { pre(g, p, c) { DET._sport.pre(g, p, c); U.vent(g, p.fw - p.r - 9.5, -p.belt + 3.2, 4.5, 3.2, 4); if (id !== 'm340i') { g.fillStyle = '#2b4cff'; g.fillRect(p.fw - p.r - 9.5, -p.belt + 6.6, 1.5, 0.5); g.fillStyle = '#6a2cff'; g.fillRect(p.fw - p.r - 8, -p.belt + 6.6, 1.5, 0.5); g.fillStyle = '#e02a3a'; g.fillRect(p.fw - p.r - 6.5, -p.belt + 6.6, 1.5, 0.5); } }, post(g, p) { U.tips(g, p, id === 'm340i' ? 2 : 4 > 2 ? 2 : 2, 2.8); } }; });
+
   /* o : { wheelA, running, speed } ; dessine en unites voiture (22 par metre), origine au sol a l'arriere */
   function draw(g, car, o) {
     const p = profile(car), pts = p.pts, col = car.color, r = p.r, gc = p.gc, L = p.L, open = p.t === 'open';
@@ -245,7 +273,7 @@
     // lisere des ailes (arches)
     [p.rw, p.fw].forEach(wx => { g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 0.4; g.beginPath(); g.arc(wx, -r, r + 2.0, Math.PI * 1.04, Math.PI * 1.96); g.stroke(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 0.5; g.beginPath(); g.arc(wx, -r, r + 1.6, Math.PI * 1.0, Math.PI * 2.0); g.stroke(); });
     // roues
-    const D = DET[car.id]; if (D && D.pre) D.pre(g, p, col, o);
+    const D = DET[car.id] || DET._sport; if (D && D.pre) D.pre(g, p, col, o);
     wheel(g, p.rw, r, o.wheelA || 0, o.speed || 0, p.wh); wheel(g, p.fw, r, o.wheelA || 0, o.speed || 0, p.wh);
     // --- phares
     const hy = -p.noseH + (p.head === 'round' ? 2.8 : 1.9), lensG = (x0, y0, w, h) => lin(g, x0, y0, x0 + w, y0 + h, [[0, '#ffffff'], [0.6, '#fff1b0'], [1, '#c9a93a']]);

@@ -10,7 +10,7 @@ D.CARS.forEach(car => {
 });
 if (process.argv[2] === 'stages') {
   console.log('\n--- stages (pack + autoTune std) ---');
-  const picks = ['golf7', 'ranger', 'mx5', 's2000', 'gti', 'supra', '997'];
+  const picks = process.argv[3] ? process.argv[3].split(',') : ['golf7', 'ranger', 'mx5', 's2000', 'gti', 'supra', '997', 'rs3', 'rs6', 'r8', 'a45'];
   picks.forEach(id => {
     const car = TL.CAR[id], eng = TL.ENG[car.engine], forced = eng.asp === 't';
     const stock = TL.simulate(TL.makeCfg(car, car.engine, []), TL.stockMaps(eng), 100).sum;
