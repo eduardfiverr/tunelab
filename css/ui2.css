@@ -80,3 +80,4 @@ table.passes{width:100%;margin:8px 0}table.passes th{text-align:left;font-family
 table.recs{width:100%}table.recs td{padding:7px;border-top:1px solid var(--line)}
 #toast{border-radius:12px}
 body[data-view=quests] #view-quests{display:block}
+.money-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.money-guide div{background:#0b0c11;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.money-guide b{font-size:15px}.money-guide p{margin:3px 0 0;font-size:13px;color:var(--tx2)}

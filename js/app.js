@@ -142,6 +142,23 @@
     run.live = { rpm: 0, b: 1, egt: 300, smoke: 0, hp: 0, nm: 0 };
     drawAll(); renderSheet(); renderVerdict();
   }
+  /* commandes clients : missions rejouables, payees en carriere (c'est la facon de farmer) */
+  const JOBPAY = [0, 450, 800, 1300, 2000];
+  function newJob() {
+    const p = S.career, ids = (p.owned && p.owned.length ? p.owned : [p.carId]), car_ = CAR[ids[Math.floor(Math.random() * ids.length)]], eng = ENG[car_.engine];
+    const n = 1 + Math.floor(Math.random() * Math.min(4, Math.max(1, unlocked()))), strict = Math.random() < 0.45, g = Math.round(TLC.gainTarget(eng, n) * (strict ? 0.9 : 0.8) * 100) / 100;
+    return { id: Date.now() + '' + Math.floor(Math.random() * 1000), car: car_.id, n, gain: g, strict, pay: Math.round(JOBPAY[n] * (strict ? 1.35 : 1) * (0.9 + Math.random() * 0.25) / 50) * 50 };
+  }
+  function jobsList() { const m = S.meta; if (!m.jobs) m.jobs = []; while (m.jobs.length < 3) m.jobs.push(newJob()); return m.jobs; }
+  function checkJobs(best, gain) {
+    if (!career() || best.pedal !== 100) return;
+    const L = jobsList(); let paid = 0;
+    L.slice().forEach(j => {
+      if (j.car !== P().carId || gain < j.gain || (j.strict ? best.sum.level !== 0 : best.sum.level === 2)) return;
+      S.career.money += j.pay; paid += j.pay; addXp(25); S.meta.jobs.splice(S.meta.jobs.indexOf(j), 1); toast('Commande client livrée : +' + eur(j.pay));
+    });
+    if (paid) { S.meta.flags.jobs = (S.meta.flags.jobs || 0) + 1; renderHeader(); }
+  }
   function afterTest() {
     const ps = run.passes; if (!ps.length) return;
     const full = ps.filter(q => q.res.pedal === 100), best = (full.length ? full[full.length - 1] : ps[ps.length - 1]).res, stock = stockRes(best.pedal), gain = best.sum.hp / stock.sum.hp - 1, m = S.meta;
@@ -149,6 +166,7 @@
     run.heatLoss = heatLoss; m.tests++; m.carsTried[P().carId] = 1; m.flags.streak = best.sum.level < 2 ? (m.flags.streak || 0) + 1 : 0;
     if (best.pedal === 100 && best.sum.level < 2) { const rc = m.rec[P().carId]; if (!rc || best.sum.hp > rc.hp) { m.rec[P().carId] = { hp: Math.round(best.sum.hp), nm: Math.round(best.sum.nm), score: best.grade.score }; if (rc) toast('Nouveau record perso : ' + N0(best.sum.hp) + ' ch'); } }
     addXp(10 + Math.max(0, Math.round(gain * 30)) + ({ S: 40, A: 25, B: 12 }[best.grade.letter] || 0) + (run.type !== 'full' ? 15 : 0));
+    checkJobs(best, gain);
     checkQuests({ gain: best.pedal === 100 ? gain : 0, level: best.sum.level, score: best.grade.score, hp: best.pedal === 100 ? best.sum.hp : 0, type: run.type, heatLoss });
     checkAch({ tests: m.tests, gain: best.pedal === 100 ? gain : 0, res: best, type: run.type, heatLoss }); save();
   }
@@ -507,6 +525,12 @@
       const done = m.quest[cr.id + ':' + q.id];
       return '<div class="quest' + (done ? ' done' : '') + '"><div class="q-i">' + (done ? '✓' : '○') + '</div><div><b>' + esc(q.title) + '</b><p>' + esc(q.desc) + '</p></div><div class="q-r"><span class="chip acc">+' + q.xp + ' XP</span>' + (career() ? '<span class="chip ok">' + eur(q.pay) + '</span>' : '') + '</div></div>';
     }).join('') + '</div><p class="vd-note">Les contrats se valident tout seuls pendant les essais. Change de voiture dans le garage pour voir ses propres contrats.</p></div>';
+    h += '<div class="panel"><div class="panel-head"><h2>Gagner de l\'argent</h2><span class="chip ' + (career() ? 'ok' : 'warn') + '">' + (career() ? 'budget ' + eur(P().money) : 'passe en mode Carrière') + '</span></div>' +
+      '<div class="money-guide"><div><b>1 · Valider les stages</b><p>Chaque stage réussi paie une prime, plus élevée avec une bonne note. Vise le A.</p></div><div><b>2 · Commandes clients (rejouables)</b><p>Des missions sans fin : un client, un objectif, une prime. À toi de les livrer en boucle : c\'est la façon de farmer.</p></div><div><b>3 · Contrats par voiture</b><p>6 contrats uniques par voiture, de 800 à 5 000 €. Plus tu as de voitures, plus il y en a.</p></div><div><b>4 · Revendre intelligemment</b><p>Une pièce démontée est reprise à 70 % : essaie des montages sans te ruiner.</p></div><div><b>5 · Réglage propre</b><p>Les commandes strictes (zéro voyant) paient environ 35 % de plus.</p></div></div>';
+    if (career()) h += '<div class="panel-head" style="margin-top:12px"><h2>Commandes clients</h2><button type="button" class="ghost" id="jobs-new">Changer les commandes</button></div><div class="quests">' + jobsList().map(j => {
+      const c = CAR[j.car]; return '<div class="quest"><div class="q-i">€</div><div><b>' + esc(c.brand + ' ' + c.model) + '</b><p>Au moins +' + N0(j.gain * 100) + ' % de puissance, essai à 100 %, ' + (j.strict ? 'zéro voyant' : 'sans voyant rouge') + '. Niveau Stage ' + j.n + '.</p></div><div class="q-r"><span class="chip ok">' + eur(j.pay) + '</span>' + (j.car === P().carId ? '<span class="chip acc">voiture en piste</span>' : '<button type="button" class="ghost" data-car="' + j.car + '">Prendre</button>') + '</div></div>';
+    }).join('') + '</div><p class="vd-note">Pour livrer une commande, mets la voiture indiquée en piste, règle-la, puis lance un essai plein gaz. La prime tombe toute seule.</p>';
+    h += '</div>';
     h += '<div class="panel"><div class="panel-head"><h2>Succès</h2><span class="chip">' + nAch + ' / ' + ACH.length + '</span></div><div class="achs">' + ACH.map(a => '<div class="ach' + (m.ach[a[0]] ? ' got' : '') + '"><b>' + (m.ach[a[0]] ? '★ ' : '☆ ') + esc(a[1]) + '</b><p>' + esc(a[2]) + '</p><span>+' + a[3] + ' XP</span></div>').join('') + '</div></div>';
     const recs = Object.keys(m.rec).sort((a, b) => m.rec[b].hp - m.rec[a].hp);
     h += '<div class="panel"><div class="panel-head"><h2>Records perso</h2></div>' + (recs.length ? '<table class="stats recs"><tbody>' + recs.map(id => '<tr><td>' + esc(CAR[id].brand + ' ' + CAR[id].model) + '</td><td><b>' + m.rec[id].hp + ' ch</b></td><td>' + m.rec[id].nm + ' Nm</td><td>note ' + m.rec[id].score.toFixed(1) + '</td></tr>').join('') + '</tbody></table>' : '<p class="empty">Aucun record : fais un essai à 100 % sans voyant rouge.</p>') + '</div>';
@@ -565,6 +589,7 @@
     if (t.closest('#color-mode')) { colorMode = t.dataset.cm; return renderMaps(); }
     if (t.dataset.test) { S.testType = t.dataset.test; save(); return renderDyno(); }
     if (t.closest('#rank')) return go('quests');
+    if (t.id === 'jobs-new') { S.meta.jobs = []; save(); return renderQuests(); }
     if (t.dataset.set !== undefined && t.dataset.set !== '') return setPart(t.dataset.set, t.dataset.id || null);
     if (t.dataset.car && t.tagName === 'BUTTON') return selectCar(t.dataset.car);
     if (t.dataset.buy) { const c = CAR[t.dataset.buy], pr = carPrice(c); if (P().money >= pr) { P().money -= pr; P().owned.push(c.id); save(); renderHeader(); renderGarage(); toast(c.brand + ' ' + c.model + ' achetee'); } return; }
