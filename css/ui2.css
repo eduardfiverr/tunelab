@@ -81,3 +81,17 @@ table.recs{width:100%}table.recs td{padding:7px;border-top:1px solid var(--line)
 #toast{border-radius:12px}
 body[data-view=quests] #view-quests{display:block}
 .money-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.money-guide div{background:#0b0c11;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.money-guide b{font-size:15px}.money-guide p{margin:3px 0 0;font-size:13px;color:var(--tx2)}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.job{background:#0b0c11;border:1px solid var(--line2);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.job.acc{border-color:var(--acc);background:linear-gradient(180deg,rgba(242,92,25,.1),#0b0c11)}
+.j-h{display:flex;justify-content:space-between;gap:6px;align-items:center}.j-h b{font-size:16px}
+.j-c{font-size:12px;color:var(--tx3)}.j-c span{color:#ff9a5f}.job p{margin:2px 0;font-size:13px;color:var(--tx2)}.job .j-s{color:var(--tx3);font-size:12px}
+.j-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto;padding-top:6px}
+.bonus{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.bonus-b{cursor:pointer;background:#0b0c11;border-color:var(--line2);color:var(--tx2)}.bonus-b:hover{border-color:var(--acc);color:#fff}
+.mh-steps{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.mh-steps li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:8px 10px;border-radius:10px;background:#0b0c11;border:1px solid var(--line);opacity:.7}
+.mh-steps li.now{opacity:1;border-color:var(--acc)}.mh-steps li.ok{opacity:1;border-color:rgba(47,191,113,.45)}
+.mh-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1a1d2c;font-weight:700}.mh-steps li.ok i{background:var(--ok);color:#06210f}.mh-steps li.now i{background:var(--acc);color:#160903}
+.mh-steps b{display:block}.mh-steps span{display:block;font-size:13px;color:var(--tx2);margin:2px 0 6px}
+.mh-tip{border-left:3px solid var(--acc);padding:4px 12px}.mh-tip b{font-size:15px}.mh-tip p{margin:4px 0;font-size:13px;color:var(--tx2)}.mh-tip .warn{color:#ffd36a}.mh-tip .ok{color:#6be3a0}
+.maphelp{margin:10px 0}

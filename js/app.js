@@ -123,6 +123,7 @@
     return res;
   }
   function startPull() {
+    processReturns();
     if (run.anim) { run.queue = []; stopAnim(true); return; }
     run.type = S.testType || 'full'; run.queue = passesFor(run.type); run.passes = [];
     if (run.cur) run.last = run.cur;
@@ -142,20 +143,65 @@
     run.live = { rpm: 0, b: 1, egt: 300, smoke: 0, hp: 0, nm: 0 };
     drawAll(); renderSheet(); renderVerdict();
   }
-  /* commandes clients : missions rejouables, payees en carriere (c'est la facon de farmer) */
-  const JOBPAY = [0, 450, 800, 1300, 2000];
-  function newJob() {
-    const p = S.career, ids = (p.owned && p.owned.length ? p.owned : [p.carId]), car_ = CAR[ids[Math.floor(Math.random() * ids.length)]], eng = ENG[car_.engine];
-    const n = 1 + Math.floor(Math.random() * Math.min(4, Math.max(1, unlocked()))), strict = Math.random() < 0.45, g = Math.round(TLC.gainTarget(eng, n) * (strict ? 0.9 : 0.8) * 100) / 100;
-    return { id: Date.now() + '' + Math.floor(Math.random() * 1000), car: car_.id, n, gain: g, strict, pay: Math.round(JOBPAY[n] * (strict ? 1.35 : 1) * (0.9 + Math.random() * 0.25) / 50) * 50 };
+  /* commandes clients : missions rejouables (petites, moyennes, grosses voitures), payees en carriere */
+  const JOBPAY = [0, 600, 1000, 1600, 2400], SIZE = ['Petite', 'Moyenne', 'Grosse'], KIND = { reprog: 'Pièces fournies', piece: 'Pièces à monter', heat: 'Test chaleur' };
+  const CLIENTS = ['Karim', 'Léa', 'Mathis', 'Sofia', 'Garage Dupont', 'Équipe Vélocité', 'Noah', 'Chloé', 'Auto-école Moreau', 'Yanis', 'Camille', 'Atelier Bernard', 'Inès', 'Hugo', 'Team Apex', 'Taxi Lumière'];
+  const sizeOf = c => { const hp = ENG[c.engine].P * 1.341; return hp < 130 ? 0 : hp < 300 ? 1 : 2; };
+  const rnd = a => a[Math.floor(Math.random() * a.length)];
+  const maxStage = () => Math.max(1, ...Object.keys(S.career.stage || {}).map(k => S.career.stage[k] || 1));
+  const isLoan = id => (S.meta.jobs || []).some(j => j.state === 'acc' && j.loan && j.car === id);
+  function newJob(size) {
+    const p = S.career, pool = D.CARS.filter(c => sizeOf(c) === size);
+    const car_ = rnd(pool), eng = ENG[car_.engine], own = p.owned.includes(car_.id);
+    let cap = Math.min(size === 0 ? 3 : 5, maxStage() + 1); if (size === 2) cap = Math.max(cap, 2);
+    let n = 1 + Math.floor(Math.random() * cap); if (size === 2 && n < 2 && cap >= 2) n = 2;
+    if (own) n = Math.min(n, Math.min(5, p.stage[car_.id] || 1));
+    const r = Math.random(), kind = r < 0.45 ? 'reprog' : r < 0.8 ? 'piece' : 'heat', strict = Math.random() < 0.4;
+    const gain = Math.round(TLC.gainTarget(eng, n) * (strict ? 0.95 : 0.85) * 100) / 100;
+    const mult = [0.8, 1, 1.6][size] * (kind === 'piece' ? 1.1 : kind === 'heat' ? 1.25 : 1) * (strict ? 1.3 : 1);
+    return { id: Date.now() + '' + Math.floor(Math.random() * 100000), car: car_.id, n, gain, strict, kind, size, client: rnd(CLIENTS), state: 'new', loan: false, pay: Math.max(150, Math.round(JOBPAY[n] * mult * (0.9 + Math.random() * 0.25) / 50) * 50) };
   }
-  function jobsList() { const m = S.meta; if (!m.jobs) m.jobs = []; while (m.jobs.length < 3) m.jobs.push(newJob()); return m.jobs; }
-  function checkJobs(best, gain) {
-    if (!career() || best.pedal !== 100) return;
-    const L = jobsList(); let paid = 0;
-    L.slice().forEach(j => {
-      if (j.car !== P().carId || gain < j.gain || (j.strict ? best.sum.level !== 0 : best.sum.level === 2)) return;
-      S.career.money += j.pay; paid += j.pay; addXp(25); S.meta.jobs.splice(S.meta.jobs.indexOf(j), 1); toast('Commande client livrée : +' + eur(j.pay));
+  function jobsList() {
+    const m = S.meta; if (!m.jobs || m.jobs.some(j => !j.kind)) m.jobs = [];
+    while (m.jobs.length < 6) { const cnt = [0, 0, 0]; m.jobs.forEach(j => cnt[j.size]++); const mn = Math.min(...cnt), c = [0, 1, 2].filter(i => cnt[i] === mn); m.jobs.push(newJob(rnd(c))); }
+    return m.jobs;
+  }
+  function processReturns() {
+    const p = S.career, rt = S.meta.returns || []; if (!rt.length) return;
+    rt.forEach(id => { p.owned = p.owned.filter(x => x !== id); delete p.stage[id]; delete p.cars[id]; if (p.carId === id) { p.carId = p.owned[0]; touch(); } });
+    S.meta.returns = []; save();
+  }
+  function acceptJob(id) {
+    const p = S.career, j = jobsList().find(x => x.id === id); if (!j || !career()) return;
+    if (j.state === 'acc') return selectCar(j.car);
+    if (S.meta.jobs.filter(x => x.state === 'acc').length >= 2) return toast('Deux commandes en cours maximum : livre-en une d\'abord.');
+    if (!p.owned.includes(j.car)) { p.owned.push(j.car); j.loan = true; if (j.n > 1) p.stage[j.car] = j.n; }
+    j.state = 'acc'; p.carId = j.car; touch();
+    if (j.kind !== 'piece') { const m0 = p.money; p.money += 1e7; installPack(j.n); p.money = m0; }
+    else { const cost = TLC.missingFromPack(cfg(), j.n).reduce((a, q) => a + PART[q].price, 0); j.advance = cost; p.money += cost; }
+    save(); renderHeader();
+    toast(j.kind === 'piece' ? 'Commande acceptée : le client avance ' + eur(j.advance) + ' pour les pièces du Stage ' + j.n + '. Monte-les (onglet Pièces) puis livre.' : 'Commande acceptée : le client fournit les pièces du Stage ' + j.n + '. Règle la voiture et livre.');
+    selectCar(j.car);
+  }
+  function abandonJob(id) {
+    const p = S.career, j = (S.meta.jobs || []).find(x => x.id === id); if (!j) return;
+    if (j.advance && p.money < j.advance) return toast('Pour abandonner il faut rendre l\'avance du client (' + eur(j.advance) + ').');
+    if (j.advance) p.money -= j.advance;
+    if (j.loan) { S.meta.returns = (S.meta.returns || []).concat(j.car); processReturns(); }
+    S.meta.jobs.splice(S.meta.jobs.indexOf(j), 1); save(); renderHeader(); renderQuests();
+  }
+  function checkJobs(best, gain, type, heatLoss) {
+    if (!career() || !S.meta.jobs) return;
+    let paid = 0;
+    S.meta.jobs.filter(j => j.state === 'acc' && j.car === P().carId).forEach(j => {
+      if (gain < j.gain || (j.strict ? best.sum.level !== 0 : best.sum.level === 2) || best.pedal !== 100) return;
+      if (j.kind === 'heat' && !(type === 'heat' && heatLoss !== null && heatLoss <= 0.05)) return;
+      if (j.kind !== 'heat' && type === 'partial') return;
+      if (j.kind === 'piece' && TLC.missingFromPack(cfg(), j.n).length) return;
+      P().money += j.pay; paid += j.pay; addXp(30 + 10 * j.n);
+      if (j.loan) S.meta.returns = (S.meta.returns || []).concat(j.car);
+      S.meta.jobs.splice(S.meta.jobs.indexOf(j), 1);
+      toast('Commande livrée : +' + eur(j.pay) + (j.loan ? ' · voiture rendue au client' : ''));
     });
     if (paid) { S.meta.flags.jobs = (S.meta.flags.jobs || 0) + 1; renderHeader(); }
   }
@@ -166,7 +212,7 @@
     run.heatLoss = heatLoss; m.tests++; m.carsTried[P().carId] = 1; m.flags.streak = best.sum.level < 2 ? (m.flags.streak || 0) + 1 : 0;
     if (best.pedal === 100 && best.sum.level < 2) { const rc = m.rec[P().carId]; if (!rc || best.sum.hp > rc.hp) { m.rec[P().carId] = { hp: Math.round(best.sum.hp), nm: Math.round(best.sum.nm), score: best.grade.score }; if (rc) toast('Nouveau record perso : ' + N0(best.sum.hp) + ' ch'); } }
     addXp(10 + Math.max(0, Math.round(gain * 30)) + ({ S: 40, A: 25, B: 12 }[best.grade.letter] || 0) + (run.type !== 'full' ? 15 : 0));
-    checkJobs(best, gain);
+    checkJobs(best, gain, run.type, heatLoss);
     checkQuests({ gain: best.pedal === 100 ? gain : 0, level: best.sum.level, score: best.grade.score, hp: best.pedal === 100 ? best.sum.hp : 0, type: run.type, heatLoss });
     checkAch({ tests: m.tests, gain: best.pedal === 100 ? gain : 0, res: best, type: run.type, heatLoss }); save();
   }
@@ -181,7 +227,7 @@
   }
   function stageCheck(res) {
     const p = P(), n = curStage(), eng = stEng(), target = TLC.gainTarget(eng, n);
-    if (res.pedal !== 100 || (res.type === 'heat' && res.iat)) return;
+    if (res.pedal !== 100 || (res.type === 'heat' && res.iat) || (career() && isLoan(p.carId))) return;
     const gain = res.sum.hp / stockRes(100).sum.hp - 1;
     if (gain >= target * 0.97 && res.sum.level < 2) {
       const key = p.carId + ':' + n;
@@ -194,6 +240,7 @@
 
   /* ------------------------------------------------------------ vues / navigation */
   function go(view, mapId) {
+    if (view !== 'dyno' && S.meta.returns && S.meta.returns.length) processReturns();
     document.body.dataset.view = view; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
     if (mapId) S.mapId = mapId;
     renderView(view); window.scrollTo({ top: 0 });
@@ -333,6 +380,43 @@
   const curDef = () => { const d = defs(); return d.find(x => x.id === S.mapId) || d[0]; };
   function stockMapOf(id) { const e = cs().engine; if (!stockMapCache[e]) stockMapCache[e] = TL_.stockMaps(ENG[e]); return stockMapCache[e][id]; }
   const fmtV = (v, def) => v.toFixed(def.dec);
+  /* assistant carto : etapes, astuce de la carte ouverte, correction des cases hors limite */
+  const TIPS = {
+    wish: 'Demande conducteur : ce que l\'ECU essaie de fournir selon la pédale. Monte un peu les lignes hautes (80-100 %), jamais plus que ce que le moteur et l\'embrayage supportent.',
+    tqlim: 'Limiteur de couple : le plafond. Monte-le par petits pas là où il bloque (le coach te dit où), puis vérifie EGT et fumée.',
+    smoke: 'Limiteur de fumée : plus de carburant par cycle à basse pression d\'air. Trop haut = fumée noire et EGT qui grimpe.',
+    lambda: 'Richesse : plus bas = plus riche = plus frais. Garde 0,80 à 0,88 à pleine charge sur un turbo essence.',
+    boost: 'Pression de turbo : monte par petits pas, surtout au milieu de la plage. Au-delà de ce que le turbo tient, il surrégime.',
+    ign: 'Avance : chaque degré donne un peu de couple mais rapproche du cliquetis. Monte 0,5 à 1° puis teste.',
+    inj: 'Avance injection (diesel) : plus d\'avance = plus de couple mais plus de pression cylindre. Vise la zone utile.',
+    timing: 'Avance : chaque degré donne un peu de couple mais rapproche du cliquetis. Monte 0,5 à 1° puis teste.',
+    rev: 'Limiteur de régime : ne le monte pas au-delà de ce que le moteur supporte, tu y gagnes peu.'
+  };
+  function clampMap(id, env) {
+    const k = cs(), data = k.maps[id], ref = env[id]; if (!data || !ref) return 0; let n = 0;
+    k.maps[id] = data.map((row, i) => row.map((v, j) => { if (TLT.cellStatus(id, v, ref[i][j]) > 0) { n++; return ref[i][j]; } return v; })); return n;
+  }
+  function fixMaps(all) {
+    const env = TLT.envelope(cfg(), PRE.stage), ids = all ? defs().map(d => d.id) : [curDef().id], k = cs(); let n = 0;
+    ids.forEach(id => { if (k.maps[id]) { undo.push({ car: P().carId, id, data: k.maps[id].map(r => r.slice()), mode: S.mode }); n += clampMap(id, env); } });
+    touch(); save(); renderMaps(); toast(n ? n + ' cases ramenées dans la limite du Stage ' + PRE.stage + '. Annule avec « Annuler ».' : 'Rien à corriger : tout est dans la limite.');
+  }
+  function renderHelp(env) {
+    const c = cfg(), k = cs(), n = PRE.stage, el = $('#map-help'); if (!el) return;
+    const miss = TLC.missingFromPack(c, n), stock = TL_.stockMaps(c.eng), ids = defs().map(d => d.id);
+    let red = 0, yel = 0, changed = 0, here = 0;
+    ids.forEach(id => { if (!k.maps[id]) return; const st = TLT.mapStatus(id, k.maps[id], env); yel += st.n[1]; red += st.n[2]; if (JSON.stringify(k.maps[id]) !== JSON.stringify(stock[id])) changed++; if (id === curDef().id) here = st.n[1] + st.n[2]; });
+    const steps = [
+      { ok: !miss.length, t: 'Monter les pièces du Stage ' + n, x: miss.length ? 'Sans le pack, le moteur ne peut pas suivre les cartes : il manque ' + miss.length + ' pièce' + (miss.length > 1 ? 's' : '') + '.' : 'Le pack du stage est monté.', b: miss.length ? '<button type="button" class="btn" data-quick="' + n + '">Tout-en-un : pack + carto</button>' : '' },
+      { ok: changed > 0, t: 'Charger une carto prête', x: changed ? changed + ' carte' + (changed > 1 ? 's' : '') + ' modifiée' + (changed > 1 ? 's' : '') + ' par rapport à l\'origine.' : 'Les cartes sont encore celles de série : choisis une carto prête dans le bloc du haut (Standard est un bon départ).', b: '' },
+      { ok: red + yel === 0, t: 'Rester dans la limite du stage', x: red + yel ? red + ' case' + (red > 1 ? 's' : '') + ' en rouge et ' + yel + ' en jaune sur toutes les cartes. Le coach te pénalisera et le moteur risque de lâcher.' : 'Tout est vert : tu respectes ce que le stage permet.', b: red + yel ? '<button type="button" class="btn orange" data-fixall="1">Corriger toutes les cartes</button>' : '' },
+      { ok: false, t: 'Lancer un essai plein gaz', x: 'Seul l\'essai à 100 % valide le stage. Regarde ensuite le bilan « bien / nul » et corrige ce qu\'il te montre.', b: '<button type="button" class="ghost" data-view-go="dyno">Aller au banc</button>' }
+    ];
+    const next = steps.findIndex(s => !s.ok && s.t !== 'Lancer un essai plein gaz'), cur = next < 0 ? 3 : next;
+    el.innerHTML = '<div class="panel-head"><h2>Assistant carto <button type="button" class="q" data-g="cartes" aria-label="Explication : assistant">?</button></h2><span class="chip acc">étape ' + (cur + 1) + ' / 4</span></div>' +
+      '<ol class="mh-steps">' + steps.map((s, i) => '<li class="' + (s.ok ? 'ok' : i === cur ? 'now' : '') + '"><i>' + (s.ok ? '✓' : i + 1) + '</i><div><b>' + s.t + '</b><span>' + s.x + '</span>' + (i === cur || (!s.ok && s.b) ? s.b : '') + '</div></li>').join('') + '</ol>' +
+      '<div class="mh-tip"><b>Astuce pour « ' + esc(curDef().name) + ' »</b><p>' + esc(TIPS[curDef().id] || 'Modifie par petits pas et teste souvent.') + '</p>' + (here ? '<p class="warn">' + here + ' case' + (here > 1 ? 's' : '') + ' dépasse' + (here > 1 ? 'nt' : '') + ' la limite sur cette carte.</p><button type="button" class="btn" data-fixmap="1">Ramener cette carte dans la limite</button>' : '<p class="ok">Cette carte est dans la limite du stage.</p>') + '</div>';
+  }
   function renderMaps() {
     const c = cfg(), k = cs(), ds = defs(), def = curDef(); S.mapId = def.id;
     if (!PRE.init) { PRE.init = true; PRE.stage = curStage(); }
@@ -375,6 +459,7 @@
       h += '</tr>';
     });
     $('#grid').innerHTML = h + '</tbody></table>';
+    renderHelp(env);
     const tot = ms.n[0] + ms.n[1] + ms.n[2];
     $('#lim-sum').innerHTML = '<span class="ls-t">Limite du Stage ' + PRE.stage + '</span><span class="ls s0"><i></i>' + ms.n[0] + ' / ' + tot + ' dans la limite</span><span class="ls s1"><i></i>' + ms.n[1] + ' dépassement léger</span><span class="ls s2"><i></i>' + ms.n[2] + ' dépassement fort</span>' +
       '<span class="ls-h">Vert : dans ce que le stage permet. Jaune : tu dépasses un peu. Rouge : tu dépasses fort, la pièce ou le moteur risque de lâcher.</span>';
@@ -507,7 +592,7 @@
     }).join('');
     $$('#cars canvas').forEach(cv => DR.thumb(cv, CAR[cv.dataset.car]));
   }
-  function selectCar(id) { P().carId = id; touch(); run.cur = null; run.last = null; run.hist = null; undo = []; sel = { r0: 0, c0: 0, r1: 0, c1: 0 }; save(); go('dyno'); }
+  function selectCar(id) { processReturns(); P().carId = id; touch(); run.cur = null; run.last = null; run.hist = null; undo = []; sel = { r0: 0, c0: 0, r1: 0, c1: 0 }; save(); go('dyno'); }
   function swapEngine(id) {
     const k = cs(), p = P(), cost = 3500 + Math.round(ENG[id].P * 35 / 100) * 100;
     if (career()) { if (unlocked() < 3) return; if (p.money < cost) return toast('Budget insuffisant'); p.money -= cost; }
@@ -526,10 +611,14 @@
       return '<div class="quest' + (done ? ' done' : '') + '"><div class="q-i">' + (done ? '✓' : '○') + '</div><div><b>' + esc(q.title) + '</b><p>' + esc(q.desc) + '</p></div><div class="q-r"><span class="chip acc">+' + q.xp + ' XP</span>' + (career() ? '<span class="chip ok">' + eur(q.pay) + '</span>' : '') + '</div></div>';
     }).join('') + '</div><p class="vd-note">Les contrats se valident tout seuls pendant les essais. Change de voiture dans le garage pour voir ses propres contrats.</p></div>';
     h += '<div class="panel"><div class="panel-head"><h2>Gagner de l\'argent</h2><span class="chip ' + (career() ? 'ok' : 'warn') + '">' + (career() ? 'budget ' + eur(P().money) : 'passe en mode Carrière') + '</span></div>' +
-      '<div class="money-guide"><div><b>1 · Valider les stages</b><p>Chaque stage réussi paie une prime, plus élevée avec une bonne note. Vise le A.</p></div><div><b>2 · Commandes clients (rejouables)</b><p>Des missions sans fin : un client, un objectif, une prime. À toi de les livrer en boucle : c\'est la façon de farmer.</p></div><div><b>3 · Contrats par voiture</b><p>6 contrats uniques par voiture, de 800 à 5 000 €. Plus tu as de voitures, plus il y en a.</p></div><div><b>4 · Revendre intelligemment</b><p>Une pièce démontée est reprise à 70 % : essaie des montages sans te ruiner.</p></div><div><b>5 · Réglage propre</b><p>Les commandes strictes (zéro voyant) paient environ 35 % de plus.</p></div></div>';
-    if (career()) h += '<div class="panel-head" style="margin-top:12px"><h2>Commandes clients</h2><button type="button" class="ghost" id="jobs-new">Changer les commandes</button></div><div class="quests">' + jobsList().map(j => {
-      const c = CAR[j.car]; return '<div class="quest"><div class="q-i">€</div><div><b>' + esc(c.brand + ' ' + c.model) + '</b><p>Au moins +' + N0(j.gain * 100) + ' % de puissance, essai à 100 %, ' + (j.strict ? 'zéro voyant' : 'sans voyant rouge') + '. Niveau Stage ' + j.n + '.</p></div><div class="q-r"><span class="chip ok">' + eur(j.pay) + '</span>' + (j.car === P().carId ? '<span class="chip acc">voiture en piste</span>' : '<button type="button" class="ghost" data-car="' + j.car + '">Prendre</button>') + '</div></div>';
-    }).join('') + '</div><p class="vd-note">Pour livrer une commande, mets la voiture indiquée en piste, règle-la, puis lance un essai plein gaz. La prime tombe toute seule.</p>';
+      '<div class="money-guide"><div><b>1 · Valider les stages</b><p>Chaque stage réussi paie une prime, plus élevée avec une bonne note. Vise le A.</p></div><div><b>2 · Commandes clients (rejouables)</b><p>Petites, moyennes et grosses voitures. Le client fournit les pièces (ou avance leur prix) : tu règles, tu livres, tu touches la prime. Sans limite : c\'est le farm.</p></div><div><b>3 · Contrats par voiture</b><p>6 contrats uniques par voiture, de 800 à 5 000 €. Plus tu as de voitures, plus il y en a.</p></div><div><b>4 · Revendre intelligemment</b><p>Une pièce démontée est reprise à 70 % : essaie des montages sans te ruiner.</p></div><div><b>5 · Réglage propre</b><p>Les commandes strictes (zéro voyant) paient environ 35 % de plus.</p></div></div>';
+    if (career()) h += '<div class="panel-head" style="margin-top:12px"><h2>Commandes clients</h2><button type="button" class="ghost" id="jobs-new">Nouvelles commandes</button></div>' + (P().money < 1500 && !jobsList().some(j => j.state === 'acc') ? '<p class="pre-warn">Budget serré ? Prends une commande « Pièces fournies » : le client paie les pièces, tu touches la prime.</p>' : '') + '<div class="jobs">' + jobsList().map(j => {
+      const c = CAR[j.car], acc = j.state === 'acc', hp0 = N0(ENG[c.engine].P * 1.341);
+      const what = j.kind === 'heat' ? 'Test chaleur : moins de 5 % de perte à chaud, +' + N0(j.gain * 100) + ' % de puissance.' : '+' + N0(j.gain * 100) + ' % de puissance, essai à 100 %, ' + (j.strict ? 'aucun voyant' : 'pas de voyant rouge') + '.';
+      const how = j.kind === 'piece' ? 'Le client avance l\'argent des pièces du Stage ' + j.n + ' : à toi de les monter.' : 'Le client fournit les pièces du Stage ' + j.n + ', déjà montées.';
+      return '<div class="job' + (acc ? ' acc' : '') + '"><div class="j-h"><b>' + esc(c.brand + ' ' + c.model) + '</b><span class="chip">' + SIZE[j.size] + ' · ' + hp0 + ' ch</span></div><div class="j-c">Client : ' + esc(j.client) + ' · <span>' + KIND[j.kind] + '</span></div><p>' + what + '</p><p class="j-s">' + how + '</p><div class="j-f"><span class="chip ok">' + eur(j.pay) + '</span>' +
+        (acc ? '<button type="button" class="btn orange" data-jobgo="' + j.id + '">En piste</button><button type="button" class="ghost" data-jobx="' + j.id + '">Abandonner</button>' : '<button type="button" class="btn" data-joba="' + j.id + '">Accepter</button>') + '</div></div>';
+    }).join('') + '</div><p class="vd-note">Accepte une commande : la voiture arrive au banc. Règle-la, lance un essai plein gaz (ou chaleur si demandé) et la prime tombe toute seule. Max 2 commandes en cours.</p>';
     h += '</div>';
     h += '<div class="panel"><div class="panel-head"><h2>Succès</h2><span class="chip">' + nAch + ' / ' + ACH.length + '</span></div><div class="achs">' + ACH.map(a => '<div class="ach' + (m.ach[a[0]] ? ' got' : '') + '"><b>' + (m.ach[a[0]] ? '★ ' : '☆ ') + esc(a[1]) + '</b><p>' + esc(a[2]) + '</p><span>+' + a[3] + ' XP</span></div>').join('') + '</div></div>';
     const recs = Object.keys(m.rec).sort((a, b) => m.rec[b].hp - m.rec[a].hp);
@@ -538,14 +627,31 @@
   }
 
   /* ------------------------------------------------------------ STAGES */
+  /* pieces bonus d'un stage : options en plus du pack pour gagner quelques pourcents de plus */
+  function bonusParts(c, n, pack) {
+    const have = {}; c.parts.forEach(id => (have[PART[id].slot] = PART[id]));
+    return D.PARTS.filter(p => p.tier <= n && !pack.includes(p.id) && TLC.partAllowed(c, p) && !(have[p.slot] && (have[p.slot].tier > p.tier || have[p.slot].id === p.id)) && !pack.some(id => PART[id].slot === p.slot && PART[id].tier >= p.tier)).sort((x, y) => x.price - y.price).slice(0, 8);
+  }
+  function bonusHtml(c, n, pack, lock) {
+    const L = bonusParts(c, n, pack); if (!L.length || lock) return '';
+    return '<p style="font-size:12px;color:var(--tx3);margin:6px 0 2px">Pièces bonus (en plus du pack, pour gagner plus si tu n\'arrives pas à l\'objectif) :</p><div class="bonus">' + L.map(p => '<button type="button" class="chip bonus-b" data-bonus="' + p.id + '" title="' + esc(p.desc) + '">' + esc(p.name) + ' · ' + (career() ? eur(p.price) : 'gratuit') + '</button>').join('') + '</div>';
+  }
+  function quickStage(n) {
+    if (career() && n > unlocked()) return;
+    const cost = TLC.missingFromPack(cfg(), n).reduce((a, id) => a + PART[id].price, 0);
+    if (career() && cost > P().money) return toast('Il te manque ' + eur(cost - P().money) + ' : fais des commandes clients.');
+    if (!career()) P().stageSel = n;
+    PRE.init = true; PRE.stage = n; installPack(n); loadTune('max', false); go('dyno');
+    toast('Stage ' + n + ' prêt : pack monté et carto « Max » chargée. Lance un essai plein gaz à 100 %.');
+  }
   function renderStages() {
     const eng = stEng(), cr = car(), p = P(), up = unlocked(), c = cfg();
     let h = '<div class="panel"><div class="panel-head"><h2>Stages · ' + esc(cr.brand + ' ' + cr.model) + '</h2>' + (career() ? '<span class="chip">budget ' + eur(p.money) + '</span>' : '<span class="chip">entraînement : choisis l\'objectif que tu veux viser</span>') + '</div><p style="margin:0;color:var(--tx2);font-size:13px">Un stage est un lot de pièces plus un objectif. Pour le valider : un essai à 100 % de pédale, avec le gain demande et aucun voyant rouge.' + (career() ? ' Reussir un stage rapporte de l\'argent et débloqué le suivant.' : '') + '</p></div>';
     D.STAGES.forEach(s => {
       const t = TLC.gainTarget(eng, s.n), done = p.done[p.carId + ':' + s.n], lock = career() && s.n > up, cur = s.n === curStage(), pack = TLC.stagePack(eng, s.n), miss = TLC.missingFromPack(c, s.n);
       const cost = miss.reduce((a, id) => a + PART[id].price, 0);
-      h += '<div class="panel stage' + (lock ? ' lock' : '') + (done !== undefined ? ' done' : '') + '"><div class="n">' + s.n + '</div><div><h3>' + s.name + ' · ' + s.sub + '</h3><p>Objectif : <b>+' + N0(t * 100) + ' % de puissance</b>' + (career() ? ' · recompense ' + eur(s.pay) : '') + (done !== undefined ? ' · meilleure note ' + (+done).toFixed(1) + '/20' : '') + '</p><p style="font-size:12px;color:var(--tx3)">Pièces du pack : ' + (pack.length ? pack.map(id => esc(PART[id].name)).join(', ') : 'aucune (reprogrammation seule)') + '</p></div>' +
-        '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">' + (cur ? '<span class="chip acc">objectif actuel</span>' : (!career() ? '<button type="button" class="ghost" data-stsel="' + s.n + '">Viser ce stage</button>' : '')) + (lock ? '<span class="chip warn">verrouille</span>' : (miss.length ? '<button type="button" class="btn" data-pack="' + s.n + '"' + (career() && cost > p.money ? ' disabled' : '') + '>Monter le pack (' + (career() ? eur(cost) : 'gratuit') + ')</button>' : '<span class="chip ok">pack monte</span>')) + '</div></div>';
+      h += '<div class="panel stage' + (lock ? ' lock' : '') + (done !== undefined ? ' done' : '') + '"><div class="n">' + s.n + '</div><div><h3>' + s.name + ' · ' + s.sub + '</h3><p>Objectif : <b>+' + N0(t * 100) + ' % de puissance</b>' + (career() ? ' · recompense ' + eur(s.pay) : '') + (done !== undefined ? ' · meilleure note ' + (+done).toFixed(1) + '/20' : '') + '</p><p style="font-size:12px;color:var(--tx3)">Pièces du pack : ' + (pack.length ? pack.map(id => esc(PART[id].name)).join(', ') : 'aucune (reprogrammation seule)') + '</p>' + bonusHtml(c, s.n, pack, lock) + '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">' + (cur ? '<span class="chip acc">objectif actuel</span>' : (!career() ? '<button type="button" class="ghost" data-stsel="' + s.n + '">Viser ce stage</button>' : '')) + (lock ? '<span class="chip warn">verrouillé</span>' : (miss.length ? '<button type="button" class="btn" data-pack="' + s.n + '"' + (career() && cost > p.money ? ' disabled' : '') + '>Monter le pack (' + (career() ? eur(cost) : 'gratuit') + ')</button>' : '<span class="chip ok">pack monté</span>')) + (lock ? '' : '<button type="button" class="btn orange" data-quick="' + s.n + '"' + (career() && cost > p.money ? ' disabled' : '') + '>Tout-en-un : pack + carto</button>') + (career() && !lock && cost > p.money ? '<span class="chip warn">il te manque ' + eur(cost - p.money) + '</span><button type="button" class="ghost" data-gojobs="1">Gagner de l\'argent</button>' : '') + '</div></div>';
     });
     $('#stages').innerHTML = h;
   }
@@ -589,7 +695,16 @@
     if (t.closest('#color-mode')) { colorMode = t.dataset.cm; return renderMaps(); }
     if (t.dataset.test) { S.testType = t.dataset.test; save(); return renderDyno(); }
     if (t.closest('#rank')) return go('quests');
-    if (t.id === 'jobs-new') { S.meta.jobs = []; save(); return renderQuests(); }
+    if (t.id === 'jobs-new') { S.meta.jobs = (S.meta.jobs || []).filter(j => j.state === 'acc'); save(); return renderQuests(); }
+    if (t.dataset.joba) return acceptJob(t.dataset.joba);
+    if (t.dataset.jobgo) return acceptJob(t.dataset.jobgo);
+    if (t.dataset.jobx) return abandonJob(t.dataset.jobx);
+    if (t.dataset.quick) return quickStage(+t.dataset.quick);
+    if (t.dataset.bonus) { const bp = PART[t.dataset.bonus]; setPart(bp.slot, bp.id); return renderStages(); }
+    if (t.dataset.fixall) return fixMaps(true);
+    if (t.dataset.fixmap) return fixMaps(false);
+    if (t.dataset.viewGo) return go(t.dataset.viewGo);
+    if (t.dataset.gojobs) return go('quests');
     if (t.dataset.set !== undefined && t.dataset.set !== '') return setPart(t.dataset.set, t.dataset.id || null);
     if (t.dataset.car && t.tagName === 'BUTTON') return selectCar(t.dataset.car);
     if (t.dataset.buy) { const c = CAR[t.dataset.buy], pr = carPrice(c); if (P().money >= pr) { P().money -= pr; P().owned.push(c.id); save(); renderHeader(); renderGarage(); toast(c.brand + ' ' + c.model + ' achetee'); } return; }
@@ -641,7 +756,7 @@
 
   /* ------------------------------------------------------------ demarrage */
   const first = !localStorage.getItem(KEY);
-  renderAll(); go('dyno'); requestAnimationFrame(frame);
+  processReturns(); renderAll(); go('dyno'); requestAnimationFrame(frame);
   if (first) setTimeout(() => toast('Bienvenue. Lance un essai, puis regarde ce que dit le coach. Le ? explique chaque élément.'), 700);
   window.TuneLab = { S, run, cfg, cs, go, startPull, setPart, loadTune, PRE, renderAll, toast };
 })();

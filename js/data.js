@@ -149,22 +149,48 @@
   P('gearbox', 'gb-1', 'Boîte renforcée', 3, 3500, { gear: 1.5 }, "Pignons renforcés : supporte plus de couple.");
   P('gearbox', 'gb-2', 'Boîte séquentielle', 5, 7000, { gear: 2.6, ratio: 1.12 }, "Pour très gros couples, rapports plus courts.");
 
+  /* pieces bonus : choix supplementaires par stage, filtres selon le moteur de la voiture (p essence, d diesel, n atmo, t turbo) */
+  P('intake', 'int-cone', 'Filtre à cône', 2, 140, { ve: 1.012 }, "Filtre ouvert très peu coûteux. Un peu plus d'air, un peu plus de bruit.");
+  P('intake', 'int-cold', 'Boîte à air froid + conduit', 3, 700, { ve: 1.03, iat: -5 }, "Va chercher l'air frais à l'avant : plus dense, plus de puissance.");
+  P('throttle', 'thr-1', 'Corps de papillon élargi', 3, 750, { ve: 1.015 }, "Papillon plus gros : moins de restriction à pleine charge.", 'p');
+  P('throttle', 'thr-2', 'Papillon élargi + répartiteur', 4, 1500, { ve: 1.03 }, "Meilleure distribution de l'air aux cylindres.", 'p');
+  P('intercooler', 'ic-w', 'Injection eau / méthanol', 3, 1100, { iat: -22, knock: 1.0 }, "Refroidit la charge et calme le cliquetis : permet plus d'avance et de pression.", 'p');
+  P('turbo', 'tb-0', 'Wastegate réglée + durite renforcée', 2, 900, { gain: 1.06, tau: 0.01, pr: 1.08 }, "Petit gain sans changer le turbo : la pression tient mieux.", 't');
+  P('manifold', 'dp-1', 'Downpipe sport (catalysé)', 3, 900, { back: 0.93, ve: 1.01 }, "Sortie de turbo plus libre : spool plus vif et un peu plus de puissance.", 't');
+  P('manifold', 'hdr-2', 'Collecteur 4-2-1 course', 4, 2100, { ve: 1.045, back: 0.9 }, "Ligne d'échappement très fluide, gain marqué à haut régime.", 'n');
+  P('exhaust', 'ex-mid', 'Silencieux intermédiaire sport', 2, 300, { back: 0.98 }, "Petit gain pour peu d'argent.");
+  P('inj', 'inj-0', 'Injecteurs +10 %', 2, 450, { inj: 1.1 }, "Un peu de marge de débit pour une reprogrammation propre.");
+  P('pump', 'pump-0', 'Pompe basse pression renforcée', 2, 350, { pump: 1.1 }, "Évite que l'alimentation limite avant les injecteurs.");
+  P('internals', 'int-f0', 'Joint de culasse et goujons renforcés', 3, 1100, { pcp: 10, knock: 0.3 }, "Tient mieux la pression : première étape avant les pièces forgées.");
+  P('cams', 'cam-0', 'Calage d\'arbres à cames réglable', 2, 460, { camShift: 0.05, ve: 1.01 }, "Petit gain en haut sans perdre en bas.", 'n');
+  P('head', 'head-2', 'Culasse portée et usinée', 4, 2600, { ve: 1.05 }, "Conduits retravaillés et soupapes plus grosses : gros gain d'air.");
+  P('cooling', 'cool-0', 'Thermostat bas + ventilateur', 2, 250, { egt: -10, knock: 0.2 }, "Moteur un peu plus frais pour presque rien.");
+  P('fuel', 'fuel-1', 'Essence 100 + additif octane', 2, 120, { knock: 0.6 }, "Carburant moins sensible au cliquetis : un peu plus d'avance possible.", 'p');
+  P('fuel', 'fuel-2', 'Flex-fuel E85', 4, 1600, { knock: 2.2, egt: -35, inj: 1.25 }, "L'éthanol calme le cliquetis et refroidit : gros gain. Demande plus de débit.", 'p');
+  P('fuel', 'fuel-3', 'Additif cétane + nettoyant', 2, 90, { egt: -12 }, "Combustion plus propre et EGT un peu plus basse.", 'd');
+  P('spark', 'spk-1', 'Bougies plus froides', 2, 90, { knock: 0.4 }, "Moins de points chauds : un peu moins de cliquetis.", 'p');
+  P('spark', 'spk-2', 'Bobines renforcées + bougies iridium', 3, 420, { knock: 0.7 }, "Étincelle plus stable à forte pression.", 'p');
+  P('clutch', 'cl-0', 'Disque organique renforcé', 2, 380, { clutch: 1.15 }, "Un peu plus de couple encaissé, confort conservé.");
+  P('flywheel', 'fw-0', 'Volant semi-allégé', 2, 450, { fly: 0.85 }, "Moteur un peu plus vif sans devenir nerveux.");
+  P('flywheel', 'fw-2', 'Volant très léger', 4, 900, { fly: 0.55 }, "Montée en régime très rapide. Moins de confort.");
+  P('gearbox', 'gb-0', 'Huile de boîte course + différentiel', 2, 350, { gear: 1.2 }, "Un peu plus de couple encaissé pour presque rien.");
+
   const SLOTS = [
     ['intake', 'Admission'], ['intercooler', 'Intercooler'], ['turbo', 'Turbo / kit turbo'], ['manifold', 'Collecteur'],
     ['cat', 'Catalyseur'], ['exhaust', 'Échappement'], ['inj', 'Injecteurs'], ['pump', 'Pompe carburant'],
     ['internals', 'Bas moteur'], ['cams', 'Arbres à cames'], ['head', 'Culasse'], ['bore', 'Cylindrée'],
-    ['cooling', 'Refroidissement'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
+    ['cooling', 'Refroidissement'], ['throttle', 'Papillon'], ['fuel', 'Carburant'], ['spark', 'Allumage'], ['clutch', 'Embrayage'], ['flywheel', 'Volant'], ['gearbox', 'Boîte'],
   ];
 
   /* pièces conseillees par stage (cumulatif), selon le type de moteur */
   const PACKS = {
-    forced: [[], ['int-kit', 'ic-1', 'ex-cb', 'cat-sport', 'cool-1', 'cl-1'], ['tb-1', 'inj-1', 'pump-1', 'ic-2', 'hdr', 'fw-1', 'head-1'],
+    forced: [[], ['int-kit', 'ic-1', 'ex-cb', 'cat-sport'], ['tb-1', 'inj-1', 'pump-1', 'ic-2', 'hdr', 'fw-1', 'head-1'],
       ['tb-2', 'inj-2', 'pump-2', 'cl-2', 'int-f1', 'ex-str', 'cool-2', 'gb-1'], ['tb-3', 'inj-3', 'pump-3', 'cl-3', 'int-f2', 'gb-1', 'ic-3']],
     na: [[], ['int-kit', 'ex-cb', 'cat-sport'], ['hdr', 'cam-1', 'head-1', 'cool-1', 'fw-1'],
       ['kit-1', 'inj-1', 'pump-1', 'ic-1', 'cl-2', 'int-f1', 'gb-1'], ['kit-3', 'inj-2', 'pump-2', 'ic-2', 'int-f2', 'cl-2', 'gb-1', 'cool-2']],
   };
   /* gain de puissance visé à chaque stage (fraction de la puissance d'origine) */
-  const TARGETS = { forced: [0.15, 0.25, 0.4, 0.6, 0.85], na: [0.04, 0.09, 0.17, 0.45, 0.85] };
+  const TARGETS = { forced: [0.15, 0.18, 0.28, 0.6, 0.85], na: [0.04, 0.09, 0.12, 0.45, 0.78] };
 
   const STAGES = [
     { n: 1, name: 'Stage 1', sub: 'Reprogrammation seule', pay: 900 },

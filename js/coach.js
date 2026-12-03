@@ -12,6 +12,8 @@
     if (!p.only) return true;
     if (p.only === 'n') return cfg.eng.asp === 'n';
     if (p.only === 't') return cfg.turbo;
+    if (p.only === 'p') return !cfg.c.diesel;
+    if (p.only === 'd') return !!cfg.c.diesel;
     return true;
   }
   const isForced = eng => eng.asp === 't';
