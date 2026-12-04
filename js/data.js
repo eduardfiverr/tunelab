@@ -498,6 +498,7 @@
 
   /* explications a la demande */
   const GLOSS = {
+    road: ['Essai route', "Chronos simulés : la courbe de puissance, la masse, la transmission et l'adhérence des pneus donnent le 0-100, le 0-200 et le 400 m. Si les roues patinent, la puissance en plus ne sert à rien : monte des pneus plus collants."],
     wish: ['Demande conducteur', "Pour chaque position de pédale et chaque régime, le couple que l'ECU essaie de fournir. C'est le point de départ de la chaîne : si cette carte est basse, rien d'autre ne compte."],
     tqlim: ['Limiteur de couple', "Plafond de couple qui protège la boîte et l'embrayage. A 100 % de pédale, c'est souvent lui qui décide du couple maximum. Monter la demande conducteur sans monter ce plafond ne change rien."],
     smoke: ['Limiteur de fumée', "Quantité maximale de carburant autorisée selon l'air disponible (pression de turbo et régime). Trop de carburant pour trop peu d'air donne de la fumée noire et des gaz d'échappement très chauds."],
